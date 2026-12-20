@@ -1,0 +1,596 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Wishlist — Aesthetic Accessory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-blush-pink': '#F8D7E3',
+        'light-pink': '#FCEAF0',
+        'rose-pink': '#D96C91',
+        'rose-gold': '#C58B85',
+        'warm-white': '#FFFAFC',
+        'dark-charcoal': '#352B30',
+        'muted-gray': '#82777D',
+        'primary': '#9D3C60',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F8D7E3',
+        'on-primary-container': '#352B30',
+        'secondary': '#83514C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FCEAF0',
+        'on-secondary-container': '#352B30',
+        'surface': '#FFFAFC',
+        'on-surface': '#352B30',
+        'surface-bright': '#FFFFFF',
+        'surface-container-low': '#FCEAF0',
+        'surface-container': '#F8D7E3',
+        'surface-variant': '#EFDEE5',
+        'on-surface-variant': '#675B61',
+        'outline': '#82777D',
+        'outline-variant': '#DAC0C6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#176D28',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '72px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300;
+    }
+    .material-symbols-outlined.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 300;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body id="top" class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Announcement Bar -->
+  <div class="bg-primary-container text-on-primary-container border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-gutter-sm flex items-center justify-center text-center">
+      <p data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">
+        Welcome to Aesthetic Accessory – Discover Your Beauty!
+      </p>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+      <!-- Mobile Menu Trigger & Brand Logo -->
+      <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm min-w-0">
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full text-on-surface hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+          <span class="material-symbols-outlined text-title-lg">menu</span>
+        </button>
+
+        <a href="#top" class="flex items-center gap-gutter-xs sm:gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <span class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-primary-container text-primary shrink-0">
+            <span class="material-symbols-outlined text-title-md">diamond</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-tight truncate">
+            Aesthetic Accessory
+          </span>
+        </a>
+      </div>
+
+      <!-- Desktop Primary Navigation -->
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="#home" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Home</a>
+        <a href="#women" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Women</a>
+        <a href="#kids" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Kids</a>
+        <a href="#new-arrivals" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">New Arrivals</a>
+        <a href="#best-sellers" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Best Sellers</a>
+        <a href="#offers" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Offers</a>
+        <a href="#about" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">About Us</a>
+        <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Contact</a>
+      </nav>
+
+      <!-- Right Utility Icons -->
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <a href="#search" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Search accessories" class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md sm:text-title-lg">search</span>
+        </a>
+
+        <a href="#wishlist" aria-label="Wishlist" aria-current="page" class="relative inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-surface-container-low text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined filled text-title-md sm:text-title-lg">favorite</span>
+          <span id="wishlist-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-4 h-4 px-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">4</span>
+          </span>
+        </a>
+
+        <a href="#account" aria-label="User Account" class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md sm:text-title-lg">person</span>
+        </a>
+
+        <a href="#cart" aria-label="Shopping Cart" class="relative inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md sm:text-title-lg">shopping_bag</span>
+          <span id="cart-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-4 h-4 px-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">2</span>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-nav-drawer" hidden aria-label="Mobile navigation" class="lg:hidden border-t border-outline-variant bg-surface px-gutter-md py-gutter-md">
+      <div class="flex flex-col gap-gutter-sm">
+        <a href="#home" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs">Home</a>
+        <a href="#women" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs">Women</a>
+        <a href="#kids" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs">Kids</a>
+        <a href="#new-arrivals" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs">New Arrivals</a>
+        <a href="#best-sellers" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs">Best Sellers</a>
+        <a href="#offers" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs">Offers</a>
+        <a href="#about" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs">About Us</a>
+        <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- Wishlist Page Header Banner -->
+    <section class="bg-surface-container-low border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-md">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs">
+          <a href="#home" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-primary">Home</a>
+          <span class="material-symbols-outlined text-label-md text-on-surface-variant" aria-hidden="true">chevron_right</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Wishlist</span>
+        </nav>
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+              Your Wishlist
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-secondary text-pretty">
+              Your favorite little treasures, all in one place.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+            <span id="saved-count-pill" class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-bright border border-outline-variant px-gutter-md py-gutter-xs font-label text-label-md text-on-surface tabular-nums">
+              <span class="material-symbols-outlined filled text-title-md text-primary" aria-hidden="true">favorite</span>
+              <span id="saved-count-text" data-design-text-token="label-md">4 Saved Items</span>
+            </span>
+
+            <a href="#home" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-surface-bright border border-outline-variant text-on-surface px-gutter-lg py-gutter-sm font-label text-label-lg hover:border-primary hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-lg">Continue Shopping</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wishlist Content Section -->
+    <section class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-section-sm">
+      <!-- Toolbar for Quick State Preview & Actions -->
+      <div id="wishlist-toolbar" class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-lg">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Move your favorites to your bag anytime before they sell out.
+        </p>
+
+        <button id="clear-wishlist-btn" type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-bright border border-outline-variant px-gutter-md py-gutter-xs font-label text-label-md text-on-surface-variant hover:border-primary hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_sweep</span>
+          <span data-design-text-token="label-md">Clear Wishlist</span>
+        </button>
+      </div>
+
+      <!-- Responsive Wishlist Product Grid -->
+      <div id="wishlist-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+        <!-- Wishlist Card 1: Elegant Pearl Necklace (In Stock) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="wishlist-card rounded-lg bg-surface-bright border border-outline-variant overflow-hidden flex flex-col justify-between transition-shadow duration-state-change hover:shadow-md h-full">
+          <div class="relative bg-surface-container-low aspect-square overflow-hidden">
+            <img src="images/image_1.png" alt="Elegant Pearl Necklace" class="w-full h-full object-cover">
+            <button type="button" aria-label="Remove Elegant Pearl Necklace from wishlist" class="remove-wishlist-btn absolute top-2.5 right-2.5 inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-bright text-on-surface border border-outline-variant hover:text-error hover:border-error transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-title-md">close</span>
+            </button>
+          </div>
+          <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
+            <header class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Necklaces</span>
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-success">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-sm">In Stock</span>
+                </span>
+              </div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">
+                Elegant Pearl Necklace
+              </h2>
+              <div class="flex items-baseline gap-gutter-sm">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">৳1,250</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant line-through tabular-nums">৳1,490</span>
+              </div>
+            </header>
+            <footer class="pt-gutter-xs mt-auto">
+              <button type="button" class="add-to-cart-btn w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-primary-container text-on-primary-container px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+                <span data-design-text-token="label-lg">Add to Cart</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Wishlist Card 2: Rose Gold Pearl Bracelet (In Stock) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="wishlist-card rounded-lg bg-surface-bright border border-outline-variant overflow-hidden flex flex-col justify-between transition-shadow duration-state-change hover:shadow-md h-full">
+          <div class="relative bg-surface-container-low aspect-square overflow-hidden">
+            <img src="images/image_2.png" alt="Rose Gold Pearl Bracelet" class="w-full h-full object-cover">
+            <button type="button" aria-label="Remove Rose Gold Pearl Bracelet from wishlist" class="remove-wishlist-btn absolute top-2.5 right-2.5 inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-bright text-on-surface border border-outline-variant hover:text-error hover:border-error transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-title-md">close</span>
+            </button>
+          </div>
+          <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
+            <header class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Bracelets</span>
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-success">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-sm">In Stock</span>
+                </span>
+              </div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">
+                Rose Gold Pearl Bracelet
+              </h2>
+              <div class="flex items-baseline gap-gutter-sm">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">৳780</span>
+              </div>
+            </header>
+            <footer class="pt-gutter-xs mt-auto">
+              <button type="button" class="add-to-cart-btn w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-primary-container text-on-primary-container px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+                <span data-design-text-token="label-lg">Add to Cart</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Wishlist Card 3: Pastel Blossom Kids Hair Clips (Low Stock) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="wishlist-card rounded-lg bg-surface-bright border border-outline-variant overflow-hidden flex flex-col justify-between transition-shadow duration-state-change hover:shadow-md h-full">
+          <div class="relative bg-surface-container-low aspect-square overflow-hidden">
+            <img src="images/image_3.png" alt="Pastel Blossom Kids Hair Clips" class="w-full h-full object-cover">
+            <button type="button" aria-label="Remove Pastel Blossom Kids Hair Clips from wishlist" class="remove-wishlist-btn absolute top-2.5 right-2.5 inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-bright text-on-surface border border-outline-variant hover:text-error hover:border-error transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-title-md">close</span>
+            </button>
+          </div>
+          <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
+            <header class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Kids Hair</span>
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-secondary">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="label-sm">Only 3 Left</span>
+                </span>
+              </div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">
+                Pastel Blossom Hair Clips
+              </h2>
+              <div class="flex items-baseline gap-gutter-sm">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">৳340</span>
+              </div>
+            </header>
+            <footer class="pt-gutter-xs mt-auto">
+              <button type="button" class="add-to-cart-btn w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-primary-container text-on-primary-container px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+                <span data-design-text-token="label-lg">Add to Cart</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Wishlist Card 4: Floral Drop Earrings (Out of Stock) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="wishlist-card rounded-lg bg-surface-bright border border-outline-variant overflow-hidden flex flex-col justify-between transition-shadow duration-state-change hover:shadow-md h-full">
+          <div class="relative bg-surface-container-low aspect-square overflow-hidden">
+            <img src="images/image_4.png" alt="Floral Drop Earrings" class="w-full h-full object-cover opacity-80">
+            <button type="button" aria-label="Remove Floral Drop Earrings from wishlist" class="remove-wishlist-btn absolute top-2.5 right-2.5 inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-bright text-on-surface border border-outline-variant hover:text-error hover:border-error transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-title-md">close</span>
+            </button>
+          </div>
+          <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
+            <header class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Earrings</span>
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-error">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">error_outline</span>
+                  <span data-design-text-token="label-sm">Out of Stock</span>
+                </span>
+              </div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">
+                Floral Drop Earrings
+              </h2>
+              <div class="flex items-baseline gap-gutter-sm">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">৳620</span>
+              </div>
+            </header>
+            <footer class="pt-gutter-xs mt-auto">
+              <button type="button" disabled aria-disabled="true" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-surface-variant text-on-surface-variant px-gutter-md py-gutter-sm font-label text-label-lg cursor-not-allowed opacity-75">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+                <span data-design-text-token="label-lg">Out of Stock</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+      </div>
+
+      <!-- Empty Wishlist State -->
+      <div id="empty-wishlist-state" hidden class="rounded-xl bg-surface-bright border border-outline-variant p-gutter-xl lg:p-section-sm text-center flex flex-col items-center gap-gutter-md">
+        <!-- Soft-Pink Empty Wishlist SVG Illustration -->
+        <div class="w-28 h-28 rounded-full bg-surface-container-low border border-outline-variant flex items-center justify-center" aria-hidden="true">
+          <svg viewBox="0 0 88 88" class="w-20 h-20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="18" y="34" width="52" height="34" rx="8" fill="#FCEAF0" class="stroke-primary" stroke-width="2.5"></rect>
+            <path d="M16 34C16 29.5817 19.5817 26 24 26H64C68.4183 26 72 29.5817 72 34H16Z" fill="#F8D7E3" class="stroke-primary" stroke-width="2.5"></path>
+            <path d="M44 57C44 57 34 50.5 34 44.2C34 40.9 36.6 38.5 39.6 38.5C41.5 38.5 43.1 39.5 44 41C44.9 39.5 46.5 38.5 48.4 38.5C51.4 38.5 54 40.9 54 44.2C54 50.5 44 57 44 57Z" fill="#FFFFFF" class="stroke-primary" stroke-width="2.2" stroke-linejoin="round"></path>
+            <circle cx="64" cy="18" r="2.5" class="fill-rose-gold"></circle>
+            <circle cx="24" cy="19" r="2" class="fill-primary"></circle>
+            <path d="M44 15V21M41 18H47" class="stroke-rose-gold" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </div>
+
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">
+          You haven&#39;t saved any favorites yet!
+        </h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-md text-pretty">
+          Tap the heart icon on any necklace, bracelet, or kids accessory you love to keep it right here for later.
+        </p>
+
+        <div class="pt-gutter-sm flex flex-wrap items-center justify-center gap-gutter-sm">
+          <a href="#home" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-xl py-gutter-sm font-label text-label-lg hover:bg-secondary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Continue Shopping</span>
+          </a>
+
+          <button id="restore-demo-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-surface-container-low text-on-surface border border-outline-variant px-gutter-lg py-gutter-sm font-label text-label-lg hover:border-primary hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-lg">Restore Saved Items</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Brand Footer -->
+  <footer id="contact" class="bg-surface-bright border-t border-outline-variant mt-section-sm">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-section-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm">
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+          Aesthetic Accessory
+        </span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Fashionable, trustworthy accessories for women and children—crafted to bring everyday joy.
+        </p>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+          Little Charms, Endless Elegance.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Quick Links</h3>
+        <ul class="flex flex-col gap-gutter-xs">
+          <li><a href="#home" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Home</a></li>
+          <li><a href="#women" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Women</a></li>
+          <li><a href="#kids" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Kids</a></li>
+          <li><a href="#new-arrivals" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">New Arrivals</a></li>
+          <li><a href="#best-sellers" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Best Sellers</a></li>
+          <li><a href="#offers" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Offers</a></li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Customer Support</h3>
+        <ul class="flex flex-col gap-gutter-xs">
+          <li><a href="#about" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">About Us</a></li>
+          <li><a href="#contact" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Contact Us</a></li>
+          <li><a href="#order-tracking" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Order Tracking</a></li>
+          <li><a href="#faq" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">FAQ</a></li>
+          <li><a href="#shipping-policy" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Shipping Policy</a></li>
+          <li><a href="#return-policy" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Return &amp; Exchange Policy</a></li>
+          <li><a href="#privacy-policy" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Connect With Us</h3>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Follow us for new drops, styling ideas, and quick support.
+        </p>
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+          <a href="#facebook" data-design-text-token="label-lg" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-on-surface hover:text-primary">
+            <span class="material-symbols-outlined text-title-md">public</span>
+            <span>Facebook</span>
+          </a>
+          <a href="#instagram" data-design-text-token="label-lg" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-on-surface hover:text-primary">
+            <span class="material-symbols-outlined text-title-md">photo_camera</span>
+            <span>Instagram</span>
+          </a>
+          <a href="#whatsapp" data-design-text-token="label-lg" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-on-surface hover:text-primary">
+            <span class="material-symbols-outlined text-title-md">chat</span>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-center">
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+          © 2026 Aesthetic Accessory. All Rights Reserved.
+        </p>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+          Cash on Delivery · bKash · Nagad
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', function () {
+          const isHidden = mobileDrawer.hasAttribute('hidden');
+          mobileDrawer.toggleAttribute('hidden', !isHidden);
+          mobileBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      const wishlistGrid = document.getElementById('wishlist-grid');
+      const wishlistToolbar = document.getElementById('wishlist-toolbar');
+      const emptyState = document.getElementById('empty-wishlist-state');
+      const savedCountText = document.getElementById('saved-count-text');
+      const headerWishlistBadge = document.querySelector('#wishlist-count span');
+      const headerCartBadge = document.querySelector('#cart-count span');
+      const clearBtn = document.getElementById('clear-wishlist-btn');
+      const restoreBtn = document.getElementById('restore-demo-btn');
+
+      function updateWishlistUI() {
+        const visibleCards = wishlistGrid ? wishlistGrid.querySelectorAll('.wishlist-card:not([hidden])') : [];
+        const count = visibleCards.length;
+
+        if (savedCountText) {
+          savedCountText.textContent = count === 1 ? '1 Saved Item' : count + ' Saved Items';
+        }
+        if (headerWishlistBadge) {
+          headerWishlistBadge.textContent = String(count);
+        }
+
+        const isEmpty = count === 0;
+        if (wishlistGrid) wishlistGrid.toggleAttribute('hidden', isEmpty);
+        if (wishlistToolbar) wishlistToolbar.toggleAttribute('hidden', isEmpty);
+        if (emptyState) emptyState.toggleAttribute('hidden', !isEmpty);
+      }
+
+      document.querySelectorAll('.remove-wishlist-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const card = btn.closest('.wishlist-card');
+          if (card) {
+            card.setAttribute('hidden', '');
+            updateWishlistUI();
+          }
+        });
+      });
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+          document.querySelectorAll('.wishlist-card').forEach(function (card) {
+            card.setAttribute('hidden', '');
+          });
+          updateWishlistUI();
+        });
+      }
+
+      if (restoreBtn) {
+        restoreBtn.addEventListener('click', function () {
+          document.querySelectorAll('.wishlist-card').forEach(function (card) {
+            card.removeAttribute('hidden');
+          });
+          updateWishlistUI();
+        });
+      }
+
+      document.querySelectorAll('.add-to-cart-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (btn.disabled) return;
+          if (headerCartBadge) {
+            const current = parseInt(headerCartBadge.textContent, 10) || 0;
+            headerCartBadge.textContent = String(current + 1);
+          }
+          const labelSpan = btn.querySelector('span[data-design-text-token]');
+          if (labelSpan) {
+            const original = labelSpan.textContent;
+            labelSpan.textContent = 'Added to Cart';
+            btn.classList.add('bg-primary', 'text-on-primary');
+            btn.classList.remove('bg-primary-container', 'text-on-primary-container');
+            setTimeout(function () {
+              labelSpan.textContent = original;
+              btn.classList.remove('bg-primary', 'text-on-primary');
+              btn.classList.add('bg-primary-container', 'text-on-primary-container');
+            }, 1200);
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

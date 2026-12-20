@@ -1,0 +1,692 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Order Management — Aesthetic Accessory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-blush-pink': '#F8D7E3',
+        'light-pink': '#FCEAF0',
+        'rose-pink': '#D96C91',
+        'rose-gold': '#C58B85',
+        'warm-white': '#FFFAFC',
+        'dark-charcoal': '#352B30',
+        'muted-gray': '#82777D',
+        'primary': '#9D3C60',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F8D7E3',
+        'on-primary-container': '#352B30',
+        'secondary': '#83514C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FCEAF0',
+        'on-secondary-container': '#352B30',
+        'surface': '#FFFAFC',
+        'on-surface': '#352B30',
+        'surface-bright': '#FFFFFF',
+        'surface-container-low': '#FCEAF0',
+        'surface-container': '#F8D7E3',
+        'surface-variant': '#EFDEE5',
+        'on-surface-variant': '#675B61',
+        'outline': '#82777D',
+        'outline-variant': '#DAC0C6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#176D28',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '72px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300;
+    }
+    .material-symbols-outlined.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 300;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Desktop Fixed Sidebar -->
+  <aside aria-label="Admin sidebar navigation" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-surface-bright border-r border-outline-variant min-h-[1024px] sticky top-0 h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen|||h-[1024px]===h-screen">
+    <div class="px-gutter-lg py-gutter-lg border-b border-outline-variant flex items-center gap-gutter-sm">
+      <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-container text-primary shrink-0">
+        <span class="material-symbols-outlined text-title-md">diamond</span>
+      </span>
+      <div class="min-w-0">
+        <span data-design-text-token="title-md" class="block font-headline text-title-md text-on-surface truncate">
+          Aesthetic Accessory
+        </span>
+        <span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-surface-variant">
+          Admin Portal
+        </span>
+      </div>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+      <a href="#dashboard" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">dashboard</span>
+        <span data-design-text-token="label-lg">Dashboard</span>
+      </a>
+      <a href="#products" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">inventory_2</span>
+        <span data-design-text-token="label-lg">Products</span>
+      </a>
+      <a href="#categories" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">category</span>
+        <span data-design-text-token="label-lg">Categories</span>
+      </a>
+      <a href="#orders" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl bg-primary-container text-on-primary-container font-label text-label-lg">
+        <span class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-primary">shopping_bag</span>
+          <span data-design-text-token="label-lg">Orders</span>
+        </span>
+        <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-surface-bright text-primary border border-outline-variant font-mono text-label-sm tabular-nums">18</span>
+      </a>
+      <a href="#customers" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">group</span>
+        <span data-design-text-token="label-lg">Customers</span>
+      </a>
+      <a href="#reviews" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">star</span>
+        <span data-design-text-token="label-lg">Reviews</span>
+      </a>
+      <a href="#coupons" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">confirmation_number</span>
+        <span data-design-text-token="label-lg">Coupons</span>
+      </a>
+      <a href="#banners" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">photo_library</span>
+        <span data-design-text-token="label-lg">Banners</span>
+      </a>
+      <a href="#inventory" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md">warehouse</span>
+          <span data-design-text-token="label-lg">Inventory</span>
+        </span>
+        <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-surface-container-low text-error border border-outline-variant font-mono text-label-sm tabular-nums">7</span>
+      </a>
+      <a href="#reports" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">bar_chart</span>
+        <span data-design-text-token="label-lg">Reports</span>
+      </a>
+      <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">settings</span>
+        <span data-design-text-token="label-lg">Settings</span>
+      </a>
+    </nav>
+
+    <div class="p-gutter-md border-t border-outline-variant">
+      <a href="#logout" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-error hover:bg-surface-container-low transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">logout</span>
+        <span data-design-text-token="label-lg">Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content Shell -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Admin Top Bar -->
+    <header class="sticky top-0 z-30 bg-surface-bright border-b border-outline-variant">
+      <div class="px-gutter-md lg:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="admin-mobile-menu-btn" type="button" aria-label="Open admin menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface hover:bg-surface-container-low shrink-0">
+            <span class="material-symbols-outlined text-title-lg">menu</span>
+          </button>
+          <div class="min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface truncate">
+              Order Management
+            </h1>
+            <p data-design-text-token="label-md" class="hidden sm:block font-label text-label-md text-on-surface-variant">
+              Filter orders, update fulfillment statuses, and inspect delivery details
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <div class="hidden sm:block relative w-60">
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+            <input id="order-search-input" type="search" aria-label="Search by Order ID or customer name" placeholder="Search #AA-4092 or name..." class="w-full rounded-full border border-outline-variant bg-surface pl-9 pr-4 py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Admin Drawer -->
+      <nav id="admin-mobile-drawer" hidden aria-label="Mobile admin navigation" class="lg:hidden border-t border-outline-variant bg-surface-bright px-gutter-md py-gutter-md">
+        <div class="grid grid-cols-2 gap-gutter-xs">
+          <a href="#dashboard" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Dashboard</a>
+          <a href="#products" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Products</a>
+          <a href="#categories" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Categories</a>
+          <a href="#orders" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg bg-primary-container text-primary font-label text-label-md">Orders (18)</a>
+          <a href="#customers" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Customers</a>
+          <a href="#reviews" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Reviews</a>
+          <a href="#coupons" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Coupons</a>
+          <a href="#banners" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Banners</a>
+          <a href="#inventory" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Inventory (7)</a>
+          <a href="#reports" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Reports</a>
+          <a href="#settings" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Settings</a>
+          <a href="#logout" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-error font-label text-label-md">Logout</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto">
+
+      <!-- Status Filter Chips -->
+      <section aria-label="Filter orders by status" class="flex flex-wrap items-center gap-gutter-xs">
+        <button type="button" data-status-filter="all" class="status-filter-btn px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">All Orders (6)</span>
+        </button>
+        <button type="button" data-status-filter="Pending" class="status-filter-btn px-gutter-md py-gutter-xs rounded-full bg-surface-bright text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Pending</span>
+        </button>
+        <button type="button" data-status-filter="Confirmed" class="status-filter-btn px-gutter-md py-gutter-xs rounded-full bg-surface-bright text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Confirmed</span>
+        </button>
+        <button type="button" data-status-filter="Processing" class="status-filter-btn px-gutter-md py-gutter-xs rounded-full bg-surface-bright text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Processing</span>
+        </button>
+        <button type="button" data-status-filter="Shipped" class="status-filter-btn px-gutter-md py-gutter-xs rounded-full bg-surface-bright text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Shipped</span>
+        </button>
+        <button type="button" data-status-filter="Delivered" class="status-filter-btn px-gutter-md py-gutter-xs rounded-full bg-surface-bright text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Delivered</span>
+        </button>
+        <button type="button" data-status-filter="Cancelled" class="status-filter-btn px-gutter-md py-gutter-xs rounded-full bg-surface-bright text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Cancelled</span>
+        </button>
+      </section>
+
+      <!-- Orders Table + Detailed Order Information Drawer -->
+      <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Orders Table (7 cols on xl) -->
+        <div class="xl:col-span-7 bg-surface-bright border border-outline-variant rounded-xl overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+              Customer Orders
+            </h2>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+              Sample order queue
+            </span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-outline-variant">
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">
+                    <span data-design-text-token="label-md">Order ID</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">
+                    <span data-design-text-token="label-md">Customer</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">
+                    <span data-design-text-token="label-md">Date</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">
+                    <span data-design-text-token="label-md">Amount</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">
+                    <span data-design-text-token="label-md">Payment</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">
+                    <span data-design-text-token="label-md">Status</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-right font-label text-label-md text-on-surface-variant">
+                    <span data-design-text-token="label-md">Action</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="orders-table-body" class="divide-y divide-outline-variant">
+                <tr data-order-id="#AA-4092" data-customer="Tasnim Akter" data-date="Dec 19, 2026" data-total="৳1,450" data-method="bKash" data-pay-status="Paid" data-status="Pending" data-phone="+880 1711-000112" data-email="tasnim.akter@example.com" data-address="House 14, Road 6, Dhanmondi, Dhaka 1205" class="bg-surface-container-low/40 hover:bg-surface">
+                  <td class="px-gutter-md py-gutter-md font-mono text-label-md text-primary tabular-nums">
+                    <span data-design-text-token="label-md">#AA-4092</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface">
+                    <span data-design-text-token="body-md">Tasnim Akter</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">Dec 19, 2026</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-label-md text-on-surface tabular-nums">
+                    <span data-design-text-token="label-md">৳1,450</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="label-md" class="block font-label text-label-md text-on-surface">bKash</span>
+                    <span data-design-text-token="label-sm" class="block font-label text-label-sm text-success">Paid</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="label-sm" class="order-status-pill inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-surface-container-low text-primary border border-outline-variant font-label text-label-sm">Pending</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right">
+                    <button type="button" class="view-details-btn inline-flex items-center gap-gutter-xs rounded-full bg-surface-container-low text-primary border border-outline-variant px-gutter-sm py-1 font-label text-label-sm hover:bg-primary-container">
+                      <span data-design-text-token="label-sm">View Details</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr data-order-id="#AA-4091" data-customer="Farhana Kabir" data-date="Dec 19, 2026" data-total="৳2,190" data-method="Cash on Delivery" data-pay-status="Pending" data-status="Confirmed" data-phone="+880 1819-000445" data-email="farhana.k@example.com" data-address="Flat 4B, Nasirabad Housing, Chattogram 4000" class="hover:bg-surface">
+                  <td class="px-gutter-md py-gutter-md font-mono text-label-md text-primary tabular-nums">
+                    <span data-design-text-token="label-md">#AA-4091</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface">
+                    <span data-design-text-token="body-md">Farhana Kabir</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">Dec 19, 2026</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-label-md text-on-surface tabular-nums">
+                    <span data-design-text-token="label-md">৳2,190</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="label-md" class="block font-label text-label-md text-on-surface">COD</span>
+                    <span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-surface-variant">Pending</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="label-sm" class="order-status-pill inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-surface-container-low text-primary border border-outline-variant font-label text-label-sm">Confirmed</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right">
+                    <button type="button" class="view-details-btn inline-flex items-center gap-gutter-xs rounded-full bg-surface-container-low text-primary border border-outline-variant px-gutter-sm py-1 font-label text-label-sm hover:bg-primary-container">
+                      <span data-design-text-token="label-sm">View Details</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr data-order-id="#AA-4090" data-customer="Mehnaz Chowdhury" data-date="Dec 18, 2026" data-total="৳890" data-method="Nagad" data-pay-status="Paid" data-status="Processing" data-phone="+880 1912-000778" data-email="mehnaz.c@example.com" data-address="House 22, Zindabazar, Sylhet 3100" class="hover:bg-surface">
+                  <td class="px-gutter-md py-gutter-md font-mono text-label-md text-primary tabular-nums">
+                    <span data-design-text-token="label-md">#AA-4090</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface">
+                    <span data-design-text-token="body-md">Mehnaz Chowdhury</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">Dec 18, 2026</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-label-md text-on-surface tabular-nums">
+                    <span data-design-text-token="label-md">৳890</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="label-md" class="block font-label text-label-md text-on-surface">Nagad</span>
+                    <span data-design-text-token="label-sm" class="block font-label text-label-sm text-success">Paid</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="label-sm" class="order-status-pill inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-surface-container-low text-secondary border border-outline-variant font-label text-label-sm">Processing</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right">
+                    <button type="button" class="view-details-btn inline-flex items-center gap-gutter-xs rounded-full bg-surface-container-low text-primary border border-outline-variant px-gutter-sm py-1 font-label text-label-sm hover:bg-primary-container">
+                      <span data-design-text-token="label-sm">View Details</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr data-order-id="#AA-4089" data-customer="Sadia Islam" data-date="Dec 18, 2026" data-total="৳3,120" data-method="bKash" data-pay-status="Paid" data-status="Shipped" data-phone="+880 1755-000991" data-email="sadia.islam@example.com" data-address="House 9, Sector 7, Uttara, Dhaka 1230" class="hover:bg-surface">
+                  <td class="px-gutter-md py-gutter-md font-mono text-label-md text-primary tabular-nums">
+                    <span data-design-text-token="label-md">#AA-4089</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface">
+                    <span data-design-text-token="body-md">Sadia Islam</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">Dec 18, 2026</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-label-md text-on-surface tabular-nums">
+                    <span data-design-text-token="label-md">৳3,120</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="label-md" class="block font-label text-label-md text-on-surface">bKash</span>
+                    <span data-design-text-token="label-sm" class="block font-label text-label-sm text-success">Paid</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="label-sm" class="order-status-pill inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-surface-container-low text-secondary border border-outline-variant font-label text-label-sm">Shipped</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right">
+                    <button type="button" class="view-details-btn inline-flex items-center gap-gutter-xs rounded-full bg-surface-container-low text-primary border border-outline-variant px-gutter-sm py-1 font-label text-label-sm hover:bg-primary-container">
+                      <span data-design-text-token="label-sm">View Details</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr data-order-id="#AA-4088" data-customer="Nusrat Jahan" data-date="Dec 17, 2026" data-total="৳1,180" data-method="bKash" data-pay-status="Paid" data-status="Delivered" data-phone="+880 1611-000223" data-email="nusrat.j@example.com" data-address="Road 11, Banani, Dhaka 1213" class="hover:bg-surface">
+                  <td class="px-gutter-md py-gutter-md font-mono text-label-md text-primary tabular-nums">
+                    <span data-design-text-token="label-md">#AA-4088</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface">
+                    <span data-design-text-token="body-md">Nusrat Jahan</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">Dec 17, 2026</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-label-md text-on-surface tabular-nums">
+                    <span data-design-text-token="label-md">৳1,180</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="label-md" class="block font-label text-label-md text-on-surface">bKash</span>
+                    <span data-design-text-token="label-sm" class="block font-label text-label-sm text-success">Paid</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="label-sm" class="order-status-pill inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-surface-container-low text-success border border-outline-variant font-label text-label-sm">Delivered</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right">
+                    <button type="button" class="view-details-btn inline-flex items-center gap-gutter-xs rounded-full bg-surface-container-low text-primary border border-outline-variant px-gutter-sm py-1 font-label text-label-sm hover:bg-primary-container">
+                      <span data-design-text-token="label-sm">View Details</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr data-order-id="#AA-4087" data-customer="Maliha Rahman" data-date="Dec 16, 2026" data-total="৳650" data-method="Cash on Delivery" data-pay-status="Refunded" data-status="Cancelled" data-phone="+880 1722-000554" data-email="maliha.r@example.com" data-address="House 3, Mirpur DOHS, Dhaka 1216" class="hover:bg-surface">
+                  <td class="px-gutter-md py-gutter-md font-mono text-label-md text-primary tabular-nums">
+                    <span data-design-text-token="label-md">#AA-4087</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface">
+                    <span data-design-text-token="body-md">Maliha Rahman</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md">Dec 16, 2026</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-mono text-label-md text-on-surface tabular-nums">
+                    <span data-design-text-token="label-md">৳650</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="label-md" class="block font-label text-label-md text-on-surface">COD</span>
+                    <span data-design-text-token="label-sm" class="block font-label text-label-sm text-error">Cancelled</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span data-design-text-token="label-sm" class="order-status-pill inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-surface-container-low text-error border border-outline-variant font-label text-label-sm">Cancelled</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right">
+                    <button type="button" class="view-details-btn inline-flex items-center gap-gutter-xs rounded-full bg-surface-container-low text-primary border border-outline-variant px-gutter-sm py-1 font-label text-label-sm hover:bg-primary-container">
+                      <span data-design-text-token="label-sm">View Details</span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Detailed Order Information Drawer / Panel (5 cols on xl) -->
+        <aside id="order-details-drawer" aria-labelledby="drawer-order-id" class="xl:col-span-5 bg-surface-bright border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="border-b border-outline-variant pb-gutter-md flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Order Details Drawer</span>
+              <h2 id="drawer-order-id" data-design-text-token="headline-sm" class="font-mono text-headline-sm text-primary tabular-nums">
+                #AA-4092
+              </h2>
+              <p id="drawer-order-date" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+                Placed on Dec 19, 2026
+              </p>
+            </div>
+            <span id="drawer-status-badge" data-design-text-token="label-md" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-low text-primary border border-outline-variant font-label text-label-md">
+              Pending
+            </span>
+          </div>
+
+          <!-- Update Order Status Control -->
+          <div class="bg-surface-container-low border border-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-xs">
+            <label for="drawer-status-select" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+              Update Order Status
+            </label>
+            <div class="flex items-center gap-gutter-sm">
+              <select id="drawer-status-select" class="flex-1 rounded-full border border-outline-variant bg-surface-bright px-gutter-md py-gutter-xs font-label text-label-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                <option value="Pending">Pending</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Processing">Processing</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+              <button id="update-status-btn" type="button" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-xs font-label text-label-md hover:opacity-95 transition-opacity duration-state-change">
+                <span data-design-text-token="label-md">Update</span>
+              </button>
+            </div>
+            <p id="status-update-toast" hidden data-design-text-token="label-sm" class="font-label text-label-sm text-success">
+              Order status updated!
+            </p>
+          </div>
+
+          <!-- Customer Information -->
+          <div class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-md">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Customer Information</h3>
+            <p id="drawer-customer-name" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Tasnim Akter</p>
+            <p id="drawer-customer-email" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">tasnim.akter@example.com</p>
+            <p id="drawer-customer-phone" data-design-text-token="label-md" class="font-mono text-label-md text-on-surface-variant tabular-nums">+880 1711-000112</p>
+          </div>
+
+          <!-- Delivery Address -->
+          <div class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-md">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Delivery Address</h3>
+            <p id="drawer-address" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              House 14, Road 6, Dhanmondi, Dhaka 1205
+            </p>
+          </div>
+
+          <!-- Purchased Products -->
+          <div class="flex flex-col gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Purchased Products</h3>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <img src="images/image_1.png" alt="Elegant Pearl Necklace" class="w-10 h-10 rounded-lg object-cover border border-outline-variant shrink-0">
+                <div class="min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Elegant Pearl Necklace</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Pearl White · Qty 1</p>
+                </div>
+              </div>
+              <span data-design-text-token="label-md" class="font-mono text-label-md text-on-surface tabular-nums shrink-0">৳890</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <img src="images/image_2.png" alt="Blush Satin Hair Claw" class="w-10 h-10 rounded-lg object-cover border border-outline-variant shrink-0">
+                <div class="min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Blush Satin Hair Claw</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Blush Pink · Qty 1</p>
+                </div>
+              </div>
+              <span data-design-text-token="label-md" class="font-mono text-label-md text-on-surface tabular-nums shrink-0">৳500</span>
+            </div>
+          </div>
+
+          <!-- Payment Information -->
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Payment Information</h3>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Method</span>
+              <span id="drawer-pay-method" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">bKash</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Payment Status</span>
+              <span id="drawer-pay-status" data-design-text-token="label-md" class="font-label text-label-md text-success">Paid</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Total Amount</span>
+              <span id="drawer-total" data-design-text-token="title-lg" class="font-mono text-title-lg text-primary tabular-nums">৳1,450</span>
+            </div>
+          </div>
+        </aside>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const mobileBtn = document.getElementById('admin-mobile-menu-btn');
+      const mobileDrawer = document.getElementById('admin-mobile-drawer');
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', function () {
+          const isHidden = mobileDrawer.hasAttribute('hidden');
+          mobileDrawer.toggleAttribute('hidden', !isHidden);
+          mobileBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      const rows = Array.from(document.querySelectorAll('#orders-table-body tr'));
+      const filterBtns = Array.from(document.querySelectorAll('.status-filter-btn'));
+      const searchInput = document.getElementById('order-search-input');
+      let activeStatus = 'all';
+      let selectedRow = rows[0] || null;
+
+      function applyFilters() {
+        const q = (searchInput ? searchInput.value : '').toLowerCase().trim();
+        rows.forEach((row) => {
+          const status = row.getAttribute('data-status') || '';
+          const id = (row.getAttribute('data-order-id') || '').toLowerCase();
+          const customer = (row.getAttribute('data-customer') || '').toLowerCase();
+          const matchStatus = activeStatus === 'all' || status === activeStatus;
+          const matchSearch = !q || id.includes(q) || customer.includes(q);
+          row.toggleAttribute('hidden', !(matchStatus && matchSearch));
+        });
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeStatus = btn.getAttribute('data-status-filter') || 'all';
+          filterBtns.forEach((b) => {
+            const isActive = b === btn;
+            b.classList.toggle('bg-primary', isActive);
+            b.classList.toggle('text-on-primary', isActive);
+            b.classList.toggle('bg-surface-bright', !isActive);
+            b.classList.toggle('text-on-surface', !isActive);
+            b.classList.toggle('border', !isActive);
+            b.classList.toggle('border-outline-variant', !isActive);
+          });
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+
+      function populateDrawer(row) {
+        selectedRow = row;
+        rows.forEach((r) => r.classList.remove('bg-surface-container-low/40'));
+        row.classList.add('bg-surface-container-low/40');
+
+        document.getElementById('drawer-order-id').textContent = row.getAttribute('data-order-id') || '';
+        document.getElementById('drawer-order-date').textContent = 'Placed on ' + (row.getAttribute('data-date') || '');
+        document.getElementById('drawer-status-badge').textContent = row.getAttribute('data-status') || '';
+        document.getElementById('drawer-status-select').value = row.getAttribute('data-status') || 'Pending';
+        document.getElementById('drawer-customer-name').textContent = row.getAttribute('data-customer') || '';
+        document.getElementById('drawer-customer-email').textContent = row.getAttribute('data-email') || '';
+        document.getElementById('drawer-customer-phone').textContent = row.getAttribute('data-phone') || '';
+        document.getElementById('drawer-address').textContent = row.getAttribute('data-address') || '';
+        document.getElementById('drawer-pay-method').textContent = row.getAttribute('data-method') || '';
+        document.getElementById('drawer-pay-status').textContent = row.getAttribute('data-pay-status') || '';
+        document.getElementById('drawer-total').textContent = row.getAttribute('data-total') || '';
+        document.getElementById('status-update-toast').setAttribute('hidden', '');
+      }
+
+      document.querySelectorAll('.view-details-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const row = btn.closest('tr');
+          if (row) populateDrawer(row);
+        });
+      });
+
+      const updateBtn = document.getElementById('update-status-btn');
+      const statusSelect = document.getElementById('drawer-status-select');
+      const toast = document.getElementById('status-update-toast');
+      if (updateBtn && statusSelect) {
+        updateBtn.addEventListener('click', () => {
+          const newStatus = statusSelect.value;
+          if (selectedRow) {
+            selectedRow.setAttribute('data-status', newStatus);
+            const pill = selectedRow.querySelector('.order-status-pill');
+            if (pill) pill.textContent = newStatus;
+          }
+          document.getElementById('drawer-status-badge').textContent = newStatus;
+          if (toast) {
+            toast.removeAttribute('hidden');
+            setTimeout(() => toast.setAttribute('hidden', ''), 1800);
+          }
+          applyFilters();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

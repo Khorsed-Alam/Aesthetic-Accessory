@@ -1,0 +1,742 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delivery &amp; Payment — Checkout — Aesthetic Accessory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-blush-pink': '#F8D7E3',
+        'light-pink': '#FCEAF0',
+        'rose-pink': '#D96C91',
+        'rose-gold': '#C58B85',
+        'warm-white': '#FFFAFC',
+        'dark-charcoal': '#352B30',
+        'muted-gray': '#82777D',
+        'primary': '#9D3C60',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F8D7E3',
+        'on-primary-container': '#352B30',
+        'secondary': '#83514C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FCEAF0',
+        'on-secondary-container': '#352B30',
+        'surface': '#FFFAFC',
+        'on-surface': '#352B30',
+        'surface-bright': '#FFFFFF',
+        'surface-container-low': '#FCEAF0',
+        'surface-container': '#F8D7E3',
+        'surface-variant': '#EFDEE5',
+        'on-surface-variant': '#675B61',
+        'outline': '#82777D',
+        'outline-variant': '#DAC0C6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#176D28',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '72px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300;
+    }
+    .material-symbols-outlined.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 300;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body id="top" class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Announcement Bar -->
+  <div class="bg-primary-container text-on-primary-container border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-gutter-sm flex items-center justify-center text-center">
+      <p data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">
+        Welcome to Aesthetic Accessory – Discover Your Beauty!
+      </p>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm min-w-0">
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full text-on-surface hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+          <span class="material-symbols-outlined text-title-lg">menu</span>
+        </button>
+
+        <a href="#top" class="flex items-center gap-gutter-xs sm:gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <span class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-primary-container text-primary shrink-0">
+            <span class="material-symbols-outlined text-title-md">diamond</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-tight truncate">
+            Aesthetic Accessory
+          </span>
+        </a>
+      </div>
+
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="#home" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Home</a>
+        <a href="#women" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Women</a>
+        <a href="#kids" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Kids</a>
+        <a href="#new-arrivals" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">New Arrivals</a>
+        <a href="#best-sellers" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Best Sellers</a>
+        <a href="#offers" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Offers</a>
+        <a href="#about" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">About Us</a>
+        <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <a href="#search" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Search accessories" class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md sm:text-title-lg">search</span>
+        </a>
+
+        <a href="#wishlist" aria-label="Wishlist" class="relative inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md sm:text-title-lg">favorite</span>
+          <span id="wishlist-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-4 h-4 px-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">4</span>
+          </span>
+        </a>
+
+        <a href="#account" aria-label="User Account" class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md sm:text-title-lg">person</span>
+        </a>
+
+        <a href="#cart" aria-label="Shopping Bag" class="relative inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md sm:text-title-lg">shopping_bag</span>
+          <span id="cart-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-4 h-4 px-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">3</span>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-nav-drawer" hidden aria-label="Mobile navigation" class="lg:hidden border-t border-outline-variant bg-surface px-gutter-md py-gutter-md">
+      <div class="flex flex-col gap-gutter-sm">
+        <a href="#home" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs">Home</a>
+        <a href="#women" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs">Women</a>
+        <a href="#kids" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs">Kids</a>
+        <a href="#new-arrivals" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs">New Arrivals</a>
+        <a href="#best-sellers" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs">Best Sellers</a>
+        <a href="#offers" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs">Offers</a>
+        <a href="#about" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs">About Us</a>
+        <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- Checkout Header & Three-Step Progress Indicator -->
+    <section class="bg-surface-container-low border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+              Delivery &amp; Payment
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-secondary">
+              Choose your preferred shipping speed and trusted payment method.
+            </p>
+          </div>
+
+          <a href="#step-1" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:text-secondary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Back to Information</span>
+          </a>
+        </div>
+
+        <!-- Three-Step Progress Indicator (Step 1 Completed, Step 2 Active) -->
+        <nav aria-label="Checkout progress" class="rounded-xl bg-surface-bright border border-outline-variant p-gutter-md">
+          <ol class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-center">
+            <!-- Step 1: Information (Completed) -->
+            <li class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-success text-on-success shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Completed</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Information</span>
+              </div>
+            </li>
+
+            <!-- Step 2: Delivery & Payment (Active) -->
+            <li aria-current="step" class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary font-mono text-mono-md tabular-nums shrink-0">
+                <span data-design-text-token="mono-md">2</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Step 2</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Delivery &amp; Payment</span>
+              </div>
+            </li>
+
+            <!-- Step 3: Confirmation (Upcoming) -->
+            <li class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-mono text-mono-md tabular-nums shrink-0">
+                <span data-design-text-token="mono-md">3</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Step 3</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-variant">Confirmation</span>
+              </div>
+            </li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Two-Column Delivery & Payment Content -->
+    <section class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-section-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- LEFT SIDE: Delivery Options, Payment Methods & Billing -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+
+          <!-- 1. DELIVERY OPTIONS -->
+          <div class="rounded-xl bg-surface-bright border border-outline-variant p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="border-b border-outline-variant pb-gutter-sm flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                Delivery Options
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Delivering to: Dhanmondi, Dhaka
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Delivery options">
+              <!-- Standard Delivery -->
+              <label class="delivery-option cursor-pointer rounded-xl border-2 border-primary bg-surface-container-low p-gutter-md flex items-start justify-between gap-gutter-md transition-colors duration-state-change">
+                <div class="flex items-start gap-gutter-sm">
+                  <input type="radio" name="deliveryMethod" value="standard" data-fee="80" data-estimate="Estimated arrival: 2–3 business days" checked class="mt-1 text-primary focus:ring-primary">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                      Standard Delivery
+                    </span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                      Reliable courier delivery in 2–3 business days inside Dhaka (3–5 days nationwide).
+                    </span>
+                  </div>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums shrink-0">৳80</span>
+              </label>
+
+              <!-- Express Delivery -->
+              <label class="delivery-option cursor-pointer rounded-xl border border-outline-variant bg-surface p-gutter-md flex items-start justify-between gap-gutter-md transition-colors duration-state-change hover:border-primary">
+                <div class="flex items-start gap-gutter-sm">
+                  <input type="radio" name="deliveryMethod" value="express" data-fee="150" data-estimate="Estimated arrival: Same-day or next-day inside Dhaka" class="mt-1 text-primary focus:ring-primary">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-center gap-gutter-xs">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                        Express Delivery
+                      </span>
+                      <span class="inline-flex items-center rounded-full bg-surface-bright text-primary border border-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Available in Dhaka</span>
+                      </span>
+                    </div>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                      Priority dispatch for orders placed before 2:00 PM — arrives same-day or next-day.
+                    </span>
+                  </div>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums shrink-0">৳150</span>
+              </label>
+            </div>
+
+            <!-- Estimated Delivery Info Banner -->
+            <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-sm flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">schedule</span>
+              <p id="delivery-estimate-text" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                Estimated arrival: 2–3 business days
+              </p>
+            </div>
+          </div>
+
+          <!-- 2. PAYMENT METHODS -->
+          <div class="rounded-xl bg-surface-bright border border-outline-variant p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="border-b border-outline-variant pb-gutter-sm flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+                Payment Method
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Select how you would like to pay for your order.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Payment methods">
+              <!-- Cash on Delivery -->
+              <label class="payment-option cursor-pointer rounded-xl border border-outline-variant bg-surface p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:border-primary">
+                <div class="flex items-center gap-gutter-sm">
+                  <input type="radio" name="paymentMethod" value="cod" class="text-primary focus:ring-primary">
+                  <div class="w-10 h-10 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0" aria-hidden="true">
+                    <span class="material-symbols-outlined text-title-md text-primary">payments</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Cash on Delivery</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Pay in cash when your parcel arrives</span>
+                  </div>
+                </div>
+              </label>
+
+              <!-- bKash -->
+              <label class="payment-option cursor-pointer rounded-xl border-2 border-primary bg-surface-container-low p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-sm">
+                  <input type="radio" name="paymentMethod" value="bkash" checked class="text-primary focus:ring-primary">
+                  <!-- Recognizable bKash Mark -->
+                  <div class="w-10 h-10 rounded-lg bg-surface-bright border border-outline-variant flex items-center justify-center shrink-0" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8 10L20 6L28 16L18 29L8 22V10Z" fill="#D96C91"></path>
+                      <path d="M18 12L26 16L18 25L12 18L18 12Z" fill="#FCEAF0"></path>
+                    </svg>
+                  </div>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">bKash</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Instant mobile wallet payment</span>
+                  </div>
+                </div>
+                <span class="inline-flex items-center rounded-full bg-surface-bright text-primary border border-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Popular</span>
+                </span>
+              </label>
+
+              <!-- Nagad -->
+              <label class="payment-option cursor-pointer rounded-xl border border-outline-variant bg-surface p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:border-primary">
+                <div class="flex items-center gap-gutter-sm">
+                  <input type="radio" name="paymentMethod" value="nagad" class="text-primary focus:ring-primary">
+                  <!-- Recognizable Nagad Mark -->
+                  <div class="w-10 h-10 rounded-lg bg-surface-bright border border-outline-variant flex items-center justify-center shrink-0" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="18" cy="18" r="11" fill="#C58B85"></circle>
+                      <path d="M13 22L18 11L23 22H13Z" fill="#FFFAFC"></path>
+                    </svg>
+                  </div>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Nagad</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Fast digital wallet transfer</span>
+                  </div>
+                </div>
+              </label>
+            </div>
+
+            <!-- Online Payment Instructions & Transaction Fields (shown for bKash / Nagad only) -->
+            <div id="online-payment-panel" class="rounded-xl bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+              <div class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0 mt-0.5" aria-hidden="true">info</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span id="gateway-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                    bKash Payment Instructions
+                  </span>
+                  <p id="gateway-instructions" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    Send your total amount via bKash &#34;Send Money&#34; or &#34;Payment&#34; to Merchant Number <span class="font-mono text-on-surface">01700-889900</span>, then enter your sender number and Transaction ID below.
+                  </p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="sender-wallet" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                    Your Wallet Number *
+                  </label>
+                  <input id="sender-wallet" type="tel" placeholder="01712-345678" class="w-full rounded-lg border border-outline-variant bg-surface-bright px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary">
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="trx-id" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                    Transaction ID (TrxID) *
+                  </label>
+                  <input id="trx-id" type="text" placeholder="e.g. 9K4M2P7X1Q" class="w-full rounded-lg border border-outline-variant bg-surface-bright px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. BILLING INFORMATION -->
+          <div class="rounded-xl bg-surface-bright border border-outline-variant p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+              Billing Information
+            </h2>
+
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input id="same-as-delivery" type="checkbox" checked class="rounded border-outline-variant text-primary focus:ring-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+                Same as delivery address
+              </span>
+            </label>
+
+            <div id="billing-summary-box" class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Nusrat Jahan</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                House 14, Road 6, Dhanmondi, Dhaka · 01712-345678
+              </span>
+            </div>
+
+            <div id="custom-billing-fields" hidden class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-xs">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="billing-name" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Billing Name</label>
+                <input id="billing-name" type="text" placeholder="Full Name" class="w-full rounded-lg border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="billing-phone" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Billing Phone</label>
+                <input id="billing-phone" type="tel" placeholder="01712-345678" class="w-full rounded-lg border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary">
+              </div>
+              <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                <label for="billing-address" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Billing Address</label>
+                <input id="billing-address" type="text" placeholder="Street, area, and district" class="w-full rounded-lg border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary">
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Navigation Buttons -->
+          <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-gutter-md">
+            <a href="#step-1" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-surface-bright border border-outline-variant text-on-surface px-gutter-xl py-gutter-md font-label text-label-lg hover:border-primary hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-lg">Back</span>
+            </a>
+
+            <button id="place-order-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-xl py-gutter-md font-label text-label-lg hover:bg-secondary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-lg">Place Order</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE: Order Summary & Total Payment -->
+        <aside class="lg:col-span-5 rounded-xl bg-surface-bright border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md lg:sticky lg:top-24">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+              Order Summary
+            </h2>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">
+              3 Items
+            </span>
+          </div>
+
+          <!-- Items -->
+          <div class="flex flex-col gap-gutter-md border-b border-outline-variant pb-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div class="w-16 h-16 rounded-lg bg-surface-container-low border border-outline-variant overflow-hidden shrink-0">
+                  <img src="images/image_1.png" alt="Elegant Pearl Necklace" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Elegant Pearl Necklace</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Blush Pearl · Qty: 1</span>
+                </div>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums shrink-0">৳1,250</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div class="w-16 h-16 rounded-lg bg-surface-container-low border border-outline-variant overflow-hidden shrink-0">
+                  <img src="images/image_2.png" alt="Rose Gold Pearl Bracelet" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Rose Gold Pearl Bracelet</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Rose Gold · Qty: 1</span>
+                </div>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums shrink-0">৳780</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div class="w-16 h-16 rounded-lg bg-surface-container-low border border-outline-variant overflow-hidden shrink-0">
+                  <img src="images/image_3.png" alt="Pastel Blossom Hair Clips" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Pastel Blossom Hair Clips</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Pastel Pink · Qty: 1</span>
+                </div>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums shrink-0">৳340</span>
+            </div>
+          </div>
+
+          <!-- Cost Breakdown -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Subtotal</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">৳2,370</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Delivery Charge</span>
+              <span id="summary-delivery-fee" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">৳80</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Payment Method</span>
+              <span id="summary-payment-label" data-design-text-token="label-md" class="font-label text-label-md text-primary">bKash</span>
+            </div>
+          </div>
+
+          <div class="border-t border-outline-variant pt-gutter-md flex items-center justify-between">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Total Payment</span>
+            <span id="summary-total-payment" data-design-text-token="title-lg" class="font-mono text-title-lg text-primary tabular-nums">৳2,450</span>
+          </div>
+
+          <div id="order-feedback" hidden role="status" class="rounded-lg bg-surface-container-low border border-success p-gutter-sm flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-success shrink-0" aria-hidden="true">check_circle</span>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-success">
+              Order submitted! Proceeding to Confirmation...
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Brand Footer -->
+  <footer id="contact" class="bg-surface-bright border-t border-outline-variant mt-section-sm">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-section-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm">
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+          Aesthetic Accessory
+        </span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Fashionable, trustworthy accessories for women and children—crafted to bring everyday joy.
+        </p>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+          Little Charms, Endless Elegance.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Quick Links</h3>
+        <ul class="flex flex-col gap-gutter-xs">
+          <li><a href="#home" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Home</a></li>
+          <li><a href="#women" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Women</a></li>
+          <li><a href="#kids" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Kids</a></li>
+          <li><a href="#new-arrivals" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">New Arrivals</a></li>
+          <li><a href="#best-sellers" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Best Sellers</a></li>
+          <li><a href="#offers" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Offers</a></li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Customer Support</h3>
+        <ul class="flex flex-col gap-gutter-xs">
+          <li><a href="#about" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">About Us</a></li>
+          <li><a href="#contact" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Contact Us</a></li>
+          <li><a href="#order-tracking" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Order Tracking</a></li>
+          <li><a href="#faq" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">FAQ</a></li>
+          <li><a href="#shipping-policy" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Shipping Policy</a></li>
+          <li><a href="#return-policy" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Return &amp; Exchange Policy</a></li>
+          <li><a href="#privacy-policy" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Connect With Us</h3>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Follow us for new drops, styling ideas, and quick support.
+        </p>
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+          <a href="#facebook" data-design-text-token="label-lg" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-on-surface hover:text-primary">
+            <span class="material-symbols-outlined text-title-md">public</span>
+            <span>Facebook</span>
+          </a>
+          <a href="#instagram" data-design-text-token="label-lg" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-on-surface hover:text-primary">
+            <span class="material-symbols-outlined text-title-md">photo_camera</span>
+            <span>Instagram</span>
+          </a>
+          <a href="#whatsapp" data-design-text-token="label-lg" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-on-surface hover:text-primary">
+            <span class="material-symbols-outlined text-title-md">chat</span>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-center">
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+          © 2026 Aesthetic Accessory. All Rights Reserved.
+        </p>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+          Cash on Delivery · bKash · Nagad
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', function () {
+          const isHidden = mobileDrawer.hasAttribute('hidden');
+          mobileDrawer.toggleAttribute('hidden', !isHidden);
+          mobileBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      const subtotal = 2370;
+      const deliveryRadios = document.querySelectorAll('input[name="deliveryMethod"]');
+      const deliveryFeeEl = document.getElementById('summary-delivery-fee');
+      const totalPaymentEl = document.getElementById('summary-total-payment');
+      const deliveryEstimateEl = document.getElementById('delivery-estimate-text');
+
+      deliveryRadios.forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          document.querySelectorAll('.delivery-option').forEach(function (card) {
+            card.classList.remove('border-2', 'border-primary', 'bg-surface-container-low');
+            card.classList.add('border', 'border-outline-variant', 'bg-surface');
+          });
+          const activeCard = radio.closest('.delivery-option');
+          if (activeCard) {
+            activeCard.classList.remove('border', 'border-outline-variant', 'bg-surface');
+            activeCard.classList.add('border-2', 'border-primary', 'bg-surface-container-low');
+          }
+
+          const fee = parseInt(radio.getAttribute('data-fee'), 10) || 80;
+          const estimate = radio.getAttribute('data-estimate') || '';
+          if (deliveryFeeEl) deliveryFeeEl.textContent = '৳' + fee;
+          if (totalPaymentEl) totalPaymentEl.textContent = '৳' + (subtotal + fee).toLocaleString('en-US');
+          if (deliveryEstimateEl && estimate) deliveryEstimateEl.textContent = estimate;
+        });
+      });
+
+      const paymentRadios = document.querySelectorAll('input[name="paymentMethod"]');
+      const onlinePanel = document.getElementById('online-payment-panel');
+      const gatewayTitle = document.getElementById('gateway-title');
+      const gatewayInstructions = document.getElementById('gateway-instructions');
+      const summaryPaymentLabel = document.getElementById('summary-payment-label');
+
+      paymentRadios.forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          document.querySelectorAll('.payment-option').forEach(function (card) {
+            card.classList.remove('border-2', 'border-primary', 'bg-surface-container-low');
+            card.classList.add('border', 'border-outline-variant', 'bg-surface');
+          });
+          const activeCard = radio.closest('.payment-option');
+          if (activeCard) {
+            activeCard.classList.remove('border', 'border-outline-variant', 'bg-surface');
+            activeCard.classList.add('border-2', 'border-primary', 'bg-surface-container-low');
+          }
+
+          const val = radio.value;
+          if (val === 'cod') {
+            if (onlinePanel) onlinePanel.setAttribute('hidden', '');
+            if (summaryPaymentLabel) summaryPaymentLabel.textContent = 'Cash on Delivery';
+          } else {
+            if (onlinePanel) onlinePanel.removeAttribute('hidden');
+            if (val === 'bkash') {
+              if (gatewayTitle) gatewayTitle.textContent = 'bKash Payment Instructions';
+              if (gatewayInstructions) {
+                gatewayInstructions.textContent = 'Send your total amount via bKash "Send Money" or "Payment" to Merchant Number 01700-889900, then enter your sender number and Transaction ID below.';
+              }
+              if (summaryPaymentLabel) summaryPaymentLabel.textContent = 'bKash';
+            } else if (val === 'nagad') {
+              if (gatewayTitle) gatewayTitle.textContent = 'Nagad Payment Instructions';
+              if (gatewayInstructions) {
+                gatewayInstructions.textContent = 'Send your total amount via Nagad "Send Money" to Merchant Number 01800-556677, then enter your sender number and Transaction ID below.';
+              }
+              if (summaryPaymentLabel) summaryPaymentLabel.textContent = 'Nagad';
+            }
+          }
+        });
+      });
+
+      const sameAsDelivery = document.getElementById('same-as-delivery');
+      const billingSummaryBox = document.getElementById('billing-summary-box');
+      const customBillingFields = document.getElementById('custom-billing-fields');
+
+      if (sameAsDelivery && billingSummaryBox && customBillingFields) {
+        sameAsDelivery.addEventListener('change', function () {
+          const checked = sameAsDelivery.checked;
+          billingSummaryBox.toggleAttribute('hidden', !checked);
+          customBillingFields.toggleAttribute('hidden', checked);
+        });
+      }
+
+      const placeOrderBtn = document.getElementById('place-order-btn');
+      const orderFeedback = document.getElementById('order-feedback');
+      if (placeOrderBtn && orderFeedback) {
+        placeOrderBtn.addEventListener('click', function () {
+          orderFeedback.removeAttribute('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

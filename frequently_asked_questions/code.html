@@ -1,0 +1,883 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frequently Asked Questions — Aesthetic Accessory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-blush-pink': '#F8D7E3',
+        'light-pink': '#FCEAF0',
+        'rose-pink': '#D96C91',
+        'rose-gold': '#C58B85',
+        'warm-white': '#FFFAFC',
+        'dark-charcoal': '#352B30',
+        'muted-gray': '#82777D',
+        'primary': '#9D3C60',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F8D7E3',
+        'on-primary-container': '#352B30',
+        'secondary': '#83514C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FCEAF0',
+        'on-secondary-container': '#352B30',
+        'surface': '#FFFAFC',
+        'on-surface': '#352B30',
+        'surface-bright': '#FFFFFF',
+        'surface-container-low': '#FCEAF0',
+        'surface-container': '#F8D7E3',
+        'surface-variant': '#EFDEE5',
+        'on-surface-variant': '#675B61',
+        'outline': '#82777D',
+        'outline-variant': '#DAC0C6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#176D28',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '72px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300;
+    }
+    .material-symbols-outlined.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 300;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body id="top" class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Announcement Bar -->
+  <div class="bg-primary-container text-on-primary-container border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-gutter-sm flex items-center justify-center text-center">
+      <p data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">
+        Welcome to Aesthetic Accessory – Discover Your Beauty!
+      </p>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm min-w-0">
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full text-on-surface hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+          <span class="material-symbols-outlined text-title-lg">menu</span>
+        </button>
+
+        <a href="#top" class="flex items-center gap-gutter-xs sm:gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <span class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-primary-container text-primary shrink-0">
+            <span class="material-symbols-outlined text-title-md">diamond</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-tight truncate">
+            Aesthetic Accessory
+          </span>
+        </a>
+      </div>
+
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="#home" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Home</a>
+        <a href="#women" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Women</a>
+        <a href="#kids" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Kids</a>
+        <a href="#new-arrivals" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">New Arrivals</a>
+        <a href="#best-sellers" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Best Sellers</a>
+        <a href="#offers" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Offers</a>
+        <a href="#about" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">About Us</a>
+        <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <a href="#search" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Search accessories" class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md sm:text-title-lg">search</span>
+        </a>
+
+        <a href="#wishlist" aria-label="Wishlist" class="relative inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md sm:text-title-lg">favorite</span>
+          <span id="wishlist-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-4 h-4 px-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">4</span>
+          </span>
+        </a>
+
+        <a href="#account" aria-label="User Account" class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md sm:text-title-lg">person</span>
+        </a>
+
+        <a href="#cart" aria-label="Shopping Bag" class="relative inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md sm:text-title-lg">shopping_bag</span>
+          <span id="cart-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-4 h-4 px-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">2</span>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-nav-drawer" hidden aria-label="Mobile navigation" class="lg:hidden border-t border-outline-variant bg-surface px-gutter-md py-gutter-md">
+      <div class="flex flex-col gap-gutter-sm">
+        <a href="#home" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs">Home</a>
+        <a href="#women" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs">Women</a>
+        <a href="#kids" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs">Kids</a>
+        <a href="#new-arrivals" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs">New Arrivals</a>
+        <a href="#best-sellers" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs">Best Sellers</a>
+        <a href="#offers" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs">Offers</a>
+        <a href="#about" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs">About Us</a>
+        <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="faq-page" class="flex-1 w-full max-w-5xl mx-auto px-gutter-md lg:px-gutter-xl py-section-sm flex flex-col gap-section-sm">
+
+    <!-- Hero & Search Input -->
+    <section aria-labelledby="faq-hero-heading" class="bg-surface-container-low border border-outline-variant rounded-2xl px-gutter-lg sm:px-section-sm py-gutter-xl sm:py-section-sm text-center flex flex-col items-center gap-gutter-md">
+      <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-bright border border-outline-variant font-label text-label-md text-primary">
+        <span class="material-symbols-outlined text-title-md">help</span>
+        Help Center · Aesthetic Accessory
+      </span>
+
+      <h1 id="faq-hero-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface max-w-2xl">
+        Frequently Asked Questions
+      </h1>
+
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-2xl">
+        Find clear answers about placing orders, Cash on Delivery, nationwide shipping, product care, and easy exchanges.
+      </p>
+
+      <!-- Search Input -->
+      <div class="w-full max-w-xl pt-gutter-xs">
+        <label for="faq-search" class="sr-only">Search frequently asked questions</label>
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-gutter-md pointer-events-none">search</span>
+          <input id="faq-search" type="search" placeholder="Search questions (e.g., Cash on Delivery, exchange, tracking)..." class="w-full rounded-full border border-outline-variant bg-surface-bright pl-11 pr-11 py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+          <button id="faq-search-clear" type="button" hidden aria-label="Clear search" class="absolute right-gutter-sm inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md">close</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Filter Pills -->
+    <section aria-label="FAQ categories" class="flex flex-wrap items-center justify-center gap-gutter-xs sm:gap-gutter-sm">
+      <button type="button" data-category-filter="all" aria-pressed="true" class="faq-cat-pill px-gutter-md py-gutter-xs rounded-full border border-primary bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span data-design-text-token="label-md">All Topics</span>
+      </button>
+      <button type="button" data-category-filter="orders" aria-pressed="false" class="faq-cat-pill px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-bright text-on-surface hover:border-primary hover:text-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span data-design-text-token="label-md">Orders &amp; Purchasing</span>
+      </button>
+      <button type="button" data-category-filter="payments" aria-pressed="false" class="faq-cat-pill px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-bright text-on-surface hover:border-primary hover:text-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span data-design-text-token="label-md">Payments</span>
+      </button>
+      <button type="button" data-category-filter="shipping" aria-pressed="false" class="faq-cat-pill px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-bright text-on-surface hover:border-primary hover:text-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span data-design-text-token="label-md">Shipping &amp; Delivery</span>
+      </button>
+      <button type="button" data-category-filter="returns" aria-pressed="false" class="faq-cat-pill px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-bright text-on-surface hover:border-primary hover:text-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span data-design-text-token="label-md">Returns &amp; Exchanges</span>
+      </button>
+      <button type="button" data-category-filter="products" aria-pressed="false" class="faq-cat-pill px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-bright text-on-surface hover:border-primary hover:text-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span data-design-text-token="label-md">Products &amp; Materials</span>
+      </button>
+      <button type="button" data-category-filter="account" aria-pressed="false" class="faq-cat-pill px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface-bright text-on-surface hover:border-primary hover:text-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span data-design-text-token="label-md">Account &amp; Wishlist</span>
+      </button>
+    </section>
+
+    <!-- FAQ Accordion Categories -->
+    <div id="faq-categories" class="flex flex-col gap-gutter-xl">
+
+      <!-- Category 1: Orders & Purchasing -->
+      <section data-category-section="orders" aria-labelledby="cat-orders-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low border border-outline-variant text-primary shrink-0">
+              <span class="material-symbols-outlined text-title-md">shopping_bag</span>
+            </span>
+            <h2 id="cat-orders-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+              Orders &amp; Purchasing
+            </h2>
+          </div>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-primary shrink-0">
+            4 Questions
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Q1 (Expanded by default) -->
+          <div class="faq-item bg-surface-bright border border-outline-variant rounded-2xl overflow-hidden">
+            <button type="button" aria-expanded="true" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                How can I place an order?
+              </span>
+              <span class="faq-chevron material-symbols-outlined text-title-lg text-primary transition-transform duration-state-change rotate-180 shrink-0">expand_more</span>
+            </button>
+            <div class="faq-panel px-gutter-lg pb-gutter-md pt-gutter-xs border-t border-outline-variant/60">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Browse our Women&#39;s or Kids&#39; collections, select your favorite accessory, and click <strong>Add to Bag</strong>. When you are ready, open your Shopping Bag, proceed to Checkout, enter your delivery address, and choose Cash on Delivery, bKash, or Nagad to confirm your order.
+              </p>
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="faq-item bg-surface-bright border border-outline-variant rounded-2xl overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                How can I track my order?
+              </span>
+              <span class="faq-chevron material-symbols-outlined text-title-lg text-primary transition-transform duration-state-change shrink-0">expand_more</span>
+            </button>
+            <div hidden class="faq-panel px-gutter-lg pb-gutter-md pt-gutter-xs border-t border-outline-variant/60">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Visit the <strong>Order Tracking</strong> page from our footer or go to <strong>My Account → My Orders</strong>. Enter your Order ID (for example, <span class="font-mono">AA-2026-1048</span>) and phone number to view live status updates from confirmation to delivery.
+              </p>
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="faq-item bg-surface-bright border border-outline-variant rounded-2xl overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                Can I modify or cancel my order after placing it?
+              </span>
+              <span class="faq-chevron material-symbols-outlined text-title-lg text-primary transition-transform duration-state-change shrink-0">expand_more</span>
+            </button>
+            <div hidden class="faq-panel px-gutter-lg pb-gutter-md pt-gutter-xs border-t border-outline-variant/60">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Yes! As long as your order is still in <strong>Pending</strong> or <strong>Processing</strong> status before dispatch, you can cancel it directly from your Order Details page or message our support team with your Order ID for quick changes.
+              </p>
+            </div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="faq-item bg-surface-bright border border-outline-variant rounded-2xl overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                Do you offer gift wrapping or personalized notes?
+              </span>
+              <span class="faq-chevron material-symbols-outlined text-title-lg text-primary transition-transform duration-state-change shrink-0">expand_more</span>
+            </button>
+            <div hidden class="faq-panel px-gutter-lg pb-gutter-md pt-gutter-xs border-t border-outline-variant/60">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Yes, we offer blush-pink gift boxes and complimentary handwritten gift notes. Simply add a delivery note during Checkout or choose from our curated Gift Sets collection.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category 2: Payments -->
+      <section data-category-section="payments" aria-labelledby="cat-payments-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low border border-outline-variant text-primary shrink-0">
+              <span class="material-symbols-outlined text-title-md">payments</span>
+            </span>
+            <h2 id="cat-payments-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+              Payments
+            </h2>
+          </div>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-primary shrink-0">
+            3 Questions
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="faq-item bg-surface-bright border border-outline-variant rounded-2xl overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                Do you offer Cash on Delivery?
+              </span>
+              <span class="faq-chevron material-symbols-outlined text-title-lg text-primary transition-transform duration-state-change shrink-0">expand_more</span>
+            </button>
+            <div hidden class="faq-panel px-gutter-lg pb-gutter-md pt-gutter-xs border-t border-outline-variant/60">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Yes! We offer <strong>Cash on Delivery (COD)</strong> nationwide across Bangladesh, so you can pay in cash right at your doorstep when your parcel arrives.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-surface-bright border border-outline-variant rounded-2xl overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                What mobile banking and online payment methods do you accept?
+              </span>
+              <span class="faq-chevron material-symbols-outlined text-title-lg text-primary transition-transform duration-state-change shrink-0">expand_more</span>
+            </button>
+            <div hidden class="faq-panel px-gutter-lg pb-gutter-md pt-gutter-xs border-t border-outline-variant/60">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Alongside Cash on Delivery, we accept instant payments via <strong>bKash</strong> and <strong>Nagad</strong>. Payment instructions and merchant details appear clearly at Checkout Step 2.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-surface-bright border border-outline-variant rounded-2xl overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                Are there any hidden charges on mobile payments?
+              </span>
+              <span class="faq-chevron material-symbols-outlined text-title-lg text-primary transition-transform duration-state-change shrink-0">expand_more</span>
+            </button>
+            <div hidden class="faq-panel px-gutter-lg pb-gutter-md pt-gutter-xs border-t border-outline-variant/60">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                No hidden fees! You only pay the exact order total shown at checkout (product subtotal minus any promo discount, plus the standard delivery charge).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category 3: Shipping & Delivery -->
+      <section data-category-section="shipping" aria-labelledby="cat-shipping-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low border border-outline-variant text-primary shrink-0">
+              <span class="material-symbols-outlined text-title-md">local_shipping</span>
+            </span>
+            <h2 id="cat-shipping-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+              Shipping &amp; Delivery
+            </h2>
+          </div>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-primary shrink-0">
+            3 Questions
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="faq-item bg-surface-bright border border-outline-variant rounded-2xl overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                How long does delivery take?
+              </span>
+              <span class="faq-chevron material-symbols-outlined text-title-lg text-primary transition-transform duration-state-change shrink-0">expand_more</span>
+            </button>
+            <div hidden class="faq-panel px-gutter-lg pb-gutter-md pt-gutter-xs border-t border-outline-variant/60">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Orders inside Dhaka Metro are delivered within <strong>1–2 business days</strong>. Deliveries to other districts across Bangladesh typically arrive within <strong>3–5 business days</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-surface-bright border border-outline-variant rounded-2xl overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                What are the delivery charges?
+              </span>
+              <span class="faq-chevron material-symbols-outlined text-title-lg text-primary transition-transform duration-state-change shrink-0">expand_more</span>
+            </button>
+            <div hidden class="faq-panel px-gutter-lg pb-gutter-md pt-gutter-xs border-t border-outline-variant/60">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Standard delivery is <span class="font-mono tabular-nums">৳60</span> inside Dhaka and <span class="font-mono tabular-nums">৳120</span> outside Dhaka. Keep an eye on our announcement bar and Offers page for free-delivery promotions!
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-surface-bright border border-outline-variant rounded-2xl overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                Do you deliver nationwide across Bangladesh?
+              </span>
+              <span class="faq-chevron material-symbols-outlined text-title-lg text-primary transition-transform duration-state-change shrink-0">expand_more</span>
+            </button>
+            <div hidden class="faq-panel px-gutter-lg pb-gutter-md pt-gutter-xs border-t border-outline-variant/60">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Yes, we ship to all 64 districts across Bangladesh through trusted courier partners with doorstep delivery and parcel tracking.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category 4: Returns & Exchanges -->
+      <section data-category-section="returns" aria-labelledby="cat-returns-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low border border-outline-variant text-primary shrink-0">
+              <span class="material-symbols-outlined text-title-md">autorenew</span>
+            </span>
+            <h2 id="cat-returns-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+              Returns &amp; Exchanges
+            </h2>
+          </div>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-primary shrink-0">
+            3 Questions
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="faq-item bg-surface-bright border border-outline-variant rounded-2xl overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                Can I exchange a product?
+              </span>
+              <span class="faq-chevron material-symbols-outlined text-title-lg text-primary transition-transform duration-state-change shrink-0">expand_more</span>
+            </button>
+            <div hidden class="faq-panel px-gutter-lg pb-gutter-md pt-gutter-xs border-t border-outline-variant/60">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Yes! Unused items in their original packaging can be exchanged within <strong>7 days</strong> of delivery. For hygiene reasons, pierced earrings can only be exchanged if unopened or defective upon arrival.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-surface-bright border border-outline-variant rounded-2xl overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                What should I do if I receive a damaged or wrong item?
+              </span>
+              <span class="faq-chevron material-symbols-outlined text-title-lg text-primary transition-transform duration-state-change shrink-0">expand_more</span>
+            </button>
+            <div hidden class="faq-panel px-gutter-lg pb-gutter-md pt-gutter-xs border-t border-outline-variant/60">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                We carefully inspect every piece before packing, but if anything arrives damaged or incorrect, please share a quick photo with our support team on WhatsApp or via Contact Us within 48 hours of delivery. We will arrange a free replacement right away.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-surface-bright border border-outline-variant rounded-2xl overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                How long does a refund or replacement take?
+              </span>
+              <span class="faq-chevron material-symbols-outlined text-title-lg text-primary transition-transform duration-state-change shrink-0">expand_more</span>
+            </button>
+            <div hidden class="faq-panel px-gutter-lg pb-gutter-md pt-gutter-xs border-t border-outline-variant/60">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Once your return is received and inspected, replacements ship within 1–2 business days, and bKash/Nagad refunds are processed within 3–5 business days.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category 5: Products & Materials -->
+      <section data-category-section="products" aria-labelledby="cat-products-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low border border-outline-variant text-primary shrink-0">
+              <span class="material-symbols-outlined text-title-md">diamond</span>
+            </span>
+            <h2 id="cat-products-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+              Products &amp; Materials
+            </h2>
+          </div>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-primary shrink-0">
+            3 Questions
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="faq-item bg-surface-bright border border-outline-variant rounded-2xl overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                Are your kids&#39; accessories safe and comfortable for daily wear?
+              </span>
+              <span class="faq-chevron material-symbols-outlined text-title-lg text-primary transition-transform duration-state-change shrink-0">expand_more</span>
+            </button>
+            <div hidden class="faq-panel px-gutter-lg pb-gutter-md pt-gutter-xs border-t border-outline-variant/60">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Yes! Our Kids Collection is selected with lightweight materials, smooth edges, and gentle hair-clip grips so little ones stay comfortable all day without pulling or irritation.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-surface-bright border border-outline-variant rounded-2xl overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                How should I care for pearl and gold-plated jewelry?
+              </span>
+              <span class="faq-chevron material-symbols-outlined text-title-lg text-primary transition-transform duration-state-change shrink-0">expand_more</span>
+            </button>
+            <div hidden class="faq-panel px-gutter-lg pb-gutter-md pt-gutter-xs border-t border-outline-variant/60">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Keep your pieces away from perfume, water, and direct moisture. Wipe gently with a soft dry cloth after wearing and store them in the pouch or box provided to preserve their shine.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-surface-bright border border-outline-variant rounded-2xl overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                Do the product photos match the actual items?
+              </span>
+              <span class="faq-chevron material-symbols-outlined text-title-lg text-primary transition-transform duration-state-change shrink-0">expand_more</span>
+            </button>
+            <div hidden class="faq-panel px-gutter-lg pb-gutter-md pt-gutter-xs border-t border-outline-variant/60">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                We photograph our accessories in natural, true-to-life lighting and include verified customer review photos so you can shop with confidence.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category 6: Account & Wishlist -->
+      <section data-category-section="account" aria-labelledby="cat-account-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low border border-outline-variant text-primary shrink-0">
+              <span class="material-symbols-outlined text-title-md">favorite</span>
+            </span>
+            <h2 id="cat-account-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+              Account &amp; Wishlist
+            </h2>
+          </div>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-primary shrink-0">
+            3 Questions
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="faq-item bg-surface-bright border border-outline-variant rounded-2xl overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                Do I need an account to place an order?
+              </span>
+              <span class="faq-chevron material-symbols-outlined text-title-lg text-primary transition-transform duration-state-change shrink-0">expand_more</span>
+            </button>
+            <div hidden class="faq-panel px-gutter-lg pb-gutter-md pt-gutter-xs border-t border-outline-variant/60">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                You can check out as a guest anytime, though creating a free Aesthetic Accessory account lets you save delivery addresses, view full order history, and reorder favorites in one tap.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-surface-bright border border-outline-variant rounded-2xl overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                How do I save items to my Wishlist?
+              </span>
+              <span class="faq-chevron material-symbols-outlined text-title-lg text-primary transition-transform duration-state-change shrink-0">expand_more</span>
+            </button>
+            <div hidden class="faq-panel px-gutter-lg pb-gutter-md pt-gutter-xs border-t border-outline-variant/60">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Tap the heart icon on any product card or product page to save it to your Wishlist. You can view and move saved items directly into your Shopping Bag whenever you are ready.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-surface-bright border border-outline-variant rounded-2xl overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                How do I contact customer support?
+              </span>
+              <span class="faq-chevron material-symbols-outlined text-title-lg text-primary transition-transform duration-state-change shrink-0">expand_more</span>
+            </button>
+            <div hidden class="faq-panel px-gutter-lg pb-gutter-md pt-gutter-xs border-t border-outline-variant/60">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                You can reach our friendly team via the <strong>Contact Us</strong> page, WhatsApp, Facebook, or Instagram—Saturday through Thursday from 10:00 AM to 8:00 PM.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Empty Search State -->
+    <section id="faq-empty-state" hidden class="bg-surface-container-low border border-outline-variant rounded-2xl p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+      <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-bright border border-outline-variant text-primary">
+        <span class="material-symbols-outlined text-title-lg">search_off</span>
+      </span>
+      <div class="flex flex-col gap-gutter-xs max-w-md">
+        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+          No Matching Questions Found
+        </h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Try a different keyword or clear the search filter to browse all FAQ categories.
+        </p>
+      </div>
+      <button id="faq-reset-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full border border-outline-variant bg-surface-bright px-gutter-lg py-gutter-xs font-label text-label-lg text-primary hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Show All Questions</span>
+      </button>
+    </section>
+
+    <!-- Contact Support CTA -->
+    <section aria-labelledby="support-cta-heading" class="bg-surface-container-low border border-outline-variant rounded-2xl px-gutter-lg sm:px-section-sm py-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-gutter-md max-w-2xl">
+        <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-bright border border-outline-variant text-primary shrink-0">
+          <span class="material-symbols-outlined text-title-lg">support_agent</span>
+        </span>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="support-cta-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+            Still Have Questions?
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Could not find what you were looking for? Our customer care team is happy to help with order updates, gift requests, or product advice.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center gap-gutter-sm shrink-0 w-full md:w-auto">
+        <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-xl py-gutter-sm font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change w-full sm:w-auto">
+          <span class="material-symbols-outlined text-title-md">mail</span>
+          <span data-design-text-token="label-lg">Contact Support</span>
+        </a>
+        <a href="#order-tracking" class="inline-flex items-center justify-center gap-gutter-xs rounded-full border border-outline-variant bg-surface-bright text-on-surface px-gutter-lg py-gutter-sm font-label text-label-lg hover:border-primary hover:text-primary transition-colors duration-state-change w-full sm:w-auto">
+          <span class="material-symbols-outlined text-title-md">local_shipping</span>
+          <span data-design-text-token="label-lg">Track Order</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer id="contact" class="bg-surface-bright border-t border-outline-variant mt-section-sm">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-section-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm">
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+          Aesthetic Accessory
+        </span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Fashionable, trustworthy accessories for women and children—crafted to bring everyday joy.
+        </p>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+          Little Charms, Endless Elegance.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Quick Links</h3>
+        <ul class="flex flex-col gap-gutter-xs">
+          <li><a href="#home" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Home</a></li>
+          <li><a href="#women" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Women</a></li>
+          <li><a href="#kids" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Kids</a></li>
+          <li><a href="#new-arrivals" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">New Arrivals</a></li>
+          <li><a href="#best-sellers" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Best Sellers</a></li>
+          <li><a href="#offers" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Offers</a></li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Customer Support</h3>
+        <ul class="flex flex-col gap-gutter-xs">
+          <li><a href="#about" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">About Us</a></li>
+          <li><a href="#contact" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Contact Us</a></li>
+          <li><a href="#order-tracking" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Order Tracking</a></li>
+          <li><a href="#faq-page" data-design-text-token="body-md" class="font-body text-body-md text-primary">FAQ</a></li>
+          <li><a href="#shipping-policy" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Shipping Policy</a></li>
+          <li><a href="#return-policy" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Return &amp; Exchange Policy</a></li>
+          <li><a href="#privacy-policy" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Connect With Us</h3>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Follow us for new drops, styling ideas, and quick support.
+        </p>
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+          <a href="#facebook" data-design-text-token="label-lg" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-on-surface hover:text-primary">
+            <span class="material-symbols-outlined text-title-md">public</span>
+            <span>Facebook</span>
+          </a>
+          <a href="#instagram" data-design-text-token="label-lg" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-on-surface hover:text-primary">
+            <span class="material-symbols-outlined text-title-md">photo_camera</span>
+            <span>Instagram</span>
+          </a>
+          <a href="#whatsapp" data-design-text-token="label-lg" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-on-surface hover:text-primary">
+            <span class="material-symbols-outlined text-title-md">chat</span>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-center">
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+          © 2026 Aesthetic Accessory. All Rights Reserved.
+        </p>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+          Cash on Delivery · bKash · Nagad
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', function () {
+          const isHidden = mobileDrawer.hasAttribute('hidden');
+          mobileDrawer.toggleAttribute('hidden', !isHidden);
+          mobileBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      // Accordion behavior
+      const triggers = document.querySelectorAll('.faq-trigger');
+      triggers.forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const expanded = trigger.getAttribute('aria-expanded') === 'true';
+          const panel = trigger.nextElementSibling;
+          const chevron = trigger.querySelector('.faq-chevron');
+          trigger.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          if (panel) panel.toggleAttribute('hidden', expanded);
+          if (chevron) chevron.classList.toggle('rotate-180', !expanded);
+        });
+      });
+
+      // Search and Category Filtering
+      const searchInput = document.getElementById('faq-search');
+      const clearBtn = document.getElementById('faq-search-clear');
+      const catPills = document.querySelectorAll('.faq-cat-pill');
+      const sections = document.querySelectorAll('[data-category-section]');
+      const emptyState = document.getElementById('faq-empty-state');
+      const resetBtn = document.getElementById('faq-reset-btn');
+      let activeCategory = 'all';
+
+      function applyFilters() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        if (clearBtn) {
+          clearBtn.toggleAttribute('hidden', query.length === 0);
+        }
+
+        let totalVisible = 0;
+
+        sections.forEach((section) => {
+          const cat = section.getAttribute('data-category-section');
+          const matchesCat = activeCategory === 'all' || cat === activeCategory;
+          const items = section.querySelectorAll('.faq-item');
+          let sectionVisible = 0;
+
+          items.forEach((item) => {
+            const text = item.textContent.toLowerCase();
+            const matchesQuery = !query || text.includes(query);
+            const show = matchesCat && matchesQuery;
+            item.toggleAttribute('hidden', !show);
+            if (show) {
+              sectionVisible++;
+              totalVisible++;
+            }
+          });
+
+          section.toggleAttribute('hidden', sectionVisible === 0);
+        });
+
+        if (emptyState) {
+          emptyState.toggleAttribute('hidden', totalVisible > 0);
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          if (searchInput) {
+            searchInput.value = '';
+            searchInput.focus();
+          }
+          applyFilters();
+        });
+      }
+
+      catPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeCategory = pill.getAttribute('data-category-filter') || 'all';
+          catPills.forEach((p) => {
+            const isSelected = p === pill;
+            p.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            p.classList.toggle('bg-primary', isSelected);
+            p.classList.toggle('text-on-primary', isSelected);
+            p.classList.toggle('border-primary', isSelected);
+            p.classList.toggle('bg-surface-bright', !isSelected);
+            p.classList.toggle('text-on-surface', !isSelected);
+            p.classList.toggle('border-outline-variant', !isSelected);
+          });
+          applyFilters();
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          if (searchInput) searchInput.value = '';
+          const allPill = document.querySelector('[data-category-filter="all"]');
+          if (allPill) allPill.click();
+          else applyFilters();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

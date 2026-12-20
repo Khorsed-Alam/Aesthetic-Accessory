@@ -1,0 +1,774 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Aesthetic Accessory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-blush-pink': '#F8D7E3',
+        'light-pink': '#FCEAF0',
+        'rose-pink': '#D96C91',
+        'rose-gold': '#C58B85',
+        'warm-white': '#FFFAFC',
+        'dark-charcoal': '#352B30',
+        'muted-gray': '#82777D',
+        'primary': '#9D3C60',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F8D7E3',
+        'on-primary-container': '#352B30',
+        'secondary': '#83514C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FCEAF0',
+        'on-secondary-container': '#352B30',
+        'surface': '#FFFAFC',
+        'on-surface': '#352B30',
+        'surface-bright': '#FFFFFF',
+        'surface-container-low': '#FCEAF0',
+        'surface-container': '#F8D7E3',
+        'surface-variant': '#EFDEE5',
+        'on-surface-variant': '#675B61',
+        'outline': '#82777D',
+        'outline-variant': '#DAC0C6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#176D28',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '72px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300;
+    }
+    .material-symbols-outlined.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 300;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Desktop Fixed Sidebar -->
+  <aside aria-label="Admin sidebar navigation" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-surface-bright border-r border-outline-variant min-h-[1024px] sticky top-0 h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen|||h-[1024px]===h-screen">
+    <!-- Brand Header -->
+    <div class="px-gutter-lg py-gutter-lg border-b border-outline-variant flex items-center gap-gutter-sm">
+      <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-container text-primary shrink-0">
+        <span class="material-symbols-outlined text-title-md">diamond</span>
+      </span>
+      <div class="min-w-0">
+        <span data-design-text-token="title-md" class="block font-headline text-title-md text-on-surface truncate">
+          Aesthetic Accessory
+        </span>
+        <span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-surface-variant">
+          Admin Portal
+        </span>
+      </div>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex-1 overflow-y-auto px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+      <a href="#dashboard" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl bg-primary-container text-on-primary-container font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md text-primary">dashboard</span>
+        <span data-design-text-token="label-lg">Dashboard</span>
+      </a>
+      <a href="#products" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">inventory_2</span>
+        <span data-design-text-token="label-lg">Products</span>
+      </a>
+      <a href="#categories" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">category</span>
+        <span data-design-text-token="label-lg">Categories</span>
+      </a>
+      <a href="#orders" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md">shopping_bag</span>
+          <span data-design-text-token="label-lg">Orders</span>
+        </span>
+        <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-surface-container-low text-primary border border-outline-variant font-mono text-label-sm tabular-nums">18</span>
+      </a>
+      <a href="#customers" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">group</span>
+        <span data-design-text-token="label-lg">Customers</span>
+      </a>
+      <a href="#reviews" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">star</span>
+        <span data-design-text-token="label-lg">Reviews</span>
+      </a>
+      <a href="#coupons" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">confirmation_number</span>
+        <span data-design-text-token="label-lg">Coupons</span>
+      </a>
+      <a href="#banners" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">photo_library</span>
+        <span data-design-text-token="label-lg">Banners</span>
+      </a>
+      <a href="#inventory" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md">warehouse</span>
+          <span data-design-text-token="label-lg">Inventory</span>
+        </span>
+        <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-surface-container-low text-error border border-outline-variant font-mono text-label-sm tabular-nums">7</span>
+      </a>
+      <a href="#reports" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">bar_chart</span>
+        <span data-design-text-token="label-lg">Reports</span>
+      </a>
+      <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">settings</span>
+        <span data-design-text-token="label-lg">Settings</span>
+      </a>
+    </nav>
+
+    <!-- Logout Footer -->
+    <div class="p-gutter-md border-t border-outline-variant">
+      <a href="#logout" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-error hover:bg-surface-container-low transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">logout</span>
+        <span data-design-text-token="label-lg">Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content Shell -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Admin Top Bar -->
+    <header class="sticky top-0 z-30 bg-surface-bright border-b border-outline-variant">
+      <div class="px-gutter-md lg:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="admin-mobile-menu-btn" type="button" aria-label="Open admin menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface hover:bg-surface-container-low shrink-0">
+            <span class="material-symbols-outlined text-title-lg">menu</span>
+          </button>
+          <div class="min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface truncate">
+              Dashboard Overview
+            </h1>
+            <p data-design-text-token="label-md" class="hidden sm:block font-label text-label-md text-on-surface-variant">
+              Sample store metrics · Aesthetic Accessory
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <div class="hidden md:block relative w-64">
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+            <input type="search" aria-label="Search orders, products, or customers" placeholder="Search orders, SKU, customers..." class="w-full rounded-full border border-outline-variant bg-surface pl-9 pr-4 py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+          </div>
+
+          <a href="#notifications" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low text-on-surface hover:text-primary border border-outline-variant">
+            <span class="material-symbols-outlined text-title-md">notifications</span>
+            <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-primary"></span>
+          </a>
+
+          <div class="flex items-center gap-gutter-xs pl-gutter-xs border-l border-outline-variant">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-container text-primary font-label text-label-md">
+              <span data-design-text-token="label-md">AA</span>
+            </span>
+            <div class="hidden sm:block leading-tight">
+              <span data-design-text-token="label-lg" class="block font-label text-label-lg text-on-surface">Nadia Rahman</span>
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-surface-variant">Store Admin</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Admin Drawer -->
+      <nav id="admin-mobile-drawer" hidden aria-label="Mobile admin navigation" class="lg:hidden border-t border-outline-variant bg-surface-bright px-gutter-md py-gutter-md">
+        <div class="grid grid-cols-2 gap-gutter-xs">
+          <a href="#dashboard" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg bg-primary-container text-primary font-label text-label-md">Dashboard</a>
+          <a href="#products" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Products</a>
+          <a href="#categories" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Categories</a>
+          <a href="#orders" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Orders (18)</a>
+          <a href="#customers" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Customers</a>
+          <a href="#reviews" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Reviews</a>
+          <a href="#coupons" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Coupons</a>
+          <a href="#banners" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Banners</a>
+          <a href="#inventory" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Inventory (7)</a>
+          <a href="#reports" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Reports</a>
+          <a href="#settings" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Settings</a>
+          <a href="#logout" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-error font-label text-label-md">Logout</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Dashboard Body -->
+    <main class="flex-1 p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-xl max-w-7xl w-full mx-auto">
+
+      <!-- 6 Overview KPI Cards -->
+      <section aria-label="Store overview metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+        <!-- Total Revenue -->
+        <article class="bg-surface-bright border border-outline-variant rounded-xl p-gutter-lg flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Revenue</span>
+            <span data-design-text-token="headline-sm" class="font-mono text-headline-sm text-on-surface tabular-nums">৳2,48,650</span>
+            <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-success">
+              <span class="material-symbols-outlined text-title-md">trending_up</span>
+              <span>+14.2% vs last month</span>
+            </span>
+          </div>
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-surface-container-low text-primary border border-outline-variant shrink-0">
+            <span class="material-symbols-outlined text-title-lg">payments</span>
+          </span>
+        </article>
+
+        <!-- Total Orders -->
+        <article class="bg-surface-bright border border-outline-variant rounded-xl p-gutter-lg flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Orders</span>
+            <span data-design-text-token="headline-sm" class="font-mono text-headline-sm text-on-surface tabular-nums">1,284</span>
+            <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-success">
+              <span class="material-symbols-outlined text-title-md">trending_up</span>
+              <span>+9.4% this month</span>
+            </span>
+          </div>
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-surface-container-low text-primary border border-outline-variant shrink-0">
+            <span class="material-symbols-outlined text-title-lg">shopping_bag</span>
+          </span>
+        </article>
+
+        <!-- Total Products -->
+        <article class="bg-surface-bright border border-outline-variant rounded-xl p-gutter-lg flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Products</span>
+            <span data-design-text-token="headline-sm" class="font-mono text-headline-sm text-on-surface tabular-nums">186</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">
+              142 Women · 44 Kids
+            </span>
+          </div>
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-surface-container-low text-primary border border-outline-variant shrink-0">
+            <span class="material-symbols-outlined text-title-lg">inventory_2</span>
+          </span>
+        </article>
+
+        <!-- Total Customers -->
+        <article class="bg-surface-bright border border-outline-variant rounded-xl p-gutter-lg flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Customers</span>
+            <span data-design-text-token="headline-sm" class="font-mono text-headline-sm text-on-surface tabular-nums">892</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">
+              +38 new this week
+            </span>
+          </div>
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-surface-container-low text-primary border border-outline-variant shrink-0">
+            <span class="material-symbols-outlined text-title-lg">group</span>
+          </span>
+        </article>
+
+        <!-- Pending Orders -->
+        <article class="bg-surface-bright border border-outline-variant rounded-xl p-gutter-lg flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Pending Orders</span>
+            <span data-design-text-token="headline-sm" class="font-mono text-headline-sm text-primary tabular-nums">18</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">
+              Ready for packing &amp; dispatch
+            </span>
+          </div>
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-surface-container-low text-primary border border-outline-variant shrink-0">
+            <span class="material-symbols-outlined text-title-lg">pending_actions</span>
+          </span>
+        </article>
+
+        <!-- Low Stock Products -->
+        <article class="bg-surface-bright border border-outline-variant rounded-xl p-gutter-lg flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Low Stock Products</span>
+            <span data-design-text-token="headline-sm" class="font-mono text-headline-sm text-error tabular-nums">7</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-error">
+              Below 5 units remaining
+            </span>
+          </div>
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-surface-container-low text-error border border-outline-variant shrink-0">
+            <span class="material-symbols-outlined text-title-lg">warning</span>
+          </span>
+        </article>
+      </section>
+
+      <!-- Sales Analytics Chart & Order Status Summary -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+        <!-- Sales Analytics Chart (2 cols) -->
+        <div class="lg:col-span-2 bg-surface-bright border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+                Sales Analytics
+              </h2>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+                Monthly revenue overview (Sample data)
+              </p>
+            </div>
+            <div class="inline-flex items-center rounded-full bg-surface-container-low border border-outline-variant p-1 gap-1">
+              <button type="button" data-range="7d" class="chart-range-btn px-gutter-md py-1 rounded-full font-label text-label-md text-on-surface-variant hover:text-primary">
+                <span data-design-text-token="label-md">7 Days</span>
+              </button>
+              <button type="button" data-range="6m" class="chart-range-btn px-gutter-md py-1 rounded-full bg-primary text-on-primary font-label text-label-md">
+                <span data-design-text-token="label-md">6 Months</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Clean SVG Bar Chart -->
+          <div class="w-full pt-gutter-sm">
+            <svg viewBox="0 0 600 220" class="w-full h-52" role="img" aria-label="Monthly sales revenue bar chart">
+              <!-- Horizontal Grid Lines -->
+              <line x1="56" y1="30" x2="580" y2="30" stroke="#EFDEE5" stroke-width="1"></line>
+              <line x1="56" y1="75" x2="580" y2="75" stroke="#EFDEE5" stroke-width="1"></line>
+              <line x1="56" y1="120" x2="580" y2="120" stroke="#EFDEE5" stroke-width="1"></line>
+              <line x1="56" y1="165" x2="580" y2="165" stroke="#DAC0C6" stroke-width="1.2"></line>
+
+              <!-- Y-Axis Labels -->
+              <text x="48" y="34" text-anchor="end" fill="#675B61" font-size="11" font-family="Source Code Pro, monospace">৳60k</text>
+              <text x="48" y="79" text-anchor="end" fill="#675B61" font-size="11" font-family="Source Code Pro, monospace">৳40k</text>
+              <text x="48" y="124" text-anchor="end" fill="#675B61" font-size="11" font-family="Source Code Pro, monospace">৳20k</text>
+              <text x="48" y="169" text-anchor="end" fill="#675B61" font-size="11" font-family="Source Code Pro, monospace">৳0</text>
+
+              <!-- Bars: Jul - Dec -->
+              <rect x="85" y="92" width="42" height="73" rx="6" fill="#F8D7E3"></rect>
+              <text x="106" y="188" text-anchor="middle" fill="#675B61" font-size="12" font-family="Poppins, sans-serif">Jul</text>
+
+              <rect x="170" y="74" width="42" height="91" rx="6" fill="#F8D7E3"></rect>
+              <text x="191" y="188" text-anchor="middle" fill="#675B61" font-size="12" font-family="Poppins, sans-serif">Aug</text>
+
+              <rect x="255" y="82" width="42" height="83" rx="6" fill="#F8D7E3"></rect>
+              <text x="276" y="188" text-anchor="middle" fill="#675B61" font-size="12" font-family="Poppins, sans-serif">Sep</text>
+
+              <rect x="340" y="54" width="42" height="111" rx="6" fill="#D96C91"></rect>
+              <text x="361" y="188" text-anchor="middle" fill="#675B61" font-size="12" font-family="Poppins, sans-serif">Oct</text>
+
+              <rect x="425" y="42" width="42" height="123" rx="6" fill="#D96C91"></rect>
+              <text x="446" y="188" text-anchor="middle" fill="#675B61" font-size="12" font-family="Poppins, sans-serif">Nov</text>
+
+              <rect x="510" y="24" width="42" height="141" rx="6" fill="#9D3C60"></rect>
+              <text x="531" y="188" text-anchor="middle" fill="#352B30" font-size="12" font-weight="600" font-family="Poppins, sans-serif">Dec</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Order Status Summary (1 col) -->
+        <div class="bg-surface-bright border border-outline-variant rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+              Order Status Summary
+            </h2>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+              Distribution across 1,284 orders
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Delivered</span>
+                <span data-design-text-token="label-md" class="font-mono text-label-md text-success tabular-nums">1,042 (81%)</span>
+              </div>
+              <div class="h-2 rounded-full bg-surface-container-low overflow-hidden">
+                <div class="h-full bg-success rounded-full" style="width: 81%;"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Shipped</span>
+                <span data-design-text-token="label-md" class="font-mono text-label-md text-primary tabular-nums">158 (12%)</span>
+              </div>
+              <div class="h-2 rounded-full bg-surface-container-low overflow-hidden">
+                <div class="h-full bg-primary rounded-full" style="width: 12%;"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Pending</span>
+                <span data-design-text-token="label-md" class="font-mono text-label-md text-secondary tabular-nums">52 (4%)</span>
+              </div>
+              <div class="h-2 rounded-full bg-surface-container-low overflow-hidden">
+                <div class="h-full bg-secondary rounded-full" style="width: 4%;"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Cancelled / Returned</span>
+                <span data-design-text-token="label-md" class="font-mono text-label-md text-error tabular-nums">32 (3%)</span>
+              </div>
+              <div class="h-2 rounded-full bg-surface-container-low overflow-hidden">
+                <div class="h-full bg-error rounded-full" style="width: 3%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <a href="#orders" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-surface-container-low text-primary border border-outline-variant py-gutter-xs px-gutter-md font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Manage All Orders</span>
+            <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Recent Orders Table -->
+      <section class="bg-surface-bright border border-outline-variant rounded-xl overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+              Recent Orders
+            </h2>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+              Latest customer purchases awaiting action or recently dispatched
+            </p>
+          </div>
+          <a href="#orders" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:underline">
+            View All Orders
+          </a>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-container-low border-b border-outline-variant">
+                <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md text-on-surface-variant">
+                  <span data-design-text-token="label-md">Order ID</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md text-on-surface-variant">
+                  <span data-design-text-token="label-md">Customer</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md text-on-surface-variant">
+                  <span data-design-text-token="label-md">Items</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md text-on-surface-variant">
+                  <span data-design-text-token="label-md">Payment</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md text-on-surface-variant">
+                  <span data-design-text-token="label-md">Total</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md text-on-surface-variant">
+                  <span data-design-text-token="label-md">Status</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="hover:bg-surface">
+                <td class="px-gutter-lg py-gutter-md font-mono text-label-lg text-primary tabular-nums">
+                  <span data-design-text-token="label-lg">#AA-4092</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="body-md" class="block font-body text-body-md text-on-surface">Tasnim Akter</span>
+                  <span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-surface-variant">Dhaka · Today, 10:45 AM</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant">
+                  <span data-design-text-token="body-md">2 items</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface">
+                  <span data-design-text-token="label-md">bKash</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-label-lg text-on-surface tabular-nums">
+                  <span data-design-text-token="label-lg">৳1,450</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-surface-container-low text-primary border border-outline-variant font-label text-label-sm">Pending</span>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface">
+                <td class="px-gutter-lg py-gutter-md font-mono text-label-lg text-primary tabular-nums">
+                  <span data-design-text-token="label-lg">#AA-4091</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="body-md" class="block font-body text-body-md text-on-surface">Farhana Kabir</span>
+                  <span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-surface-variant">Chattogram · Today, 09:18 AM</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant">
+                  <span data-design-text-token="body-md">3 items</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface">
+                  <span data-design-text-token="label-md">Cash on Delivery</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-label-lg text-on-surface tabular-nums">
+                  <span data-design-text-token="label-lg">৳2,190</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-surface-container-low text-secondary border border-outline-variant font-label text-label-sm">Shipped</span>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface">
+                <td class="px-gutter-lg py-gutter-md font-mono text-label-lg text-primary tabular-nums">
+                  <span data-design-text-token="label-lg">#AA-4090</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="body-md" class="block font-body text-body-md text-on-surface">Mehnaz Chowdhury</span>
+                  <span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-surface-variant">Sylhet · Yesterday</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant">
+                  <span data-design-text-token="body-md">1 item</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface">
+                  <span data-design-text-token="label-md">Nagad</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-label-lg text-on-surface tabular-nums">
+                  <span data-design-text-token="label-lg">৳890</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-surface-container-low text-success border border-outline-variant font-label text-label-sm">Delivered</span>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface">
+                <td class="px-gutter-lg py-gutter-md font-mono text-label-lg text-primary tabular-nums">
+                  <span data-design-text-token="label-lg">#AA-4089</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="body-md" class="block font-body text-body-md text-on-surface">Sadia Islam</span>
+                  <span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-surface-variant">Dhaka · Yesterday</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant">
+                  <span data-design-text-token="body-md">4 items</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface">
+                  <span data-design-text-token="label-md">bKash</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-label-lg text-on-surface tabular-nums">
+                  <span data-design-text-token="label-lg">৳3,120</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-surface-container-low text-success border border-outline-variant font-label text-label-sm">Delivered</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Bottom Split: Best-Selling Products & Recent Customer Activity -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+        <!-- Best-Selling Products -->
+        <div class="bg-surface-bright border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+                Best-Selling Products
+              </h2>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+                Top performers this month
+              </p>
+            </div>
+            <a href="#products" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">Manage</a>
+          </div>
+
+          <div class="divide-y divide-outline-variant">
+            <div class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <img src="images/image_1.png" alt="Elegant Pearl Necklace" class="w-12 h-12 rounded-lg object-cover border border-outline-variant shrink-0">
+                <div class="min-w-0">
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Elegant Pearl Necklace</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">142 sold · In stock (28)</p>
+                </div>
+              </div>
+              <span data-design-text-token="label-lg" class="font-mono text-label-lg text-primary tabular-nums shrink-0">৳1,26,380</span>
+            </div>
+
+            <div class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <img src="images/image_2.png" alt="Blush Satin Hair Claw" class="w-12 h-12 rounded-lg object-cover border border-outline-variant shrink-0">
+                <div class="min-w-0">
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Blush Satin Hair Claw</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-error">118 sold · Low stock (3)</p>
+                </div>
+              </div>
+              <span data-design-text-token="label-lg" class="font-mono text-label-lg text-primary tabular-nums shrink-0">৳46,020</span>
+            </div>
+
+            <div class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <img src="images/image_3.png" alt="Rose Gold Stud Earrings" class="w-12 h-12 rounded-lg object-cover border border-outline-variant shrink-0">
+                <div class="min-w-0">
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Rose Gold Stud Earrings</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">96 sold · In stock (19)</p>
+                </div>
+              </div>
+              <span data-design-text-token="label-lg" class="font-mono text-label-lg text-primary tabular-nums shrink-0">৳52,800</span>
+            </div>
+
+            <div class="pt-gutter-sm flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <img src="images/image_4.png" alt="Kids Pastel Butterfly Clips" class="w-12 h-12 rounded-lg object-cover border border-outline-variant shrink-0">
+                <div class="min-w-0">
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Kids Pastel Butterfly Clips</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">84 sold · In stock (34)</p>
+                </div>
+              </div>
+              <span data-design-text-token="label-lg" class="font-mono text-label-lg text-primary tabular-nums shrink-0">৳24,360</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Customer Activity -->
+        <div class="bg-surface-bright border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+                Recent Customer Activity
+              </h2>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+                Latest signups, reviews, and orders
+              </p>
+            </div>
+            <a href="#customers" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">View All</a>
+          </div>
+
+          <ul class="flex flex-col gap-gutter-md">
+            <li class="flex items-start gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low text-primary border border-outline-variant shrink-0">
+                <span class="material-symbols-outlined text-title-md">shopping_bag</span>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                  <span class="font-title">Tasnim Akter</span> placed order <span class="font-mono text-primary">#AA-4092</span>
+                </p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">15 minutes ago · bKash</p>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low text-primary border border-outline-variant shrink-0">
+                <span class="material-symbols-outlined text-title-md">star</span>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                  <span class="font-title">Nusrat Jahan</span> left a 5-star review on Elegant Pearl Necklace
+                </p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">1 hour ago · Verified Purchase</p>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low text-primary border border-outline-variant shrink-0">
+                <span class="material-symbols-outlined text-title-md">person_add</span>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                  <span class="font-title">Maliha Rahman</span> created a new customer account
+                </p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">3 hours ago · Dhaka</p>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low text-success border border-outline-variant shrink-0">
+                <span class="material-symbols-outlined text-title-md">local_shipping</span>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                  Order <span class="font-mono text-primary">#AA-4090</span> was marked as Delivered
+                </p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Yesterday · Sylhet</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const mobileBtn = document.getElementById('admin-mobile-menu-btn');
+      const mobileDrawer = document.getElementById('admin-mobile-drawer');
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', function () {
+          const isHidden = mobileDrawer.hasAttribute('hidden');
+          mobileDrawer.toggleAttribute('hidden', !isHidden);
+          mobileBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      document.querySelectorAll('.chart-range-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.chart-range-btn').forEach((b) => {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('text-on-surface-variant');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,1149 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Store Settings &amp; Content Management — Aesthetic Accessory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-blush-pink': '#F8D7E3',
+        'light-pink': '#FCEAF0',
+        'rose-pink': '#D96C91',
+        'rose-gold': '#C58B85',
+        'warm-white': '#FFFAFC',
+        'dark-charcoal': '#352B30',
+        'muted-gray': '#82777D',
+        'primary': '#9D3C60',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F8D7E3',
+        'on-primary-container': '#352B30',
+        'secondary': '#83514C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FCEAF0',
+        'on-secondary-container': '#352B30',
+        'surface': '#FFFAFC',
+        'on-surface': '#352B30',
+        'surface-bright': '#FFFFFF',
+        'surface-container-low': '#FCEAF0',
+        'surface-container': '#F8D7E3',
+        'surface-variant': '#EFDEE5',
+        'on-surface-variant': '#675B61',
+        'outline': '#82777D',
+        'outline-variant': '#DAC0C6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#176D28',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '72px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300;
+    }
+    .material-symbols-outlined.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 300;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Desktop Fixed Admin Sidebar -->
+  <aside aria-label="Admin sidebar navigation" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-surface-bright border-r border-outline-variant min-h-[1024px] sticky top-0 h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen|||h-[1024px]===h-screen">
+    <div class="px-gutter-lg py-gutter-lg border-b border-outline-variant flex items-center gap-gutter-sm">
+      <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-container text-primary shrink-0">
+        <span class="material-symbols-outlined text-title-md">diamond</span>
+      </span>
+      <div class="min-w-0">
+        <span data-design-text-token="title-md" class="block font-headline text-title-md text-on-surface truncate">
+          Aesthetic Accessory
+        </span>
+        <span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-surface-variant">
+          Admin Portal
+        </span>
+      </div>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+      <a href="#dashboard" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">dashboard</span>
+        <span data-design-text-token="label-lg">Dashboard</span>
+      </a>
+      <a href="#products" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">inventory_2</span>
+        <span data-design-text-token="label-lg">Products</span>
+      </a>
+      <a href="#categories" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">category</span>
+        <span data-design-text-token="label-lg">Categories</span>
+      </a>
+      <a href="#orders" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md">shopping_bag</span>
+          <span data-design-text-token="label-lg">Orders</span>
+        </span>
+        <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-surface-container-low text-primary border border-outline-variant font-mono text-label-sm tabular-nums">18</span>
+      </a>
+      <a href="#customers" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">group</span>
+        <span data-design-text-token="label-lg">Customers</span>
+      </a>
+      <a href="#reviews" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">star</span>
+        <span data-design-text-token="label-lg">Reviews</span>
+      </a>
+      <a href="#coupons" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">confirmation_number</span>
+        <span data-design-text-token="label-lg">Coupons</span>
+      </a>
+      <a href="#banners" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">photo_library</span>
+        <span data-design-text-token="label-lg">Banners</span>
+      </a>
+      <a href="#inventory" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md">warehouse</span>
+          <span data-design-text-token="label-lg">Inventory</span>
+        </span>
+        <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-surface-container-low text-error border border-outline-variant font-mono text-label-sm tabular-nums">7</span>
+      </a>
+      <a href="#reports" class="flex items-center gap-gutter-sm px-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">bar_chart</span>
+        <span data-design-text-token="label-lg">Reports</span>
+      </a>
+      <a href="#settings" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl bg-primary-container text-on-primary-container font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md text-primary">settings</span>
+        <span data-design-text-token="label-lg">Settings</span>
+      </a>
+    </nav>
+
+    <div class="p-gutter-md border-t border-outline-variant">
+      <a href="#logout" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl text-error hover:bg-surface-container-low transition-colors duration-state-change font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md">logout</span>
+        <span data-design-text-token="label-lg">Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content Shell -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Admin Top Bar -->
+    <header class="sticky top-0 z-30 bg-surface-bright border-b border-outline-variant">
+      <div class="px-gutter-md lg:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="admin-mobile-menu-btn" type="button" aria-label="Open admin menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface hover:bg-surface-container-low shrink-0">
+            <span class="material-symbols-outlined text-title-lg">menu</span>
+          </button>
+          <div class="min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface truncate">
+              Store Settings &amp; Content
+            </h1>
+            <p data-design-text-token="label-md" class="hidden sm:block font-label text-label-md text-on-surface-variant">
+              Manage store identity, banners, categories, coupons, shipping, payments, and footer
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button id="save-all-btn" type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-md py-gutter-xs font-label text-label-md hover:opacity-95 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-title-md">save</span>
+            <span data-design-text-token="label-md">Save All Changes</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Admin Drawer -->
+      <nav id="admin-mobile-drawer" hidden aria-label="Mobile admin navigation" class="lg:hidden border-t border-outline-variant bg-surface-bright px-gutter-md py-gutter-md">
+        <div class="grid grid-cols-2 gap-gutter-xs">
+          <a href="#dashboard" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Dashboard</a>
+          <a href="#products" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Products</a>
+          <a href="#categories" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Categories</a>
+          <a href="#orders" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Orders (18)</a>
+          <a href="#customers" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Customers</a>
+          <a href="#reviews" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Reviews</a>
+          <a href="#coupons" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Coupons</a>
+          <a href="#banners" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Banners</a>
+          <a href="#inventory" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Inventory (7)</a>
+          <a href="#reports" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-on-surface font-label text-label-md">Reports</a>
+          <a href="#settings" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg bg-primary-container text-primary font-label text-label-md">Settings</a>
+          <a href="#logout" data-design-text-token="label-md" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg text-error font-label text-label-md">Logout</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 px-gutter-md lg:px-gutter-xl py-gutter-lg max-w-7xl w-full mx-auto">
+
+      <!-- Global Feedback Banner Area (Success / Error States) -->
+      <div id="settings-feedback-area" class="mb-gutter-lg space-y-gutter-sm">
+        <!-- Live Success Example Banner (shown by default or triggered on save) -->
+        <div id="global-success-banner" role="status" class="flex items-start justify-between gap-gutter-md rounded-2xl bg-surface-container-low border border-success/40 px-gutter-md py-gutter-sm">
+          <div class="flex items-start gap-gutter-sm min-w-0">
+            <span class="material-symbols-outlined text-title-md text-success shrink-0 mt-0.5">check_circle</span>
+            <div class="min-w-0">
+              <p id="global-success-title" data-design-text-token="label-lg" class="font-label text-label-lg text-success">
+                Store settings are synced
+              </p>
+              <p id="global-success-msg" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                Edit any section below and click Save Changes to publish updates to the storefront.
+              </p>
+            </div>
+          </div>
+          <button type="button" onclick="this.parentElement.hidden = true" aria-label="Dismiss notification" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:bg-surface-bright shrink-0">
+            <span class="material-symbols-outlined text-title-md">close</span>
+          </button>
+        </div>
+
+        <!-- Global Error Banner (hidden until validation error or simulated error) -->
+        <div id="global-error-banner" hidden role="alert" class="flex items-start justify-between gap-gutter-md rounded-2xl bg-surface-container-low border border-error/40 px-gutter-md py-gutter-sm">
+          <div class="flex items-start gap-gutter-sm min-w-0">
+            <span class="material-symbols-outlined text-title-md text-error shrink-0 mt-0.5">error</span>
+            <div class="min-w-0">
+              <p id="global-error-title" data-design-text-token="label-lg" class="font-label text-label-lg text-error">
+                Unable to save changes
+              </p>
+              <p id="global-error-msg" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                Please fix the highlighted required fields before saving.
+              </p>
+            </div>
+          </div>
+          <button type="button" onclick="this.parentElement.hidden = true" aria-label="Dismiss error" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:bg-surface-bright shrink-0">
+            <span class="material-symbols-outlined text-title-md">close</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Organized Settings Layout: Secondary Settings Nav + Forms Column -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Settings Section Jump Sidebar (Sticky on xl, horizontal scroll chips on smaller viewports) -->
+        <aside aria-label="Settings sections navigation" class="xl:col-span-3 xl:sticky xl:top-24 bg-surface-bright rounded-2xl border border-outline-variant p-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-xs mb-gutter-sm pb-gutter-xs border-b border-outline-variant">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">
+              Settings Sections
+            </span>
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-surface-container-low text-primary border border-outline-variant font-mono text-label-sm">
+              13
+            </span>
+          </div>
+
+          <nav class="flex xl:flex-col gap-gutter-xs overflow-x-auto xl:overflow-visible pb-gutter-xs xl:pb-0">
+            <a href="#sec-store-info" data-design-text-token="label-md" class="shrink-0 flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xl bg-primary-container text-on-primary-container font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md text-primary">storefront</span>
+              <span>Store Information</span>
+            </a>
+            <a href="#sec-brand-logo" data-design-text-token="label-md" class="shrink-0 flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md">verified</span>
+              <span>Brand Logo</span>
+            </a>
+            <a href="#sec-brand-slogan" data-design-text-token="label-md" class="shrink-0 flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md">format_quote</span>
+              <span>Brand Slogan</span>
+            </a>
+            <a href="#sec-contact-info" data-design-text-token="label-md" class="shrink-0 flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md">call</span>
+              <span>Contact Information</span>
+            </a>
+            <a href="#sec-social-links" data-design-text-token="label-md" class="shrink-0 flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md">share</span>
+              <span>Social Media Links</span>
+            </a>
+            <a href="#sec-hero-banner" data-design-text-token="label-md" class="shrink-0 flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md">panorama</span>
+              <span>Homepage Hero Banner</span>
+            </a>
+            <a href="#sec-promo-banners" data-design-text-token="label-md" class="shrink-0 flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md">campaign</span>
+              <span>Promotional Banners</span>
+            </a>
+            <a href="#sec-categories" data-design-text-token="label-md" class="shrink-0 flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md">category</span>
+              <span>Category Management</span>
+            </a>
+            <a href="#sec-coupons" data-design-text-token="label-md" class="shrink-0 flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md">confirmation_number</span>
+              <span>Coupon Management</span>
+            </a>
+            <a href="#sec-shipping" data-design-text-token="label-md" class="shrink-0 flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md">local_shipping</span>
+              <span>Shipping Charges</span>
+            </a>
+            <a href="#sec-payments" data-design-text-token="label-md" class="shrink-0 flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md">payments</span>
+              <span>Payment Methods</span>
+            </a>
+            <a href="#sec-return-policy" data-design-text-token="label-md" class="shrink-0 flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md">assignment_return</span>
+              <span>Return Policy</span>
+            </a>
+            <a href="#sec-footer" data-design-text-token="label-md" class="shrink-0 flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md">web_asset</span>
+              <span>Website Footer Content</span>
+            </a>
+          </nav>
+        </aside>
+
+        <!-- Settings Forms Column -->
+        <div class="xl:col-span-9 space-y-gutter-lg min-w-0">
+
+          <!-- 1. Store Information -->
+          <section id="sec-store-info" class="bg-surface-bright rounded-2xl border border-outline-variant p-gutter-lg">
+            <div class="flex flex-wrap items-start justify-between gap-gutter-sm pb-gutter-md mb-gutter-md border-b border-outline-variant">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                  1. Store Information
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Core boutique identity, currency format, and storefront availability.
+                </p>
+              </div>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-surface-container-low text-success border border-outline-variant font-label text-label-sm">
+                Store Live
+              </span>
+            </div>
+
+            <form class="settings-form space-y-gutter-md" data-section="Store Information">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div>
+                  <label for="store-name" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">
+                    Store Name <span class="text-error">*</span>
+                  </label>
+                  <input id="store-name" type="text" required value="Aesthetic Accessory" class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+                <div>
+                  <label for="legal-name" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">
+                    Legal Business Name
+                  </label>
+                  <input id="legal-name" type="text" value="Aesthetic Accessory Boutique Ltd." class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+                <div>
+                  <label for="store-currency" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">
+                    Default Currency
+                  </label>
+                  <select id="store-currency" class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                    <option selected>BDT (৳) — Bangladeshi Taka</option>
+                    <option>USD ($) — US Dollar</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="store-status" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">
+                    Storefront Mode
+                  </label>
+                  <select id="store-status" class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                    <option selected>Active (Open to Customers)</option>
+                    <option>Maintenance Mode</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="section-feedback" hidden></div>
+
+              <div class="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-xs">
+                <button type="submit" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-md hover:opacity-95 transition-opacity duration-state-change">
+                  <span class="material-symbols-outlined text-title-md">save</span>
+                  <span data-design-text-token="label-md">Save Changes</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- 2. Brand Logo -->
+          <section id="sec-brand-logo" class="bg-surface-bright rounded-2xl border border-outline-variant p-gutter-lg">
+            <div class="pb-gutter-md mb-gutter-md border-b border-outline-variant">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                2. Brand Logo
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Primary header wordmark, emblem, and browser favicon preview.
+              </p>
+            </div>
+
+            <form class="settings-form space-y-gutter-md" data-section="Brand Logo">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="rounded-2xl bg-surface-container-low border border-outline-variant p-gutter-md flex items-center gap-gutter-md">
+                  <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary-container text-primary border border-outline-variant shrink-0">
+                    <span class="material-symbols-outlined text-headline-sm">diamond</span>
+                  </span>
+                  <div class="min-w-0">
+                    <span data-design-text-token="title-md" class="block font-headline text-title-md text-on-surface">Aesthetic Accessory</span>
+                    <span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-surface-variant">Primary Header Logo (SVG / PNG)</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col justify-center gap-gutter-sm">
+                  <label for="logo-upload" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                    Upload New Logo File
+                  </label>
+                  <input id="logo-upload" type="file" accept="image/*" class="block w-full text-body-md text-on-surface file:mr-gutter-sm file:py-gutter-xs file:px-gutter-md file:rounded-full file:border file:border-outline-variant file:font-label file:text-label-md file:bg-surface-container-low file:text-primary hover:file:bg-primary-container">
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">
+                    Recommended: Transparent PNG or SVG, min 240×80px.
+                  </p>
+                </div>
+              </div>
+
+              <div class="section-feedback" hidden></div>
+
+              <div class="flex items-center justify-end">
+                <button type="submit" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-md hover:opacity-95 transition-opacity duration-state-change">
+                  <span class="material-symbols-outlined text-title-md">save</span>
+                  <span data-design-text-token="label-md">Save Changes</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- 3. Brand Slogan -->
+          <section id="sec-brand-slogan" class="bg-surface-bright rounded-2xl border border-outline-variant p-gutter-lg">
+            <div class="pb-gutter-md mb-gutter-md border-b border-outline-variant">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                3. Brand Slogan &amp; Announcement
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Bilingual brand taglines and top announcement bar message.
+              </p>
+            </div>
+
+            <form class="settings-form space-y-gutter-md" data-section="Brand Slogan">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="md:col-span-2">
+                  <label for="slogan-en" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">
+                    English Tagline <span class="text-error">*</span>
+                  </label>
+                  <input id="slogan-en" type="text" required value="Little Charms, Endless Elegance." class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+                <div class="md:col-span-2">
+                  <label for="announcement-bar" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">
+                    Storefront Announcement Bar Text
+                  </label>
+                  <input id="announcement-bar" type="text" value="Welcome to Aesthetic Accessory – Discover Your Beauty!" class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+              </div>
+
+              <div class="section-feedback" hidden></div>
+
+              <div class="flex items-center justify-end">
+                <button type="submit" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-md hover:opacity-95 transition-opacity duration-state-change">
+                  <span class="material-symbols-outlined text-title-md">save</span>
+                  <span data-design-text-token="label-md">Save Changes</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- 4. Contact Information -->
+          <section id="sec-contact-info" class="bg-surface-bright rounded-2xl border border-outline-variant p-gutter-lg">
+            <div class="pb-gutter-md mb-gutter-md border-b border-outline-variant">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                4. Contact Information
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Customer support channels, boutique address, and operating hours.
+              </p>
+            </div>
+
+            <form class="settings-form space-y-gutter-md" data-section="Contact Information">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div>
+                  <label for="contact-email" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">
+                    Support Email <span class="text-error">*</span>
+                  </label>
+                  <input id="contact-email" type="email" required value="support@aestheticaccessory.com" class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+                <div>
+                  <label for="contact-phone" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">
+                    Customer Care Phone <span class="text-error">*</span>
+                  </label>
+                  <input id="contact-phone" type="tel" required value="+880 1700-000000" class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-mono text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+                <div>
+                  <label for="contact-whatsapp" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">
+                    WhatsApp Order Line
+                  </label>
+                  <input id="contact-whatsapp" type="tel" value="+880 1800-000000" class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-mono text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+                <div>
+                  <label for="contact-hours" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">
+                    Support Hours
+                  </label>
+                  <input id="contact-hours" type="text" value="Sat–Thu, 10:00 AM – 8:00 PM" class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+                <div class="md:col-span-2">
+                  <label for="contact-address" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">
+                    Boutique Studio Address
+                  </label>
+                  <input id="contact-address" type="text" value="House 22, Road 11, Banani, Dhaka 1213, Bangladesh" class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+              </div>
+
+              <div class="section-feedback" hidden></div>
+
+              <div class="flex items-center justify-end">
+                <button type="submit" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-md hover:opacity-95 transition-opacity duration-state-change">
+                  <span class="material-symbols-outlined text-title-md">save</span>
+                  <span data-design-text-token="label-md">Save Changes</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- 5. Social Media Links -->
+          <section id="sec-social-links" class="bg-surface-bright rounded-2xl border border-outline-variant p-gutter-lg">
+            <div class="pb-gutter-md mb-gutter-md border-b border-outline-variant">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                5. Social Media Links
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Official social profiles linked in the storefront header, contact page, and footer.
+              </p>
+            </div>
+
+            <form class="settings-form space-y-gutter-md" data-section="Social Media Links">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div>
+                  <label for="social-fb" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">Facebook Page URL</label>
+                  <input id="social-fb" type="url" value="https://facebook.com/aestheticaccessory" class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+                <div>
+                  <label for="social-ig" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">Instagram URL</label>
+                  <input id="social-ig" type="url" value="https://instagram.com/aestheticaccessory" class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+                <div>
+                  <label for="social-tt" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">TikTok URL</label>
+                  <input id="social-tt" type="url" value="https://tiktok.com/@aestheticaccessory" class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+                <div>
+                  <label for="social-yt" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">YouTube Channel URL</label>
+                  <input id="social-yt" type="url" value="https://youtube.com/@aestheticaccessory" class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+              </div>
+
+              <div class="section-feedback" hidden></div>
+
+              <div class="flex items-center justify-end">
+                <button type="submit" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-md hover:opacity-95 transition-opacity duration-state-change">
+                  <span class="material-symbols-outlined text-title-md">save</span>
+                  <span data-design-text-token="label-md">Save Changes</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- 6. Homepage Hero Banner -->
+          <section id="sec-hero-banner" class="bg-surface-bright rounded-2xl border border-outline-variant p-gutter-lg">
+            <div class="pb-gutter-md mb-gutter-md border-b border-outline-variant">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                6. Homepage Hero Banner
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Main editorial hero image, headline copy, and primary call-to-action buttons.
+              </p>
+            </div>
+
+            <form class="settings-form space-y-gutter-md" data-section="Homepage Hero Banner">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-start">
+                <div class="md:col-span-5">
+                  <div class="rounded-2xl overflow-hidden border border-outline-variant bg-surface-container-low">
+                    <img src="images/image_1.png" alt="Homepage Hero Banner Preview" class="w-full h-44 object-cover">
+                  </div>
+                  <label for="hero-image-file" data-design-text-token="label-sm" class="block font-label text-label-sm text-on-surface-variant mt-gutter-xs">
+                    Replace Hero Image (1440×640px recommended)
+                  </label>
+                  <input id="hero-image-file" type="file" accept="image/*" class="mt-1 block w-full text-label-md text-on-surface file:mr-gutter-sm file:py-1 file:px-gutter-sm file:rounded-full file:border file:border-outline-variant file:font-label file:text-label-sm file:bg-surface-container-low file:text-primary">
+                </div>
+
+                <div class="md:col-span-7 space-y-gutter-sm">
+                  <div>
+                    <label for="hero-headline" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">
+                      Hero Headline <span class="text-error">*</span>
+                    </label>
+                    <input id="hero-headline" type="text" required value="Timeless Elegance for Every Moment" class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                  </div>
+                  <div>
+                    <label for="hero-sub" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">
+                      Hero Subheadline
+                    </label>
+                    <textarea id="hero-sub" rows="2" class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">Handpicked jewelry, hair accessories, and pastel treasures crafted for women and kids.</textarea>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                    <div>
+                      <label for="hero-cta-1" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">Primary CTA Label</label>
+                      <input id="hero-cta-1" type="text" value="Shop Women&#39;s" class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                    </div>
+                    <div>
+                      <label for="hero-cta-2" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">Secondary CTA Label</label>
+                      <input id="hero-cta-2" type="text" value="Shop Kids&#39;" class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-feedback" hidden></div>
+
+              <div class="flex items-center justify-end">
+                <button type="submit" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-md hover:opacity-95 transition-opacity duration-state-change">
+                  <span class="material-symbols-outlined text-title-md">save</span>
+                  <span data-design-text-token="label-md">Save Changes</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- 7. Promotional Banners -->
+          <section id="sec-promo-banners" class="bg-surface-bright rounded-2xl border border-outline-variant p-gutter-lg">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md mb-gutter-md border-b border-outline-variant">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                  7. Promotional Banners
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Manage seasonal campaign banners shown on the Homepage and Offers page.
+                </p>
+              </div>
+            </div>
+
+            <form class="settings-form space-y-gutter-md" data-section="Promotional Banners">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="rounded-2xl border border-outline-variant bg-surface p-gutter-md space-y-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Banner #1 — Festive Offers</span>
+                    <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+                      <input type="checkbox" checked class="rounded border-outline-variant text-primary focus:ring-primary/20">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Active</span>
+                    </label>
+                  </div>
+                  <img src="images/image_2.png" alt="Festive Offers Banner" class="w-full h-28 object-cover rounded-xl border border-outline-variant">
+                  <input type="text" aria-label="Banner 1 Title" value="Beautiful Deals, Just for You!" class="w-full rounded-xl border border-outline-variant bg-surface-bright px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface">
+                  <input type="text" aria-label="Banner 1 Target URL" value="/offers" class="w-full rounded-xl border border-outline-variant bg-surface-bright px-gutter-sm py-gutter-xs font-mono text-label-md text-on-surface-variant">
+                </div>
+
+                <div class="rounded-2xl border border-outline-variant bg-surface p-gutter-md space-y-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Banner #2 — Kids&#39; Editorial</span>
+                    <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+                      <input type="checkbox" checked class="rounded border-outline-variant text-primary focus:ring-primary/20">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Active</span>
+                    </label>
+                  </div>
+                  <img src="images/image_3.png" alt="Kids Editorial Banner" class="w-full h-28 object-cover rounded-xl border border-outline-variant">
+                  <input type="text" aria-label="Banner 2 Title" value="Cute Pastel Clips &amp; Gift Sets" class="w-full rounded-xl border border-outline-variant bg-surface-bright px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface">
+                  <input type="text" aria-label="Banner 2 Target URL" value="/kids-collection" class="w-full rounded-xl border border-outline-variant bg-surface-bright px-gutter-sm py-gutter-xs font-mono text-label-md text-on-surface-variant">
+                </div>
+              </div>
+
+              <div class="section-feedback" hidden></div>
+
+              <div class="flex items-center justify-end">
+                <button type="submit" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-md hover:opacity-95 transition-opacity duration-state-change">
+                  <span class="material-symbols-outlined text-title-md">save</span>
+                  <span data-design-text-token="label-md">Save Changes</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- 8. Category Management -->
+          <section id="sec-categories" class="bg-surface-bright rounded-2xl border border-outline-variant p-gutter-lg">
+            <div class="pb-gutter-md mb-gutter-md border-b border-outline-variant">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                8. Category Management
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Control storefront category titles, display order, and visibility.
+              </p>
+            </div>
+
+            <form class="settings-form space-y-gutter-md" data-section="Category Management">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm rounded-xl border border-outline-variant bg-surface p-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <img src="images/image_4.png" alt="Necklaces" class="w-10 h-10 rounded-lg object-cover shrink-0">
+                    <div class="min-w-0">
+                      <span data-design-text-token="label-lg" class="block font-label text-label-lg text-on-surface truncate">Necklaces</span>
+                      <span data-design-text-token="label-sm" class="block font-mono text-label-sm text-on-surface-variant">Order: 1</span>
+                    </div>
+                  </div>
+                  <input type="checkbox" checked aria-label="Toggle Necklaces visibility" class="rounded border-outline-variant text-primary focus:ring-primary/20">
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-sm rounded-xl border border-outline-variant bg-surface p-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <img src="images/image_5.png" alt="Earrings" class="w-10 h-10 rounded-lg object-cover shrink-0">
+                    <div class="min-w-0">
+                      <span data-design-text-token="label-lg" class="block font-label text-label-lg text-on-surface truncate">Earrings</span>
+                      <span data-design-text-token="label-sm" class="block font-mono text-label-sm text-on-surface-variant">Order: 2</span>
+                    </div>
+                  </div>
+                  <input type="checkbox" checked aria-label="Toggle Earrings visibility" class="rounded border-outline-variant text-primary focus:ring-primary/20">
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-sm rounded-xl border border-outline-variant bg-surface p-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <img src="images/image_6.png" alt="Bracelets" class="w-10 h-10 rounded-lg object-cover shrink-0">
+                    <div class="min-w-0">
+                      <span data-design-text-token="label-lg" class="block font-label text-label-lg text-on-surface truncate">Bracelets</span>
+                      <span data-design-text-token="label-sm" class="block font-mono text-label-sm text-on-surface-variant">Order: 3</span>
+                    </div>
+                  </div>
+                  <input type="checkbox" checked aria-label="Toggle Bracelets visibility" class="rounded border-outline-variant text-primary focus:ring-primary/20">
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-sm rounded-xl border border-outline-variant bg-surface p-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <img src="images/image_7.png" alt="Rings" class="w-10 h-10 rounded-lg object-cover shrink-0">
+                    <div class="min-w-0">
+                      <span data-design-text-token="label-lg" class="block font-label text-label-lg text-on-surface truncate">Rings</span>
+                      <span data-design-text-token="label-sm" class="block font-mono text-label-sm text-on-surface-variant">Order: 4</span>
+                    </div>
+                  </div>
+                  <input type="checkbox" checked aria-label="Toggle Rings visibility" class="rounded border-outline-variant text-primary focus:ring-primary/20">
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-sm rounded-xl border border-outline-variant bg-surface p-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <img src="images/image_8.png" alt="Hair Accessories" class="w-10 h-10 rounded-lg object-cover shrink-0">
+                    <div class="min-w-0">
+                      <span data-design-text-token="label-lg" class="block font-label text-label-lg text-on-surface truncate">Hair Clips</span>
+                      <span data-design-text-token="label-sm" class="block font-mono text-label-sm text-on-surface-variant">Order: 5</span>
+                    </div>
+                  </div>
+                  <input type="checkbox" checked aria-label="Toggle Hair Clips visibility" class="rounded border-outline-variant text-primary focus:ring-primary/20">
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-sm rounded-xl border border-outline-variant bg-surface p-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <img src="images/image_9.png" alt="Kids Collection" class="w-10 h-10 rounded-lg object-cover shrink-0">
+                    <div class="min-w-0">
+                      <span data-design-text-token="label-lg" class="block font-label text-label-lg text-on-surface truncate">Kids&#39; Picks</span>
+                      <span data-design-text-token="label-sm" class="block font-mono text-label-sm text-on-surface-variant">Order: 6</span>
+                    </div>
+                  </div>
+                  <input type="checkbox" checked aria-label="Toggle Kids Picks visibility" class="rounded border-outline-variant text-primary focus:ring-primary/20">
+                </div>
+              </div>
+
+              <div class="section-feedback" hidden></div>
+
+              <div class="flex items-center justify-end">
+                <button type="submit" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-md hover:opacity-95 transition-opacity duration-state-change">
+                  <span class="material-symbols-outlined text-title-md">save</span>
+                  <span data-design-text-token="label-md">Save Changes</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- 9. Coupon Management -->
+          <section id="sec-coupons" class="bg-surface-bright rounded-2xl border border-outline-variant p-gutter-lg">
+            <div class="pb-gutter-md mb-gutter-md border-b border-outline-variant">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                9. Coupon Management
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Configure sample promotional discount codes, minimum spend, and active status.
+              </p>
+            </div>
+
+            <form class="settings-form space-y-gutter-md" data-section="Coupon Management">
+              <div class="overflow-x-auto rounded-xl border border-outline-variant">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-surface-container-low border-b border-outline-variant">
+                      <th data-design-text-token="label-md" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface">Code</th>
+                      <th data-design-text-token="label-md" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface">Discount</th>
+                      <th data-design-text-token="label-md" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface">Min Order</th>
+                      <th data-design-text-token="label-md" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface">Active</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant">
+                    <tr>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-body-md text-primary">WELCOME10</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-body-md text-on-surface tabular-nums">10% OFF</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-body-md text-on-surface tabular-nums">৳800</td>
+                      <td class="px-gutter-md py-gutter-sm"><input type="checkbox" checked aria-label="WELCOME10 active" class="rounded border-outline-variant text-primary focus:ring-primary/20"></td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-body-md text-primary">PINKBLOOM</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-body-md text-on-surface tabular-nums">৳150 OFF</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-body-md text-on-surface tabular-nums">৳1,500</td>
+                      <td class="px-gutter-md py-gutter-sm"><input type="checkbox" checked aria-label="PINKBLOOM active" class="rounded border-outline-variant text-primary focus:ring-primary/20"></td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-body-md text-primary">FREESHIP</td>
+                      <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">Free Dhaka Delivery</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-body-md text-on-surface tabular-nums">৳1,000</td>
+                      <td class="px-gutter-md py-gutter-sm"><input type="checkbox" aria-label="FREESHIP active" class="rounded border-outline-variant text-primary focus:ring-primary/20"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="section-feedback" hidden></div>
+
+              <div class="flex items-center justify-end">
+                <button type="submit" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-md hover:opacity-95 transition-opacity duration-state-change">
+                  <span class="material-symbols-outlined text-title-md">save</span>
+                  <span data-design-text-token="label-md">Save Changes</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- 10. Shipping Charges -->
+          <section id="sec-shipping" class="bg-surface-bright rounded-2xl border border-outline-variant p-gutter-lg">
+            <div class="pb-gutter-md mb-gutter-md border-b border-outline-variant">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                10. Shipping Charges
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Delivery fees across Bangladesh and free-shipping order threshold.
+              </p>
+            </div>
+
+            <form class="settings-form space-y-gutter-md" data-section="Shipping Charges">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+                <div>
+                  <label for="ship-dhaka" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">
+                    Inside Dhaka (৳) <span class="text-error">*</span>
+                  </label>
+                  <input id="ship-dhaka" type="number" min="0" required value="60" class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-mono text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+                <div>
+                  <label for="ship-outside" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">
+                    Outside Dhaka (৳) <span class="text-error">*</span>
+                  </label>
+                  <input id="ship-outside" type="number" min="0" required value="120" class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-mono text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+                <div>
+                  <label for="ship-free" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">
+                    Free Shipping Over (৳)
+                  </label>
+                  <input id="ship-free" type="number" min="0" value="2000" class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-mono text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+              </div>
+
+              <div class="section-feedback" hidden></div>
+
+              <div class="flex items-center justify-end">
+                <button type="submit" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-md hover:opacity-95 transition-opacity duration-state-change">
+                  <span class="material-symbols-outlined text-title-md">save</span>
+                  <span data-design-text-token="label-md">Save Changes</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- 11. Payment Methods -->
+          <section id="sec-payments" class="bg-surface-bright rounded-2xl border border-outline-variant p-gutter-lg">
+            <div class="pb-gutter-md mb-gutter-md border-b border-outline-variant">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                11. Payment Methods
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Enable or configure checkout payment gateways available to customers.
+              </p>
+            </div>
+
+            <form class="settings-form space-y-gutter-md" data-section="Payment Methods">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+                <label class="rounded-2xl border border-outline-variant bg-surface p-gutter-md flex items-start justify-between gap-gutter-sm cursor-pointer">
+                  <div>
+                    <span data-design-text-token="label-lg" class="block font-label text-label-lg text-on-surface">Cash on Delivery</span>
+                    <span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-surface-variant">Pay at doorstep</span>
+                  </div>
+                  <input type="checkbox" checked class="mt-1 rounded border-outline-variant text-primary focus:ring-primary/20">
+                </label>
+
+                <label class="rounded-2xl border border-outline-variant bg-surface p-gutter-md flex items-start justify-between gap-gutter-sm cursor-pointer">
+                  <div>
+                    <span data-design-text-token="label-lg" class="block font-label text-label-lg text-on-surface">bKash</span>
+                    <span data-design-text-token="label-sm" class="block font-mono text-label-sm text-on-surface-variant">01700-000000</span>
+                  </div>
+                  <input type="checkbox" checked class="mt-1 rounded border-outline-variant text-primary focus:ring-primary/20">
+                </label>
+
+                <label class="rounded-2xl border border-outline-variant bg-surface p-gutter-md flex items-start justify-between gap-gutter-sm cursor-pointer">
+                  <div>
+                    <span data-design-text-token="label-lg" class="block font-label text-label-lg text-on-surface">Nagad</span>
+                    <span data-design-text-token="label-sm" class="block font-mono text-label-sm text-on-surface-variant">01800-000000</span>
+                  </div>
+                  <input type="checkbox" checked class="mt-1 rounded border-outline-variant text-primary focus:ring-primary/20">
+                </label>
+              </div>
+
+              <div class="section-feedback" hidden></div>
+
+              <div class="flex items-center justify-end">
+                <button type="submit" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-md hover:opacity-95 transition-opacity duration-state-change">
+                  <span class="material-symbols-outlined text-title-md">save</span>
+                  <span data-design-text-token="label-md">Save Changes</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- 12. Return Policy -->
+          <section id="sec-return-policy" class="bg-surface-bright rounded-2xl border border-outline-variant p-gutter-lg">
+            <div class="pb-gutter-md mb-gutter-md border-b border-outline-variant">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                12. Return Policy
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Editable placeholder return window and summary displayed on the Return &amp; Exchange Policy page.
+              </p>
+            </div>
+
+            <form class="settings-form space-y-gutter-md" data-section="Return Policy">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+                <div>
+                  <label for="return-days" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">
+                    Return Window (Days) <span class="text-error">*</span>
+                  </label>
+                  <input id="return-days" type="number" min="1" required value="7" class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-mono text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20">
+                </div>
+                <div class="md:col-span-2">
+                  <label for="return-summary" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">
+                    Policy Summary Text <span class="text-error">*</span>
+                  </label>
+                  <textarea id="return-summary" rows="3" required class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">Items may be returned or exchanged within 7 days of delivery if unused, unworn, and in original packaging with tags intact. Damaged or incorrect items are replaced at no extra cost.</textarea>
+                </div>
+              </div>
+
+              <div class="section-feedback" hidden></div>
+
+              <div class="flex items-center justify-end">
+                <button type="submit" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-md hover:opacity-95 transition-opacity duration-state-change">
+                  <span class="material-symbols-outlined text-title-md">save</span>
+                  <span data-design-text-token="label-md">Save Changes</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- 13. Website Footer Content -->
+          <section id="sec-footer" class="bg-surface-bright rounded-2xl border border-outline-variant p-gutter-lg">
+            <div class="pb-gutter-md mb-gutter-md border-b border-outline-variant">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+                13. Website Footer Content
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Footer brand description, copyright notice, and payment badge line.
+              </p>
+            </div>
+
+            <form class="settings-form space-y-gutter-md" data-section="Website Footer Content">
+              <div class="space-y-gutter-sm">
+                <div>
+                  <label for="footer-bio" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">
+                    Footer Brand Bio
+                  </label>
+                  <textarea id="footer-bio" rows="2" class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">Soft, timeless accessories crafted to bring joy to little ones and confidence to women.</textarea>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <div>
+                    <label for="footer-copyright" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">
+                      Copyright Notice <span class="text-error">*</span>
+                    </label>
+                    <input id="footer-copyright" type="text" required value="© 2026 Aesthetic Accessory. All Rights Reserved." class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                  </div>
+                  <div>
+                    <label for="footer-payments" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-gutter-xs">
+                      Accepted Payment Label
+                    </label>
+                    <input id="footer-payments" type="text" value="Cash on Delivery · bKash · Nagad" class="w-full rounded-xl border border-outline-variant bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-feedback" hidden></div>
+
+              <div class="flex items-center justify-end">
+                <button type="submit" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-md hover:opacity-95 transition-opacity duration-state-change">
+                  <span class="material-symbols-outlined text-title-md">save</span>
+                  <span data-design-text-token="label-md">Save Changes</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const mobileMenuBtn = document.getElementById('admin-mobile-menu-btn');
+      const mobileDrawer = document.getElementById('admin-mobile-drawer');
+
+      if (mobileMenuBtn && mobileDrawer) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isOpen = !mobileDrawer.hidden;
+          mobileDrawer.hidden = isOpen;
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      const globalSuccess = document.getElementById('global-success-banner');
+      const globalSuccessTitle = document.getElementById('global-success-title');
+      const globalSuccessMsg = document.getElementById('global-success-msg');
+      const globalError = document.getElementById('global-error-banner');
+      const globalErrorTitle = document.getElementById('global-error-title');
+      const globalErrorMsg = document.getElementById('global-error-msg');
+
+      function showSectionFeedback(form, isSuccess, title, message) {
+        const box = form.querySelector('.section-feedback');
+        if (!box) return;
+        box.hidden = false;
+        box.className = isSuccess
+          ? 'section-feedback flex items-center gap-gutter-xs rounded-xl bg-surface-container-low border border-success/40 px-gutter-md py-gutter-xs text-success font-label text-label-md'
+          : 'section-feedback flex items-center gap-gutter-xs rounded-xl bg-surface-container-low border border-error/40 px-gutter-md py-gutter-xs text-error font-label text-label-md';
+        box.innerHTML = `
+          <span class="material-symbols-outlined text-title-md">${isSuccess ? 'check_circle' : 'error'}</span>
+          <span><strong>${title}:</strong> ${message}</span>
+        `;
+      }
+
+      document.querySelectorAll('.settings-form').forEach((form) => {
+        form.setAttribute('novalidate', 'true');
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const sectionName = form.getAttribute('data-section') || 'Settings';
+          const requiredFields = Array.from(form.querySelectorAll('[required]'));
+          const invalid = requiredFields.filter((el) => !el.value || !el.value.trim());
+
+          requiredFields.forEach((el) => {
+            if (!el.value || !el.value.trim()) {
+              el.classList.add('border-error');
+            } else {
+              el.classList.remove('border-error');
+            }
+          });
+
+          if (invalid.length > 0) {
+            showSectionFeedback(form, false, 'Validation Error', 'Please complete all required fields marked with *.');
+            globalErrorTitle.textContent = `Could not save ${sectionName}`;
+            globalErrorMsg.textContent = 'One or more required fields are empty. Please review the highlighted inputs.';
+            globalError.hidden = false;
+            globalSuccess.hidden = true;
+            invalid[0].focus();
+            return;
+          }
+
+          showSectionFeedback(form, true, 'Saved', `${sectionName} updated successfully.`);
+          globalSuccessTitle.textContent = `${sectionName} saved`;
+          globalSuccessMsg.textContent = 'Your updates have been applied to the storefront.';
+          globalSuccess.hidden = false;
+          globalError.hidden = true;
+        });
+      });
+
+      const saveAllBtn = document.getElementById('save-all-btn');
+      if (saveAllBtn) {
+        saveAllBtn.addEventListener('click', () => {
+          const allForms = Array.from(document.querySelectorAll('.settings-form'));
+          let hasErrors = false;
+          allForms.forEach((form) => {
+            const invalid = Array.from(form.querySelectorAll('[required]')).filter((el) => !el.value || !el.value.trim());
+            if (invalid.length > 0) {
+              hasErrors = true;
+              showSectionFeedback(form, false, 'Validation Error', 'Please complete all required fields.');
+            }
+          });
+          if (hasErrors) {
+            globalErrorTitle.textContent = 'Some sections have missing fields';
+            globalErrorMsg.textContent = 'Please fill in all required fields before saving all changes.';
+            globalError.hidden = false;
+            globalSuccess.hidden = true;
+          } else {
+            globalSuccessTitle.textContent = 'All store settings saved';
+            globalSuccessMsg.textContent = 'All 13 settings & content sections are up to date.';
+            globalSuccess.hidden = false;
+            globalError.hidden = true;
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
