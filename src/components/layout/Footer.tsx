@@ -94,7 +94,6 @@ export function Footer({ showNewsletter = true }: FooterProps) {
             Fashionable, trustworthy accessories for women and children—crafted to bring everyday
             joy.
           </p>
-          <p className="font-label text-label-md text-primary">{BRAND.sloganBn}</p>
           <p className="font-label text-label-md text-on-surface-variant">{BRAND.taglineEn}</p>
         </div>
 

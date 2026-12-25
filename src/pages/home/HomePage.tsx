@@ -80,7 +80,6 @@ export function HomePage() {
               Discover beautiful accessories for women and little ones. Find something special for
               every occasion.
             </p>
-            <p className="font-label text-label-md text-primary">{BRAND.sloganBn}</p>
             <div className="flex w-full flex-col gap-gutter-sm pt-gutter-xs sm:w-auto sm:flex-row">
               <Button asChild size="lg">
                 <Link to={ROUTES.women}>
@@ -107,11 +106,9 @@ export function HomePage() {
                 <span className="whitespace-nowrap font-label text-label-md text-on-surface">
                   Women &amp; Kids Boutique
                 </span>
-                <img
-                  src="/images/stitch/brand-slogan-bn.png"
-                  alt={BRAND.sloganBn}
-                  className="h-5 w-auto shrink-0 object-contain sm:h-6"
-                />
+                <span className="whitespace-nowrap font-label text-label-sm text-secondary">
+                  {BRAND.taglineEn}
+                </span>
               </div>
             </div>
           </div>

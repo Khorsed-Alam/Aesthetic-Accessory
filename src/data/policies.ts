@@ -266,7 +266,7 @@ export const POLICY_DOCUMENTS: Record<string, PolicyDocument> = {
         id: 'ip',
         heading: '8. Intellectual Property',
         paragraphs: [
-          '[Placeholder] Brand names, slogans ("Where Beauty Meets Trust." / "ছোটদের হাসি, বড়দের আস্থা।"), photography, and design assets belong to Aesthetic Accessory and may not be reproduced without permission.',
+          '[Placeholder] Brand names, slogans ("Where Beauty Meets Trust."), photography, and design assets belong to Aesthetic Accessory and may not be reproduced without permission.',
         ],
       },
       {

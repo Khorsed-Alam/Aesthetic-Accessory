@@ -124,7 +124,7 @@ export function Header({
               <DrawerContent side="left">
                 <DrawerHeader>
                   <DrawerTitle>{BRAND.name}</DrawerTitle>
-                  <DrawerDescription>{BRAND.sloganBn}</DrawerDescription>
+                  <DrawerDescription>{BRAND.taglineEn}</DrawerDescription>
                 </DrawerHeader>
                 <nav
                   aria-label="Mobile navigation"

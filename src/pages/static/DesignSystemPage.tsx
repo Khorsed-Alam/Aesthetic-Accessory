@@ -185,7 +185,7 @@ export function DesignSystemPage() {
               Shop by Category — Section Heading
             </p>
             <p className="font-headline text-headline-sm text-on-surface">
-              Subheading — ছোটদের হাসি, বড়দের আস্থা।
+              Subheading — Where Beauty Meets Trust.
             </p>
             <p className="max-w-prose font-body text-body-lg text-on-surface-variant">
               Body Large: Curated everyday accessories for women and joyful little moments for kids.

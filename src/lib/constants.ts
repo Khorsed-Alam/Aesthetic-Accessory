@@ -1,6 +1,5 @@
 export const BRAND = {
   name: 'Aesthetic Accessory',
-  sloganBn: 'ছোটদের হাসি, বড়দের আস্থা।',
   taglineEn: 'Where Beauty Meets Trust.',
   splashTagline: 'Elegance in Every Detail',
   splashLoading: 'Preparing something beautiful...',

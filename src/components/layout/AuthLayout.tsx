@@ -42,7 +42,6 @@ export function AuthLayout({
                 )}
               </div>
               <div className="flex flex-col gap-gutter-xs border-t border-outline-variant bg-surface-container-low p-gutter-lg sm:p-gutter-xl">
-                <span className="font-label text-label-md text-secondary">{BRAND.sloganBn}</span>
                 <p className="font-body text-body-md text-on-surface-variant text-pretty">
                   {BRAND.taglineEn} Thoughtfully curated accessories for women and little ones.
                 </p>

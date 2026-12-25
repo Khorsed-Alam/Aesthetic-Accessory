@@ -61,10 +61,6 @@ export function AboutPage() {
               </p>
               <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
                 <span className="font-title text-title-md text-primary">{BRAND.taglineEn}</span>
-                <span className="text-outline-variant" aria-hidden="true">
-                  ·
-                </span>
-                <span className="font-label text-label-md text-on-surface">{BRAND.sloganBn}</span>
               </div>
             </div>
             <div className="overflow-hidden rounded-xl border border-outline-variant bg-surface-bright shadow-[var(--shadow-ambient)] lg:col-span-5">
