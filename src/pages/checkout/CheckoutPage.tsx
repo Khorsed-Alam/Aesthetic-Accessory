@@ -449,6 +449,7 @@ export function CheckoutPage() {
         message: gwOutcome.ok ? 'Redirect URL unavailable.' : gwOutcome.message,
         missingEnv: gwOutcome.ok ? undefined : gwOutcome.missingEnv,
       });
+      window.scrollTo({ top: 0, behavior: 'auto' });
     } catch (err) {
       setSubmitError(mapCheckoutError(err));
     } finally {
@@ -499,7 +500,7 @@ export function CheckoutPage() {
               <p className="font-body text-body-md text-secondary">
                 {step === 1
                   ? 'Enter your delivery details so we can pack your accessories with care.'
-                  : 'Choose your delivery speed, confirm your order, and select Cash on Delivery.'}
+                  : 'Choose your delivery speed, confirm your order, and select your preferred payment method.'}
               </p>
             </div>
             <Link
