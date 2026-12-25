@@ -1,0 +1,22 @@
+# Dependencies & builds
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Supabase local artifacts
+supabase/.branches/
+supabase/.temp/
+
+# TypeScript / editor / OS
+*.tsbuildinfo
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
