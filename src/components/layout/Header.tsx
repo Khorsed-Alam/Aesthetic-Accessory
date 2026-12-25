@@ -108,7 +108,7 @@ export function Header({
 
       {/* Stitch Sticky Navigation Header */}
       <header className="sticky top-0 z-40 border-b border-outline-variant bg-surface">
-        <Container className="flex items-center justify-between gap-gutter-xs px-3 py-gutter-sm sm:gap-gutter-md sm:px-gutter-md sm:py-gutter-md lg:px-gutter-xl">
+        <Container className="flex items-center justify-between gap-gutter-xs px-3 py-gutter-sm sm:gap-gutter-md sm:px-gutter-md sm:py-gutter-md lg:gap-3 lg:px-gutter-md xl:gap-gutter-md xl:px-gutter-xl">
           {/* Mobile Menu Trigger & Brand Logo */}
           <div className="flex min-w-0 items-center gap-1 sm:gap-gutter-sm">
             <Drawer open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
@@ -220,12 +220,13 @@ export function Header({
 
             <Link
               to={ROUTES.home}
-              className="flex min-w-0 items-center gap-1.5 rounded-sm sm:gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              onClick={() => setSearchOpen(false)}
+              className="flex min-w-0 shrink-0 items-center gap-1.5 rounded-sm sm:gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <span className="hidden h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-container text-primary min-[360px]:inline-flex sm:h-8 sm:w-8">
                 <Gem className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               </span>
-              <span className="truncate font-headline text-[14px] leading-tight tracking-tight text-on-surface min-[390px]:text-[16px] sm:text-title-lg">
+              <span className="truncate whitespace-nowrap font-headline text-[14px] leading-tight tracking-tight text-on-surface min-[390px]:text-[16px] sm:text-title-lg lg:text-[16px] xl:text-title-lg">
                 {BRAND.name}
               </span>
             </Link>
@@ -234,16 +235,17 @@ export function Header({
           {/* Desktop Primary Navigation */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-gutter-lg lg:flex"
+            className="hidden items-center gap-3 lg:flex xl:gap-gutter-lg"
           >
             {PRIMARY_NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 end={item.to === ROUTES.home}
+                onClick={() => setSearchOpen(false)}
                 className={({ isActive }) =>
                   cn(
-                    'whitespace-nowrap pb-gutter-xs font-label text-label-lg transition-colors duration-state-change',
+                    'whitespace-nowrap pb-gutter-xs font-label text-[13px] transition-colors duration-state-change xl:text-label-lg',
                     isActive
                       ? 'border-b-2 border-primary text-primary'
                       : 'text-on-surface hover:text-primary'
@@ -272,7 +274,7 @@ export function Header({
               badgeCount={wishlistCount}
               className="h-8 w-8 sm:h-10 sm:w-10"
             >
-              <Link to={ROUTES.wishlist}>
+              <Link to={ROUTES.wishlist} onClick={() => setSearchOpen(false)}>
                 <Heart className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.5} />
               </Link>
             </IconButton>
@@ -357,7 +359,7 @@ export function Header({
                 aria-label="Sign in or My Account"
                 className="h-8 w-8 sm:h-10 sm:w-10"
               >
-                <Link to={ROUTES.login}>
+                <Link to={ROUTES.login} onClick={() => setSearchOpen(false)}>
                   <User className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.5} />
                 </Link>
               </IconButton>
@@ -369,7 +371,7 @@ export function Header({
               badgeCount={cartCount}
               className="h-8 w-8 sm:h-10 sm:w-10"
             >
-              <Link to={ROUTES.cart}>
+              <Link to={ROUTES.cart} onClick={() => setSearchOpen(false)}>
                 <ShoppingBag className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.5} />
               </Link>
             </IconButton>
