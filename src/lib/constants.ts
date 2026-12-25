@@ -2,6 +2,8 @@ export const BRAND = {
   name: 'Aesthetic Accessory',
   sloganBn: 'ছোটদের হাসি, বড়দের আস্থা।',
   taglineEn: 'Where Beauty Meets Trust.',
+  splashTagline: 'Elegance in Every Detail',
+  splashLoading: 'Preparing something beautiful...',
   announcement: 'Welcome to Aesthetic Accessory – Discover Your Beauty!',
   currency: import.meta.env.VITE_CURRENCY || 'BDT',
   currencySymbol: import.meta.env.VITE_CURRENCY_SYMBOL || '৳',

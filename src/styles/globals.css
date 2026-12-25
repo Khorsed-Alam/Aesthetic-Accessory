@@ -307,6 +307,193 @@
   transition-timing-function: cubic-bezier(0.3, 0, 1, 1);
 }
 
+/* Splash Screen — 6-Scene Luxury Editorial Animation Sequence */
+@keyframes aa-splash-bg-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes aa-splash-halo-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes aa-splash-frame-reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes aa-splash-logo-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.9);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes aa-splash-rule-reveal {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes aa-splash-word-reveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0% 0);
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes aa-splash-tagline-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes aa-splash-progress-wrap-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes aa-splash-progress-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* Scene 1 — Background Reveal (0–600ms) */
+.aa-splash-bg {
+  animation: aa-splash-bg-reveal 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    opacity 550ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 550ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.aa-splash-halo {
+  animation: aa-splash-halo-reveal 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.aa-splash-frame {
+  animation: aa-splash-frame-reveal 700ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+}
+
+/* Scene 2 — Logo Entrance (600–1400ms) */
+.aa-splash-logo {
+  animation: aa-splash-logo-reveal 800ms cubic-bezier(0.22, 1, 0.36, 1) 600ms both;
+}
+
+.aa-splash-rule {
+  transform-origin: center;
+  animation: aa-splash-rule-reveal 500ms cubic-bezier(0.22, 1, 0.36, 1) 1150ms both;
+}
+
+/* Scene 3 — Brand Name Masked Reveal (1400–2200ms) */
+.aa-splash-word-1 {
+  animation: aa-splash-word-reveal 650ms cubic-bezier(0.22, 1, 0.36, 1) 1400ms both;
+}
+
+.aa-splash-word-2 {
+  animation: aa-splash-word-reveal 640ms cubic-bezier(0.22, 1, 0.36, 1) 1560ms both;
+}
+
+/* Scene 4 — Tagline Reveal (2200–2800ms) */
+.aa-splash-tagline {
+  animation: aa-splash-tagline-reveal 600ms cubic-bezier(0.22, 1, 0.36, 1) 2200ms both;
+}
+
+/* Scene 5 — Minimal Horizontal Progress Line (2800ms onwards) */
+.aa-splash-progress-wrap {
+  animation: aa-splash-progress-wrap-in 300ms ease-out 2800ms both;
+}
+
+.aa-splash-progress-fill {
+  transform-origin: left center;
+  animation: aa-splash-progress-fill 650ms cubic-bezier(0.4, 0, 0.2, 1) 2800ms both;
+}
+
+/* Scene 6 — Smooth Curtain-Fade Exit */
+.aa-splash-exiting {
+  opacity: 0;
+  transform: translateY(-10px) scale(1.01);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aa-splash-bg,
+  .aa-splash-halo,
+  .aa-splash-frame,
+  .aa-splash-logo,
+  .aa-splash-rule,
+  .aa-splash-word-1,
+  .aa-splash-word-2,
+  .aa-splash-tagline,
+  .aa-splash-progress-wrap,
+  .aa-splash-progress-fill {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: none;
+  }
+
+  .aa-splash-bg {
+    transition: opacity 150ms ease-out;
+  }
+
+  .aa-splash-exiting {
+    opacity: 0;
+    transform: none;
+  }
+}
+
 /* Announcement Bar — Seamless Luxury Marquee Ticker */
 @keyframes aa-announcement-marquee {
   0% {
