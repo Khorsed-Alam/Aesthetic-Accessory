@@ -86,6 +86,9 @@ const SettingsPage = lazy(() =>
 );
 
 // Phase 06 — Admin Product Management Pages
+const AdminDashboardPage = lazy(() =>
+  import('@/pages/admin/AdminDashboardPage').then((m) => ({ default: m.AdminDashboardPage }))
+);
 const AdminProductsPage = lazy(() =>
   import('@/pages/admin/AdminProductsPage').then((m) => ({ default: m.AdminProductsPage }))
 );
@@ -255,9 +258,12 @@ export const router = createBrowserRouter([
     errorElement: <RouteErrorPage />,
     children: [
       {
+        element: <AdminLayout />,
+        children: [{ path: '/admin', element: withSuspense(<AdminDashboardPage />) }],
+      },
+      {
         element: <AdminLayout title="Product Management" />,
         children: [
-          { path: '/admin', element: withSuspense(<AdminProductsPage />) },
           { path: '/admin/products', element: withSuspense(<AdminProductsPage />) },
           { path: '/admin/products/new', element: withSuspense(<AdminProductFormPage />) },
           { path: '/admin/products/:id/edit', element: withSuspense(<AdminProductFormPage />) },

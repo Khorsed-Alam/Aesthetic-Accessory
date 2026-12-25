@@ -1,12 +1,17 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { useCartWishlistSync } from '@/hooks/useCartWishlistSync';
+import { applyThemeClass, useDashboardPrefs } from '@/stores/dashboard-prefs.store';
 
 function StoreSyncBridge() {
   useCartWishlistSync();
+  const theme = useDashboardPrefs((s) => s.theme);
+  useEffect(() => {
+    applyThemeClass(theme);
+  }, [theme]);
   return null;
 }
 
