@@ -44,6 +44,15 @@ export function mapAuthError(error: unknown): string {
   if (message.includes('same password')) {
     return 'Please choose a new password different from your current password.';
   }
+  if (
+    message.includes('hook') ||
+    message.includes('failed to reach') ||
+    message.includes('send-email') ||
+    message.includes('smtp') ||
+    message.includes('sending confirmation email')
+  ) {
+    return 'Email verification service is temporarily unavailable. Please contact support or try again shortly.';
+  }
   if (message.includes('network') || message.includes('failed to fetch')) {
     return 'Unable to reach our server right now. Check your connection and try again.';
   }

@@ -58,6 +58,7 @@
 - **Confirm Email:** ON
 - **Minimum Password Length:** `8`
 - **Email Templates:** Verify both **Confirm signup** and **Reset password** preserve `{{ .ConfirmationURL }}` (no hardcoded URLs).
+- **Auth Hooks → Send Email:** Keep **DISABLED** when using built-in email or Resend **Custom SMTP**. Enabling the `Send Email` hook pointing to an unreachable domain (e.g., `https://aestheticaccessory.com` before DNS is live) causes every signup to fail with `422 hook_timeout_after_retry`.
 
 ## 5. End-to-End Verification Checklist (Run Once Live)
 - Production URL + HTTPS loads cleanly; direct refresh on `/products`, `/login`, `/auth/callback`, `/reset-password`, `/account` returns HTTP `200` (not `404`).
