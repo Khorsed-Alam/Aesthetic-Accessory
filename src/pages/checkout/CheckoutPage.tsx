@@ -66,6 +66,11 @@ import {
   type CouponValidationResult,
   type PaymentMethodCode,
 } from '@/services/checkout.service';
+import { initiateAamarpayPayment } from '@/services/payments/aamarpay.service';
+import { initiateBkashPayment } from '@/services/payments/bkash.service';
+import { initiateNagadPayment } from '@/services/payments/nagad.service';
+import { GATEWAY_META, isOnlineGatewayCode } from '@/services/payments/payment.service';
+import { initiateSslcommerzPayment } from '@/services/payments/sslcommerz.service';
 import { selectCartCount, selectCartSavings, selectCartSubtotal, useCartStore } from '@/stores';
 
 function makeIdempotencyKey(): string {
@@ -110,7 +115,16 @@ export function CheckoutPage() {
   } | null>(null);
 
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [gatewayNotice, setGatewayNotice] = useState<{
+    orderId: string;
+    orderNumber: string;
+    transactionId?: string;
+    gateway: string;
+    message: string;
+    missingEnv?: string[];
+  } | null>(null);
   const [isPlacing, setIsPlacing] = useState(false);
+  const [placingLabel, setPlacingLabel] = useState('Placing Order…');
   const submittingRef = useRef(false);
   const idempotencyKeyRef = useRef<string>(makeIdempotencyKey());
 
@@ -333,6 +347,8 @@ export function CheckoutPage() {
   const handlePlaceOrder = async () => {
     if (submittingRef.current || isPlacing) return;
     setSubmitError(null);
+    setGatewayNotice(null);
+
     if (hasBlockingItems || items.length === 0) {
       setSubmitError('Please resolve unavailable items in your bag before placing your order.');
       return;
@@ -341,15 +357,18 @@ export function CheckoutPage() {
       setSubmitError('Delivery is currently unavailable for the selected district.');
       return;
     }
-    if (paymentMethod !== 'cod') {
-      setSubmitError(
-        'Only Cash on Delivery is active in Phase 08. Online gateways activate in Phase 09.'
-      );
+    if (paymentMethod !== 'cod' && !isOnlineGatewayCode(paymentMethod)) {
+      setSubmitError('Selected payment method is not currently available.');
       return;
     }
 
     submittingRef.current = true;
     setIsPlacing(true);
+    setPlacingLabel(
+      paymentMethod === 'cod'
+        ? 'Placing Order…'
+        : `Connecting to ${GATEWAY_META[paymentMethod].shortLabel} Sandbox…`
+    );
     try {
       const formVals = getValues();
       let resolvedAddressId: string | null = null;
@@ -396,11 +415,40 @@ export function CheckoutPage() {
         customerNote: customerNote.trim() || null,
       });
 
-      await Promise.all([
-        refreshServerCart(),
-        queryClient.invalidateQueries({ queryKey: ['account', 'orders', userId] }),
-      ]);
-      navigate(orderConfirmationPath(result.orderId), { replace: true });
+      if (paymentMethod === 'cod') {
+        await Promise.all([
+          refreshServerCart(),
+          queryClient.invalidateQueries({ queryKey: ['account', 'orders', userId] }),
+        ]);
+        navigate(orderConfirmationPath(result.orderId), { replace: true });
+        return;
+      }
+
+      // Online gateway payment flow (cart remains intact until verified 'paid')
+      const gwOutcome =
+        paymentMethod === 'sslcommerz'
+          ? await initiateSslcommerzPayment(result.orderId, idempotencyKeyRef.current)
+          : paymentMethod === 'bkash'
+            ? await initiateBkashPayment(result.orderId, idempotencyKeyRef.current)
+            : paymentMethod === 'nagad'
+              ? await initiateNagadPayment(result.orderId, idempotencyKeyRef.current)
+              : await initiateAamarpayPayment(result.orderId, idempotencyKeyRef.current);
+
+      await queryClient.invalidateQueries({ queryKey: ['account', 'orders', userId] });
+
+      if (gwOutcome.ok && gwOutcome.redirectUrl) {
+        window.location.assign(gwOutcome.redirectUrl);
+        return;
+      }
+
+      setGatewayNotice({
+        orderId: result.orderId,
+        orderNumber: result.orderNumber,
+        transactionId: gwOutcome.ok ? gwOutcome.transactionId : gwOutcome.transactionId,
+        gateway: GATEWAY_META[paymentMethod].shortLabel,
+        message: gwOutcome.ok ? 'Redirect URL unavailable.' : gwOutcome.message,
+        missingEnv: gwOutcome.ok ? undefined : gwOutcome.missingEnv,
+      });
     } catch (err) {
       setSubmitError(mapCheckoutError(err));
     } finally {
@@ -575,6 +623,48 @@ export function CheckoutPage() {
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} />
               <span>{submitError}</span>
+            </div>
+          )}
+
+          {gatewayNotice && (
+            <div
+              role="status"
+              className="mb-gutter-lg flex flex-col gap-gutter-sm rounded-xl border border-warning/40 bg-warning-container p-gutter-md text-warning"
+            >
+              <div className="flex items-start gap-gutter-xs">
+                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={1.75} />
+                <div className="space-y-1">
+                  <p className="font-title text-title-md">
+                    Order #{gatewayNotice.orderNumber} Saved — {gatewayNotice.gateway} Sandbox Not
+                    Configured Yet
+                  </p>
+                  <p className="font-body text-body-md text-on-surface">
+                    {gatewayNotice.message} Your order was saved as Pending and your shopping bag
+                    was preserved — no payment has been charged.
+                  </p>
+                  {gatewayNotice.transactionId && (
+                    <p className="font-mono text-label-sm text-on-surface-variant">
+                      Attempt ref: {gatewayNotice.transactionId}
+                    </p>
+                  )}
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-gutter-sm">
+                <Button asChild size="sm">
+                  <Link
+                    to={`${ROUTES.paymentPending}?order_id=${gatewayNotice.orderId}${
+                      gatewayNotice.transactionId
+                        ? `&tran_id=${encodeURIComponent(gatewayNotice.transactionId)}`
+                        : ''
+                    }`}
+                  >
+                    View Payment Status
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" size="sm">
+                  <Link to={`/account/orders/${gatewayNotice.orderId}`}>View Order Details</Link>
+                </Button>
+              </div>
             </div>
           )}
 
@@ -1017,7 +1107,7 @@ export function CheckoutPage() {
                     )}
                   </div>
 
-                  {/* Payment Method Selection (DB-driven: COD Active, Gateways Pending Phase 09) */}
+                  {/* Payment Method Selection (DB-driven: COD + Bangladesh Gateways in Sandbox Mode) */}
                   <div className="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-bright p-gutter-lg">
                     <div className="flex items-center justify-between gap-gutter-xs">
                       <div className="flex items-center gap-gutter-xs">
@@ -1032,18 +1122,21 @@ export function CheckoutPage() {
                     <div className="flex flex-col gap-gutter-sm">
                       {paymentMethods.map((pm) => {
                         const isCod = pm.code === 'cod';
+                        const isGateway = isOnlineGatewayCode(pm.code);
+                        const selectable = isCod || isGateway;
                         const selected = paymentMethod === pm.code;
                         const Icon = isCod
                           ? Banknote
                           : pm.code === 'bkash' || pm.code === 'nagad'
                             ? Smartphone
                             : CreditCard;
+                        const meta = isOnlineGatewayCode(pm.code) ? GATEWAY_META[pm.code] : null;
                         return (
                           <label
                             key={pm.id}
                             className={cn(
                               'flex items-start justify-between gap-gutter-md rounded-xl border p-gutter-md transition-colors',
-                              !isCod
+                              !selectable
                                 ? 'cursor-not-allowed border-outline-variant/60 bg-surface-container-low/40 opacity-75'
                                 : selected
                                   ? 'cursor-pointer border-primary bg-surface-container-low/60 ring-1 ring-primary'
@@ -1055,7 +1148,7 @@ export function CheckoutPage() {
                                 type="radio"
                                 name="payment-method"
                                 checked={selected}
-                                disabled={!isCod}
+                                disabled={!selectable}
                                 onChange={() => setPaymentMethod(pm.code)}
                                 className="mt-1 accent-primary"
                               />
@@ -1071,12 +1164,12 @@ export function CheckoutPage() {
                                   </span>
                                   {isCod ? (
                                     <Badge variant="success">Available Now</Badge>
-                                  ) : (
-                                    <Badge variant="outline">Activates in Phase 09</Badge>
-                                  )}
+                                  ) : meta ? (
+                                    <Badge variant="primary">Sandbox</Badge>
+                                  ) : null}
                                 </div>
                                 <p className="font-body text-body-md text-on-surface-variant">
-                                  {pm.instructions}
+                                  {meta?.tagline ?? pm.instructions}
                                 </p>
                               </div>
                             </div>
@@ -1114,12 +1207,16 @@ export function CheckoutPage() {
                       {isPlacing ? (
                         <>
                           <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.75} />
-                          <span>Placing Order…</span>
+                          <span>{placingLabel}</span>
                         </>
                       ) : (
                         <>
                           <CheckCircle2 className="h-4 w-4" strokeWidth={1.75} />
-                          <span>Place Order · {formatPrice(finalTotal)}</span>
+                          <span>
+                            {isOnlineGatewayCode(paymentMethod)
+                              ? `Pay ${formatPrice(finalTotal)} with ${GATEWAY_META[paymentMethod].shortLabel}`
+                              : `Place Order · ${formatPrice(finalTotal)}`}
+                          </span>
                         </>
                       )}
                     </Button>

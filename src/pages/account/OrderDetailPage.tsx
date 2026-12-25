@@ -43,6 +43,11 @@ import {
   PAYMENT_STATUS_LABELS,
   paymentStatusBadgeVariant,
 } from '@/services/checkout.service';
+import {
+  fetchCustomerPaymentStatus,
+  invokeCreatePayment,
+  isOnlineGatewayCode,
+} from '@/services/payments/payment.service';
 import { useCartStore } from '@/stores';
 
 /**
@@ -58,6 +63,7 @@ export function OrderDetailPage() {
   const [cancelOpen, setCancelOpen] = useState(false);
   const [cancelReason, setCancelReason] = useState('');
   const [cancelBusy, setCancelBusy] = useState(false);
+  const [payRetryBusy, setPayRetryBusy] = useState(false);
   const [feedback, setFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
 
   const orderQuery = useQuery({
@@ -65,6 +71,34 @@ export function OrderDetailPage() {
     queryFn: () => fetchOrderDetail(id ?? ''),
     enabled: Boolean(id),
   });
+
+  const paymentStatusQuery = useQuery({
+    queryKey: ['account', 'order', id, 'payment'],
+    queryFn: () => fetchCustomerPaymentStatus({ orderId: id ?? '' }),
+    enabled: Boolean(id),
+  });
+
+  const handleRetryOnlinePayment = async (gateway: string) => {
+    if (!id || !isOnlineGatewayCode(gateway) || payRetryBusy) return;
+    setPayRetryBusy(true);
+    setFeedback(null);
+    try {
+      const key =
+        typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+          ? crypto.randomUUID()
+          : `retry-${Date.now()}`;
+      const res = await invokeCreatePayment(id, gateway, key);
+      if (res.ok && res.redirectUrl) {
+        window.location.assign(res.redirectUrl);
+        return;
+      }
+      if (!res.ok) {
+        setFeedback({ kind: 'err', text: res.message });
+      }
+    } finally {
+      setPayRetryBusy(false);
+    }
+  };
 
   const handleCancelOrder = async () => {
     if (!id || cancelBusy) return;
@@ -368,6 +402,29 @@ export function OrderDetailPage() {
                 {PAYMENT_STATUS_LABELS[order.paymentStatus]}
               </Badge>
             </div>
+            {paymentStatusQuery.data?.transactionId && (
+              <p className="break-all font-mono text-label-sm text-on-surface-variant">
+                Ref: {paymentStatusQuery.data.transactionId}
+              </p>
+            )}
+            {paymentStatusQuery.data?.gatewayTransactionId && (
+              <p className="break-all font-mono text-label-sm text-success">
+                TrxID: {paymentStatusQuery.data.gatewayTransactionId}
+              </p>
+            )}
+            {isOnlineGatewayCode(order.paymentMethod) &&
+              ['pending', 'failed', 'cancelled'].includes(order.paymentStatus) &&
+              !isTerminalNegative && (
+                <Button
+                  type="button"
+                  size="sm"
+                  disabled={payRetryBusy}
+                  onClick={() => void handleRetryOnlinePayment(order.paymentMethod)}
+                  className="mt-2 w-full"
+                >
+                  {payRetryBusy ? 'Connecting…' : 'Pay Now / Retry Payment'}
+                </Button>
+              )}
             {order.customerNote && (
               <p className="pt-2 font-label text-label-sm text-on-surface-variant">
                 Your note: {order.customerNote}
