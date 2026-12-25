@@ -1,0 +1,8 @@
+dist
+node_modules
+supabase
+docs
+*.md
+*.html
+!index.html
+image_96ebd1.png
