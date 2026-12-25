@@ -73,11 +73,37 @@ export function Header({
 
   return (
     <>
-      {/* Stitch Announcement Bar */}
-      <div className="border-b border-outline-variant bg-primary-container text-on-primary-container">
-        <Container className="flex items-center justify-center py-gutter-sm text-center">
-          <p className="font-label text-label-md text-on-primary-container">{announcementText}</p>
-        </Container>
+      {/* Stitch Announcement Bar — Seamless Marquee */}
+      <div className="aa-announcement-bar overflow-hidden border-b border-outline-variant bg-primary-container py-gutter-sm text-on-primary-container">
+        <p className="sr-only">{announcementText}</p>
+        <div className="aa-announcement-track" aria-hidden="true">
+          {[0, 1].map((half) => (
+            <div
+              key={half}
+              className={cn('flex shrink-0 items-center', half === 1 && 'aa-announcement-dup')}
+            >
+              {[0, 1, 2, 3].map((idx) => (
+                <span
+                  key={idx}
+                  className={cn(
+                    'flex shrink-0 items-center gap-6 px-3 font-label text-label-md whitespace-nowrap text-on-primary-container',
+                    (half > 0 || idx > 0) && 'aa-announcement-dup'
+                  )}
+                >
+                  <span>{announcementText}</span>
+                  <span
+                    className={cn(
+                      'text-[10px] text-primary/65',
+                      half === 0 && idx === 0 && 'aa-announcement-dup'
+                    )}
+                  >
+                    ✦
+                  </span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Stitch Sticky Navigation Header */}

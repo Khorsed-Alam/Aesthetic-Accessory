@@ -306,3 +306,38 @@
   transition-duration: 160ms;
   transition-timing-function: cubic-bezier(0.3, 0, 1, 1);
 }
+
+/* Announcement Bar — Seamless Luxury Marquee Ticker */
+@keyframes aa-announcement-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.aa-announcement-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: aa-announcement-marquee 28s linear infinite;
+}
+
+.aa-announcement-bar:hover .aa-announcement-track,
+.aa-announcement-bar:focus-within .aa-announcement-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aa-announcement-track {
+    width: 100%;
+    justify-content: center;
+    animation: none;
+    transform: none;
+  }
+
+  .aa-announcement-dup {
+    display: none;
+  }
+}
