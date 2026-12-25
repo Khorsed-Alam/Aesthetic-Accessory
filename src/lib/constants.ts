@@ -30,6 +30,10 @@ export const ROUTES = {
   cart: '/cart',
   checkout: '/checkout',
   orderConfirmation: '/order-confirmation/:id',
+  paymentSuccess: '/payment/success',
+  paymentFailed: '/payment/failed',
+  paymentCancelled: '/payment/cancelled',
+  paymentPending: '/payment/pending',
   login: '/login',
   register: '/register',
   forgotPassword: '/forgot-password',
@@ -56,6 +60,8 @@ export const ROUTES = {
   adminProductEdit: '/admin/products/:id/edit',
   adminOrders: '/admin/orders',
   adminOrderDetail: '/admin/orders/:id',
+  adminPayments: '/admin/payments',
+  adminPaymentDetail: '/admin/payments/:id',
   designSystem: '/design-system',
 } as const;
 
@@ -65,6 +71,10 @@ export function adminProductEditPath(productId: string): string {
 
 export function adminOrderDetailPath(orderId: string): string {
   return `/admin/orders/${orderId}`;
+}
+
+export function adminPaymentDetailPath(paymentId: string): string {
+  return `/admin/payments/${paymentId}`;
 }
 
 export function orderDetailPath(orderId: string): string {

@@ -112,6 +112,19 @@ const AdminOrderDetailPage = lazy(() =>
   import('@/pages/admin/AdminOrderDetailPage').then((m) => ({ default: m.AdminOrderDetailPage }))
 );
 
+// Phase 09 — Payment Status & Admin Payment Management Pages
+const PaymentStatusPage = lazy(() =>
+  import('@/pages/payment/PaymentStatusPage').then((m) => ({ default: m.PaymentStatusPage }))
+);
+const AdminPaymentsPage = lazy(() =>
+  import('@/pages/admin/AdminPaymentsPage').then((m) => ({ default: m.AdminPaymentsPage }))
+);
+const AdminPaymentDetailPage = lazy(() =>
+  import('@/pages/admin/AdminPaymentDetailPage').then((m) => ({
+    default: m.AdminPaymentDetailPage,
+  }))
+);
+
 function withSuspense(node: ReactNode) {
   return <Suspense fallback={<LoadingFallback />}>{node}</Suspense>;
 }
@@ -166,7 +179,22 @@ export const router = createBrowserRouter([
             path: '/order-confirmation/:id',
             element: withSuspense(<OrderConfirmationPage />),
           },
-
+          {
+            path: '/payment/success',
+            element: withSuspense(<PaymentStatusPage variant="success" />),
+          },
+          {
+            path: '/payment/failed',
+            element: withSuspense(<PaymentStatusPage variant="failed" />),
+          },
+          {
+            path: '/payment/cancelled',
+            element: withSuspense(<PaymentStatusPage variant="cancelled" />),
+          },
+          {
+            path: '/payment/pending',
+            element: withSuspense(<PaymentStatusPage variant="pending" />),
+          },
           {
             element: <AccountLayout />,
             children: [
@@ -240,6 +268,13 @@ export const router = createBrowserRouter([
         children: [
           { path: '/admin/orders', element: withSuspense(<AdminOrdersPage />) },
           { path: '/admin/orders/:id', element: withSuspense(<AdminOrderDetailPage />) },
+        ],
+      },
+      {
+        element: <AdminLayout title="Payment Management" />,
+        children: [
+          { path: '/admin/payments', element: withSuspense(<AdminPaymentsPage />) },
+          { path: '/admin/payments/:id', element: withSuspense(<AdminPaymentDetailPage />) },
         ],
       },
     ],

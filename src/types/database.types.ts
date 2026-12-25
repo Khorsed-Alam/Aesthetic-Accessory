@@ -1208,14 +1208,88 @@ export type Database = {
         };
         Relationships: [];
       };
+      payment_reconciliations: {
+        Row: {
+          amount_matched: boolean | null;
+          created_at: string;
+          currency_matched: boolean | null;
+          gateway: Database['public']['Enums']['payment_method_enum'];
+          gateway_status_raw: string | null;
+          id: string;
+          note: string | null;
+          order_id: string;
+          payment_id: string;
+          previous_status: Database['public']['Enums']['payment_status_enum'];
+          resolved_status: Database['public']['Enums']['payment_status_enum'];
+          trigger_source: string;
+          triggered_by: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_matched?: boolean | null;
+          created_at?: string;
+          currency_matched?: boolean | null;
+          gateway: Database['public']['Enums']['payment_method_enum'];
+          gateway_status_raw?: string | null;
+          id?: string;
+          note?: string | null;
+          order_id: string;
+          payment_id: string;
+          previous_status: Database['public']['Enums']['payment_status_enum'];
+          resolved_status: Database['public']['Enums']['payment_status_enum'];
+          trigger_source: string;
+          triggered_by?: string | null;
+        };
+        Update: {
+          amount_matched?: boolean | null;
+          created_at?: string;
+          currency_matched?: boolean | null;
+          gateway?: Database['public']['Enums']['payment_method_enum'];
+          gateway_status_raw?: string | null;
+          id?: string;
+          note?: string | null;
+          order_id?: string;
+          payment_id?: string;
+          previous_status?: Database['public']['Enums']['payment_status_enum'];
+          resolved_status?: Database['public']['Enums']['payment_status_enum'];
+          trigger_source?: string;
+          triggered_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'payment_reconciliations_order_id_fkey';
+            columns: ['order_id'];
+            isOneToOne: false;
+            referencedRelation: 'orders';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'payment_reconciliations_payment_id_fkey';
+            columns: ['payment_id'];
+            isOneToOne: false;
+            referencedRelation: 'payments';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'payment_reconciliations_triggered_by_fkey';
+            columns: ['triggered_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       payment_webhook_events: {
         Row: {
           created_at: string;
           error_message: string | null;
           event_id: string;
           gateway: Database['public']['Enums']['payment_method_enum'];
+          http_headers_redacted: NonNullable<Json>;
           id: string;
+          order_id: string | null;
           payload: NonNullable<Json>;
+          payment_id: string | null;
           processed_at: string | null;
           processing_status: Database['public']['Enums']['webhook_status_enum'];
           signature_valid: boolean | null;
@@ -1227,8 +1301,11 @@ export type Database = {
           error_message?: string | null;
           event_id: string;
           gateway: Database['public']['Enums']['payment_method_enum'];
+          http_headers_redacted?: NonNullable<Json>;
           id?: string;
+          order_id?: string | null;
           payload?: NonNullable<Json>;
+          payment_id?: string | null;
           processed_at?: string | null;
           processing_status?: Database['public']['Enums']['webhook_status_enum'];
           signature_valid?: boolean | null;
@@ -1239,28 +1316,54 @@ export type Database = {
           error_message?: string | null;
           event_id?: string;
           gateway?: Database['public']['Enums']['payment_method_enum'];
+          http_headers_redacted?: NonNullable<Json>;
           id?: string;
+          order_id?: string | null;
           payload?: NonNullable<Json>;
+          payment_id?: string | null;
           processed_at?: string | null;
           processing_status?: Database['public']['Enums']['webhook_status_enum'];
           signature_valid?: boolean | null;
           transaction_id?: string | null;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: 'payment_webhook_events_order_id_fkey';
+            columns: ['order_id'];
+            isOneToOne: false;
+            referencedRelation: 'orders';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'payment_webhook_events_payment_id_fkey';
+            columns: ['payment_id'];
+            isOneToOne: false;
+            referencedRelation: 'payments';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       payments: {
         Row: {
           amount: number;
+          attempt_number: number;
           created_at: string;
           currency: string;
+          environment: string;
+          failure_reason: string | null;
           gateway: Database['public']['Enums']['payment_method_enum'];
+          gateway_redirect_url: string | null;
           gateway_response: Json | null;
+          gateway_session_id: string | null;
           gateway_transaction_id: string | null;
           id: string;
+          idempotency_key: string | null;
           order_id: string;
           paid_at: string | null;
           payment_status: Database['public']['Enums']['payment_status_enum'];
           proof_note: string | null;
+          reconciled_at: string | null;
+          reconciled_by: string | null;
           sender_number: string | null;
           transaction_id: string;
           updated_at: string;
@@ -1271,16 +1374,24 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           amount: number;
+          attempt_number?: number;
           created_at?: string;
           currency?: string;
+          environment?: string;
+          failure_reason?: string | null;
           gateway: Database['public']['Enums']['payment_method_enum'];
+          gateway_redirect_url?: string | null;
           gateway_response?: Json | null;
+          gateway_session_id?: string | null;
           gateway_transaction_id?: string | null;
           id?: string;
+          idempotency_key?: string | null;
           order_id: string;
           paid_at?: string | null;
           payment_status?: Database['public']['Enums']['payment_status_enum'];
           proof_note?: string | null;
+          reconciled_at?: string | null;
+          reconciled_by?: string | null;
           sender_number?: string | null;
           transaction_id: string;
           updated_at?: string;
@@ -1290,16 +1401,24 @@ export type Database = {
         };
         Update: {
           amount?: number;
+          attempt_number?: number;
           created_at?: string;
           currency?: string;
+          environment?: string;
+          failure_reason?: string | null;
           gateway?: Database['public']['Enums']['payment_method_enum'];
+          gateway_redirect_url?: string | null;
           gateway_response?: Json | null;
+          gateway_session_id?: string | null;
           gateway_transaction_id?: string | null;
           id?: string;
+          idempotency_key?: string | null;
           order_id?: string;
           paid_at?: string | null;
           payment_status?: Database['public']['Enums']['payment_status_enum'];
           proof_note?: string | null;
+          reconciled_at?: string | null;
+          reconciled_by?: string | null;
           sender_number?: string | null;
           transaction_id?: string;
           updated_at?: string;
@@ -1313,6 +1432,13 @@ export type Database = {
             columns: ['order_id'];
             isOneToOne: false;
             referencedRelation: 'orders';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'payments_reconciled_by_fkey';
+            columns: ['reconciled_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
           {
@@ -2379,6 +2505,16 @@ export type Database = {
         };
         Returns: number;
       };
+      _redact_sensitive_json: { Args: { p_input: Json }; Returns: Json };
+      admin_record_refund: {
+        Args: {
+          p_amount: number;
+          p_gateway_refund_id?: string;
+          p_payment_id: string;
+          p_reason: string;
+        };
+        Returns: Json;
+      };
       admin_update_order_status: {
         Args: {
           p_new_status: Database['public']['Enums']['order_status_enum'];
@@ -2406,12 +2542,34 @@ export type Database = {
         Args: { _role: Database['public']['Enums']['app_role'] };
         Returns: boolean;
       };
+      finalize_verified_payment: {
+        Args: {
+          p_actor_id?: string;
+          p_failure_reason?: string;
+          p_gateway_response: Json;
+          p_gateway_transaction_id: string;
+          p_payment_id: string;
+          p_target_status: Database['public']['Enums']['payment_status_enum'];
+          p_trigger_source?: string;
+          p_verified_amount: number;
+          p_verified_currency: string;
+        };
+        Returns: Json;
+      };
+      get_admin_payment_gateway_response: {
+        Args: { p_payment_id: string };
+        Returns: Json;
+      };
       get_admin_product_costs: {
         Args: { p_product_ids?: string[] };
         Returns: {
           cost_price: number;
           product_id: string;
         }[];
+      };
+      get_customer_payment_status: {
+        Args: { p_order_id?: string; p_transaction_id?: string };
+        Returns: Json;
       };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_admin_or_staff: { Args: Record<PropertyKey, never>; Returns: boolean };
@@ -2433,6 +2591,16 @@ export type Database = {
           p_shipping_method_code?: string;
           p_shipping_phone?: string;
           p_shipping_postal_code?: string;
+        };
+        Returns: Json;
+      };
+      record_payment_attempt: {
+        Args: {
+          p_environment?: string;
+          p_gateway: Database['public']['Enums']['payment_method_enum'];
+          p_idempotency_key: string;
+          p_order_id: string;
+          p_user_id: string;
         };
         Returns: Json;
       };

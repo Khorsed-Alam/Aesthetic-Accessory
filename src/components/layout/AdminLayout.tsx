@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import {
   BarChart3,
+  CreditCard,
   Gem,
   LayoutDashboard,
   LogOut,
@@ -36,6 +37,7 @@ const activeAdminNav = [
   { label: 'Products', to: ROUTES.adminProducts, icon: Package, end: false },
   { label: 'Add Product', to: ROUTES.adminProductNew, icon: Plus, end: true },
   { label: 'Orders', to: ROUTES.adminOrders, icon: ShoppingBag, end: false },
+  { label: 'Payments', to: ROUTES.adminPayments, icon: CreditCard, end: false },
 ];
 
 const futureAdminNav = [
