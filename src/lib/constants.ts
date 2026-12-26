@@ -1,5 +1,8 @@
 export const BRAND = {
   name: 'Aesthetic Accessory',
+  logo: '/images/brand/logo.png',
+  logoTransparent: '/images/brand/logo-transparent.png',
+  logoEmblem: '/images/brand/logo-emblem.png',
   taglineEn: 'Where Beauty Meets Trust.',
   splashTagline: 'Elegance in Every Detail',
   splashLoading: 'Preparing something beautiful...',

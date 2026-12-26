@@ -3,7 +3,6 @@ import {
   ChevronLeft,
   ChevronRight,
   CreditCard,
-  Gem,
   Globe,
   LayoutDashboard,
   LogOut,
@@ -156,9 +155,11 @@ export function AdminLayout({ title, children }: AdminLayoutProps) {
           )}
         >
           <Link to={ROUTES.admin} className="flex min-w-0 items-center gap-2.5">
-            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-container text-primary">
-              <Gem className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
-            </span>
+            <img
+              src={BRAND.logoEmblem}
+              alt={BRAND.name}
+              className="h-9 w-9 shrink-0 object-contain"
+            />
             {!collapsed && (
               <div className="min-w-0">
                 <span className="block truncate font-headline text-title-md text-on-surface">
