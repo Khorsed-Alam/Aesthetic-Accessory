@@ -64,6 +64,9 @@ const ResetPasswordPage = lazy(() =>
 const VerifyEmailPage = lazy(() =>
   import('@/pages/auth/VerifyEmailPage').then((m) => ({ default: m.VerifyEmailPage }))
 );
+const VerifyOtpPage = lazy(() =>
+  import('@/pages/auth/VerifyOtpPage').then((m) => ({ default: m.VerifyOtpPage }))
+);
 const AuthCallbackPage = lazy(() =>
   import('@/pages/auth/AuthCallbackPage').then((m) => ({ default: m.AuthCallbackPage }))
 );
@@ -83,6 +86,21 @@ const OrdersPage = lazy(() =>
 );
 const SettingsPage = lazy(() =>
   import('@/pages/account/SettingsPage').then((m) => ({ default: m.SettingsPage }))
+);
+const SecurityPage = lazy(() =>
+  import('@/pages/account/SecurityPage').then((m) => ({ default: m.SecurityPage }))
+);
+const ChangePasswordPage = lazy(() =>
+  import('@/pages/account/ChangePasswordPage').then((m) => ({ default: m.ChangePasswordPage }))
+);
+const SessionsPage = lazy(() =>
+  import('@/pages/account/SessionsPage').then((m) => ({ default: m.SessionsPage }))
+);
+const NotificationsPage = lazy(() =>
+  import('@/pages/account/NotificationsPage').then((m) => ({ default: m.NotificationsPage }))
+);
+const DeleteAccountPage = lazy(() =>
+  import('@/pages/account/DeleteAccountPage').then((m) => ({ default: m.DeleteAccountPage }))
 );
 
 // Phase 06 — Admin Product Management Pages
@@ -207,6 +225,11 @@ export const router = createBrowserRouter([
               { path: '/account/orders', element: withSuspense(<OrdersPage />) },
               { path: '/account/orders/:id', element: withSuspense(<OrderDetailPage />) },
               { path: '/account/settings', element: withSuspense(<SettingsPage />) },
+              { path: '/account/security', element: withSuspense(<SecurityPage />) },
+              { path: '/account/change-password', element: withSuspense(<ChangePasswordPage />) },
+              { path: '/account/sessions', element: withSuspense(<SessionsPage />) },
+              { path: '/account/notifications', element: withSuspense(<NotificationsPage />) },
+              { path: '/account/delete', element: withSuspense(<DeleteAccountPage />) },
             ],
           },
         ],
@@ -228,6 +251,7 @@ export const router = createBrowserRouter([
       },
       { path: '/reset-password', element: withSuspense(<ResetPasswordPage />) },
       { path: '/verify-email', element: withSuspense(<VerifyEmailPage />) },
+      { path: '/verify-otp', element: withSuspense(<VerifyOtpPage />) },
       { path: '/auth/callback', element: withSuspense(<AuthCallbackPage />) },
     ],
   },

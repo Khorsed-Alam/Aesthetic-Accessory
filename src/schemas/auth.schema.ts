@@ -65,6 +65,55 @@ export const resetPasswordSchema = z
   });
 export type ResetPasswordFormValues = z.infer<typeof resetPasswordSchema>;
 
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, 'Please enter your current password.'),
+    password: passwordPolicySchema,
+    confirmPassword: z.string().min(1, 'Please confirm your new password.'),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: 'Passwords do not match.',
+    path: ['confirmPassword'],
+  })
+  .refine((data) => data.currentPassword !== data.password, {
+    message: 'New password must be different from your current password.',
+    path: ['password'],
+  });
+export type ChangePasswordFormValues = z.infer<typeof changePasswordSchema>;
+
+export const emailOtpRequestSchema = z.object({
+  email: z.string().trim().email('Please enter a valid email address.'),
+});
+export type EmailOtpRequestValues = z.infer<typeof emailOtpRequestSchema>;
+
+export const emailOtpVerifySchema = z.object({
+  email: z.string().trim().email('Please enter a valid email address.'),
+  token: z
+    .string()
+    .trim()
+    .regex(/^\d{6}$/, 'Enter the 6-digit verification code sent to your email.'),
+});
+export type EmailOtpVerifyValues = z.infer<typeof emailOtpVerifySchema>;
+
+export const changeEmailSchema = z.object({
+  newEmail: z.string().trim().email('Please enter a valid new email address.'),
+});
+export type ChangeEmailFormValues = z.infer<typeof changeEmailSchema>;
+
+export const changePhoneSchema = z.object({
+  phone: requiredPhoneSchema,
+});
+export type ChangePhoneFormValues = z.infer<typeof changePhoneSchema>;
+
+export const deleteAccountRequestSchema = z.object({
+  reason: z.string().trim().max(500, 'Please keep your reason under 500 characters.').optional(),
+  confirmation: z
+    .string()
+    .trim()
+    .refine((val) => val === 'DELETE', 'Type DELETE in uppercase to confirm your request.'),
+});
+export type DeleteAccountRequestValues = z.infer<typeof deleteAccountRequestSchema>;
+
 export const profileSchema = z.object({
   fullName: z.string().trim().min(2, 'Please enter your full name.'),
   phone: optionalPhoneSchema,

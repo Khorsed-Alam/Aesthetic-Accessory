@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import {
+  Bell,
   Globe,
   Heart,
   LayoutDashboard,
@@ -7,6 +8,7 @@ import {
   MapPin,
   Moon,
   Settings,
+  ShieldCheck,
   ShoppingBag,
   Sun,
   User,
@@ -51,6 +53,8 @@ export function AccountLayout({ children }: AccountLayoutProps) {
     { label: copy.myOrders, to: ROUTES.orders, icon: ShoppingBag, end: false },
     { label: copy.savedAddresses, to: ROUTES.accountAddresses, icon: MapPin, end: false },
     { label: copy.myWishlist, to: ROUTES.wishlist, icon: Heart, end: false },
+    { label: 'Security', to: ROUTES.accountSecurity, icon: ShieldCheck, end: false },
+    { label: 'Notifications', to: ROUTES.accountNotifications, icon: Bell, end: false },
     { label: copy.accountSettings, to: ROUTES.accountSettings, icon: Settings, end: false },
   ];
 
