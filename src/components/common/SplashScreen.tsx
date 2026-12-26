@@ -65,67 +65,24 @@ function shouldShowInitially(forceShow: boolean): boolean {
  */
 function GemstoneLogoMark() {
   return (
-    <div className="aa-splash-logo relative flex h-20 w-20 items-center justify-center sm:h-24 sm:w-24">
+    <div className="aa-splash-logo relative flex h-24 w-24 items-center justify-center sm:h-28 sm:w-28">
       {/* Outer engraved rose-gold hairline halo */}
       <span
         aria-hidden="true"
-        className="absolute inset-0 rounded-full border border-rose-gold/35 bg-surface-bright/75 shadow-[var(--shadow-ambient)]"
+        className="absolute inset-0 rounded-full border border-rose-gold/35 bg-surface-bright/80 shadow-[var(--shadow-ambient)]"
       />
       {/* Delicate inner blush medallion ring */}
       <span
         aria-hidden="true"
         className="absolute inset-[7px] rounded-full border border-primary/15 bg-gradient-to-br from-surface-bright via-light-pink/55 to-soft-blush-pink/45"
       />
-      {/* Signature faceted diamond SVG */}
-      <svg
-        viewBox="0 0 64 64"
-        fill="none"
+      {/* Official Aesthetic Accessory gold crest emblem */}
+      <img
+        src={BRAND.logoEmblem}
+        alt=""
         aria-hidden="true"
-        className="relative z-10 h-10 w-10 sm:h-11 sm:w-11"
-      >
-        <path
-          d="M19 16H45L56 29L32 52L8 29L19 16Z"
-          fill="url(#aa-gem-fill)"
-          stroke="var(--primary)"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M8 29H56"
-          stroke="var(--primary)"
-          strokeWidth="1.15"
-          strokeLinecap="round"
-          strokeOpacity="0.58"
-        />
-        <path
-          d="M19 16L25 29L32 52M45 16L39 29L32 52"
-          stroke="var(--rose-gold)"
-          strokeWidth="1.15"
-          strokeLinejoin="round"
-          strokeOpacity="0.72"
-        />
-        <path
-          d="M25 29L32 16L39 29"
-          stroke="var(--primary)"
-          strokeWidth="1.1"
-          strokeLinejoin="round"
-          strokeOpacity="0.42"
-        />
-        <defs>
-          <linearGradient
-            id="aa-gem-fill"
-            x1="12"
-            y1="14"
-            x2="50"
-            y2="52"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop offset="0%" stopColor="var(--surface-bright)" />
-            <stop offset="50%" stopColor="var(--light-pink)" />
-            <stop offset="100%" stopColor="var(--soft-blush-pink)" />
-          </linearGradient>
-        </defs>
-      </svg>
+        className="relative z-10 h-16 w-16 object-contain sm:h-20 sm:w-20"
+      />
     </div>
   );
 }

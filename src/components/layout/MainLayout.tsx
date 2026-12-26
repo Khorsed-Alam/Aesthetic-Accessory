@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Outlet, ScrollRestoration } from 'react-router-dom';
+import { ShoppingAssistant } from '@/components/assistant/ShoppingAssistant';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { selectCartCount, selectWishlistCount, useCartStore, useWishlistStore } from '@/stores';
@@ -29,6 +30,7 @@ export function MainLayout({
       />
       <main className="flex-1">{children ?? <Outlet />}</main>
       <Footer showNewsletter={showNewsletter} />
+      <ShoppingAssistant />
     </div>
   );
 }

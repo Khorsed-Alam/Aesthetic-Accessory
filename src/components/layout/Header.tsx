@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  Gem,
   Heart,
   LayoutDashboard,
   LogOut,
@@ -223,9 +222,12 @@ export function Header({
               onClick={() => setSearchOpen(false)}
               className="flex min-w-0 shrink-0 items-center gap-1.5 rounded-sm sm:gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              <span className="hidden h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-container text-primary min-[360px]:inline-flex sm:h-8 sm:w-8">
-                <Gem className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-              </span>
+              <img
+                src={BRAND.logoEmblem}
+                alt=""
+                aria-hidden="true"
+                className="h-7 w-7 shrink-0 object-contain sm:h-8 sm:w-8"
+              />
               <span className="truncate whitespace-nowrap font-headline text-[14px] leading-tight tracking-tight text-on-surface min-[390px]:text-[16px] sm:text-title-lg lg:text-[16px] xl:text-title-lg">
                 {BRAND.name}
               </span>

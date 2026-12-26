@@ -88,8 +88,14 @@ export function Footer({ showNewsletter = true }: FooterProps) {
 
       <Container className="grid grid-cols-1 gap-gutter-xl py-section-sm sm:grid-cols-2 lg:grid-cols-4">
         {/* Column 1: Brand */}
-        <div className="flex flex-col gap-gutter-sm">
-          <span className="font-headline text-headline-sm text-on-surface">{BRAND.name}</span>
+        <div className="flex flex-col items-start gap-gutter-sm">
+          <Link to={ROUTES.home} className="inline-flex items-center focus-visible:outline-none">
+            <img
+              src={BRAND.logoTransparent}
+              alt={BRAND.name}
+              className="h-20 w-auto object-contain sm:h-24"
+            />
+          </Link>
           <p className="font-body text-body-md text-on-surface-variant">
             Fashionable, trustworthy accessories for women and children—crafted to bring everyday
             joy.

@@ -10,7 +10,7 @@ This project implements real sandbox integrations for **SSLCOMMERZ**, **bKash To
 
 | Secret Name | Required | Description |
 | --- | --- | --- |
-| `SITE_URL` | Yes | Canonical frontend URL (e.g. `https://aestheticaccessory.com` in production, `http://localhost:5173` for local testing) |
+| `SITE_URL` | Yes | Canonical frontend URL (`https://aesthetic-accessory.vercel.app` in production, `http://localhost:5173` for local testing) |
 | `PAYMENT_WEBHOOK_SECRET` | Optional (Recommended for IPN) | Shared secret compared timing-safely against `x-webhook-secret` on custom IPN tests |
 
 ## 2. SSLCOMMERZ (Sandbox)
@@ -67,7 +67,7 @@ This project implements real sandbox integrations for **SSLCOMMERZ**, **bKash To
 ## 6. Setting Secrets via Supabase CLI
 ```powershell
 supabase secrets set --project-ref bvloasjlfxspghgzumjc `
-  SITE_URL=https://aestheticaccessory.com `
+  SITE_URL=https://aesthetic-accessory.vercel.app `
   SSLCOMMERZ_STORE_ID=<your-sandbox-store-id> `
   SSLCOMMERZ_STORE_PASSWORD=<your-sandbox-store-password> `
   SSLCOMMERZ_IS_LIVE=false
@@ -77,5 +77,5 @@ Repeat for `BKASH_*`, `NAGAD_*`, `AAMARPAY_*`, and `PAYMENT_WEBHOOK_SECRET` when
 ## 7. Going Live Checklist (Future Phase)
 1. Replace sandbox credentials with approved live merchant credentials.
 2. Set `SSLCOMMERZ_IS_LIVE=true`, `AAMARPAY_IS_LIVE=true`, and live `BKASH_BASE_URL` / `NAGAD_BASE_URL`.
-3. Confirm `SITE_URL` matches the live HTTPS domain (`https://aestheticaccessory.com` configured on Vercel + Cloudflare DNS).
+3. Confirm `SITE_URL` matches the live HTTPS domain (`https://aesthetic-accessory.vercel.app` on Vercel).
 4. Run real low-value BDT transaction tests for each enabled gateway, verify IPN logs and refunds in `/admin/payments`.

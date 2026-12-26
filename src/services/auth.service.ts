@@ -24,19 +24,24 @@ export function mapAuthError(error: unknown): string {
     return 'Too many attempts. Please wait a moment and try again.';
   }
   if (
-    message.includes('expired') ||
+    message.includes('token has expired') ||
     message.includes('otp_expired') ||
-    message.includes('already been used') ||
-    message.includes('already used') ||
+    message.includes('otp') ||
     message.includes('invalid token') ||
     message.includes('invalid_token') ||
+    message.includes('expired') ||
+    message.includes('already been used') ||
+    message.includes('already used') ||
     message.includes('bad_code_verifier') ||
     message.includes('code verifier') ||
     message.includes('flow state') ||
     message.includes('flow_state') ||
     message.includes('invalid grant')
   ) {
-    return 'This link is invalid, has expired, or was already used. Please request a fresh link.';
+    return 'This verification code or link is invalid, has expired, or was already used. Please request a fresh one.';
+  }
+  if (message.includes('signups not allowed for otp') || message.includes('user not found')) {
+    return 'No account was found with this email address. Please create an account first.';
   }
   if (message.includes('weak password') || message.includes('password should be')) {
     return 'Please choose a stronger password (at least 8 characters with letters and numbers).';
@@ -115,10 +120,105 @@ export async function signInWithEmail(email: string, password: string) {
   return data;
 }
 
-export async function signOutUser() {
+export async function signOutUser(scope: 'local' | 'global' = 'local') {
   const supabase = requireSupabase();
-  const { error } = await supabase.auth.signOut();
+  const { error } = await supabase.auth.signOut({ scope });
   if (error) throw error;
+}
+
+export async function sendEmailOtp(email: string, shouldCreateUser = false) {
+  const supabase = requireSupabase();
+  const { error } = await supabase.auth.signInWithOtp({
+    email: email.trim().toLowerCase(),
+    options: {
+      shouldCreateUser,
+      emailRedirectTo: `${siteUrl}/auth/callback`,
+    },
+  });
+  if (error) throw error;
+}
+
+export async function verifyEmailOtp(email: string, token: string) {
+  const supabase = requireSupabase();
+  const { data, error } = await supabase.auth.verifyOtp({
+    email: email.trim().toLowerCase(),
+    token: token.trim(),
+    type: 'email',
+  });
+  if (error) throw error;
+  return data;
+}
+
+export async function verifyCurrentPassword(email: string, currentPassword: string): Promise<void> {
+  const supabase = requireSupabase();
+  const { error } = await supabase.auth.signInWithPassword({
+    email: email.trim().toLowerCase(),
+    password: currentPassword,
+  });
+  if (error) {
+    throw new Error('Current password is incorrect.');
+  }
+}
+
+export async function changeUserPasswordSecurely(
+  email: string,
+  currentPassword: string,
+  newPassword: string
+) {
+  await verifyCurrentPassword(email, currentPassword);
+  return updateUserPassword(newPassword);
+}
+
+export async function requestEmailChange(newEmail: string) {
+  const supabase = requireSupabase();
+  const { data, error } = await supabase.auth.updateUser(
+    { email: newEmail.trim().toLowerCase() },
+    { emailRedirectTo: `${siteUrl}/auth/callback` }
+  );
+  if (error) throw error;
+  return data;
+}
+
+export async function checkCurrentUserIsStaff(): Promise<boolean> {
+  const supabase = requireSupabase();
+  const { data, error } = await supabase.rpc('is_admin_or_staff');
+  if (error) return false;
+  return Boolean(data);
+}
+
+export type AuthEventType =
+  | 'register'
+  | 'email_otp_requested'
+  | 'email_verified'
+  | 'login_success'
+  | 'logout'
+  | 'logout_global'
+  | 'password_changed'
+  | 'email_change_requested'
+  | 'account_deletion_requested'
+  | 'account_deletion_cancelled';
+
+/**
+ * Best-effort immutable audit log helper backed by `public.log_auth_event` RPC
+ * (migration 000014). Never throws and silently skips if migration is pending.
+ */
+export async function logAuthActivity(
+  eventType: AuthEventType,
+  authMethod: 'password' | 'email_otp' | 'phone_otp' | 'recovery_link' | 'session' | 'system',
+  status: 'success' | 'failed' | 'pending' = 'success',
+  metadata: Record<string, string | number | boolean | null> = {}
+): Promise<void> {
+  try {
+    const supabase = requireSupabase();
+    await supabase.rpc('log_auth_event', {
+      p_event_type: eventType,
+      p_auth_method: authMethod,
+      p_status: status,
+      p_metadata: metadata,
+    });
+  } catch {
+    // Non-blocking: audit logging must never break user authentication flows.
+  }
 }
 
 export async function resendVerificationEmail(email: string) {

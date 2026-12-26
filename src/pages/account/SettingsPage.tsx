@@ -1,103 +1,65 @@
-import { useState } from 'react';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { AlertCircle, CheckCircle2, KeyRound, Loader2, LogOut } from 'lucide-react';
-import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
-import { PasswordInput } from '@/components/auth/PasswordInput';
+import {
+  ArrowRight,
+  Bell,
+  KeyRound,
+  LogOut,
+  MonitorSmartphone,
+  ShieldCheck,
+  Trash2,
+} from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Label } from '@/components/ui/label';
 import { useAuth } from '@/hooks/useAuth';
 import { ROUTES } from '@/lib/constants';
-import { resetPasswordSchema, type ResetPasswordFormValues } from '@/schemas/auth.schema';
-import {
-  fetchNotificationPreferences,
-  updateNotificationPreferences,
-} from '@/services/account.service';
-import { mapAuthError } from '@/services/auth.service';
 
 /**
- * Customer Account Settings page (`/account/settings`):
- * - Change Password (live Supabase Auth `updateUser`)
- * - Notification preferences (live `public.notification_preferences`)
- * - Account verification status & Sign Out
+ * Account Settings Hub (`/account/settings`).
+ * Organizes Security, Change Password (reauthenticated), Sessions, Notification
+ * Preferences, and Account Deletion into dedicated focused routes without duplicating forms.
  */
 export function SettingsPage() {
-  const { user, signOut, updatePassword } = useAuth();
+  const { user, signOut } = useAuth();
   const navigate = useNavigate();
-  const queryClient = useQueryClient();
-  const userId = user?.id ?? '';
-
-  const [pwFeedback, setPwFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
-  const [prefFeedback, setPrefFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(
-    null
-  );
-  const [savingPrefs, setSavingPrefs] = useState(false);
-
-  const prefsQuery = useQuery({
-    queryKey: ['account', 'notification_preferences', userId],
-    queryFn: () => fetchNotificationPreferences(userId),
-    enabled: Boolean(userId),
-  });
-
-  const [draftPrefs, setDraftPrefs] = useState<{
-    email_enabled: boolean;
-    sms_enabled: boolean;
-    order_updates: boolean;
-    promo_updates: boolean;
-  } | null>(null);
-
-  const prefs = draftPrefs ?? {
-    email_enabled: prefsQuery.data?.email_enabled ?? true,
-    sms_enabled: prefsQuery.data?.sms_enabled ?? true,
-    order_updates: prefsQuery.data?.order_updates ?? true,
-    promo_updates: prefsQuery.data?.promo_updates ?? false,
-  };
-
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors, isSubmitting },
-  } = useForm<ResetPasswordFormValues>({
-    resolver: zodResolver(resetPasswordSchema),
-    defaultValues: { password: '', confirmPassword: '' },
-  });
-
-  const onChangePassword = async (values: ResetPasswordFormValues) => {
-    setPwFeedback(null);
-    try {
-      await updatePassword(values.password);
-      reset();
-      setPwFeedback({ kind: 'ok', text: 'Your password has been updated securely.' });
-    } catch (err) {
-      setPwFeedback({ kind: 'err', text: mapAuthError(err) });
-    }
-  };
-
-  const onSavePrefs = async () => {
-    if (!userId) return;
-    setSavingPrefs(true);
-    setPrefFeedback(null);
-    try {
-      await updateNotificationPreferences(userId, prefs);
-      await queryClient.invalidateQueries({
-        queryKey: ['account', 'notification_preferences', userId],
-      });
-      setPrefFeedback({ kind: 'ok', text: 'Notification preferences saved.' });
-    } catch (err) {
-      setPrefFeedback({ kind: 'err', text: mapAuthError(err) });
-    } finally {
-      setSavingPrefs(false);
-    }
-  };
 
   const handleLogout = async () => {
-    await signOut();
+    await signOut('local');
     navigate(ROUTES.login, { replace: true });
   };
+
+  const settingCards = [
+    {
+      to: ROUTES.accountSecurity,
+      icon: ShieldCheck,
+      title: 'Security & Contact Verification',
+      desc: 'Change your email address, update your Bangladesh mobile number, and review verification status.',
+    },
+    {
+      to: ROUTES.accountChangePassword,
+      icon: KeyRound,
+      title: 'Change Password',
+      desc: 'Verify your current password securely and set a stronger new password.',
+    },
+    {
+      to: ROUTES.accountSessions,
+      icon: MonitorSmartphone,
+      title: 'Active Sessions',
+      desc: 'Inspect your active session details and sign out of this device or all devices.',
+    },
+    {
+      to: ROUTES.accountNotifications,
+      icon: Bell,
+      title: 'Notification Preferences',
+      desc: 'Control order updates, email notifications, SMS alerts, and offers.',
+    },
+    {
+      to: ROUTES.accountDelete,
+      icon: Trash2,
+      title: 'Delete Account',
+      desc: 'Submit a deletion request while preserving required financial order records.',
+      danger: true,
+    },
+  ];
 
   return (
     <div className="flex flex-col gap-gutter-lg">
@@ -109,12 +71,12 @@ export function SettingsPage() {
           Account Settings
         </h1>
         <p className="font-body text-body-md text-on-surface-variant">
-          Update your password, manage notification preferences, and review your account status.
+          Manage your security controls, sessions, email/phone settings, and notifications.
         </p>
       </div>
 
-      {/* Verification Status */}
-      <section className="flex flex-wrap items-center justify-between gap-gutter-md rounded-xl border border-outline-variant bg-surface-bright p-gutter-lg">
+      {/* Verification Status Summary */}
+      <section className="flex flex-wrap items-center justify-between gap-gutter-md rounded-2xl border border-outline-variant bg-surface-bright p-6 shadow-[var(--shadow-ambient)]">
         <div>
           <h2 className="font-title text-title-md text-on-surface">Email Verification Status</h2>
           <p className="font-label text-label-md text-on-surface-variant">{user?.email}</p>
@@ -124,145 +86,43 @@ export function SettingsPage() {
         </Badge>
       </section>
 
-      {/* Change Password */}
-      <section className="rounded-xl border border-outline-variant bg-surface-bright p-gutter-lg sm:p-gutter-xl">
-        <div className="mb-gutter-md flex items-center gap-gutter-sm">
-          <KeyRound className="h-5 w-5 text-primary" strokeWidth={1.5} aria-hidden="true" />
-          <h2 className="font-headline text-headline-sm text-on-surface">Change Password</h2>
-        </div>
-
-        {pwFeedback && (
-          <div
-            role={pwFeedback.kind === 'err' ? 'alert' : 'status'}
-            className={
-              pwFeedback.kind === 'ok'
-                ? 'mb-gutter-md flex items-center gap-gutter-sm rounded-lg border border-success/30 bg-success-container px-gutter-md py-gutter-sm font-label text-label-md text-success'
-                : 'mb-gutter-md flex items-center gap-gutter-sm rounded-lg border border-error/30 bg-error-container px-gutter-md py-gutter-sm font-label text-label-md text-on-error-container'
-            }
+      {/* Modular Settings Navigation */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {settingCards.map(({ to, icon: Icon, title, desc, danger }) => (
+          <Link
+            key={to}
+            to={to}
+            className="aa-dash-card group flex items-start gap-4 rounded-2xl border border-outline-variant bg-surface-bright p-5 shadow-[var(--shadow-ambient)] hover:border-primary/50"
           >
-            {pwFeedback.kind === 'ok' ? (
-              <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-            ) : (
-              <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-            )}
-            <span>{pwFeedback.text}</span>
-          </div>
-        )}
-
-        <form
-          onSubmit={handleSubmit(onChangePassword)}
-          noValidate
-          className="flex max-w-md flex-col gap-gutter-md"
-        >
-          <div className="flex flex-col gap-gutter-xs">
-            <Label htmlFor="settings-pw">New Password *</Label>
-            <PasswordInput
-              id="settings-pw"
-              autoComplete="new-password"
-              aria-invalid={Boolean(errors.password)}
-              {...register('password')}
-            />
-            {errors.password && (
-              <p className="font-label text-label-md text-error">{errors.password.message}</p>
-            )}
-          </div>
-
-          <div className="flex flex-col gap-gutter-xs">
-            <Label htmlFor="settings-pw-confirm">Confirm New Password *</Label>
-            <PasswordInput
-              id="settings-pw-confirm"
-              autoComplete="new-password"
-              aria-invalid={Boolean(errors.confirmPassword)}
-              {...register('confirmPassword')}
-            />
-            {errors.confirmPassword && (
-              <p className="font-label text-label-md text-error">
-                {errors.confirmPassword.message}
-              </p>
-            )}
-          </div>
-
-          <Button type="submit" disabled={isSubmitting} className="self-start">
-            {isSubmitting ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.75} aria-hidden="true" />
-                <span>Updating…</span>
-              </>
-            ) : (
-              <span>Update Password</span>
-            )}
-          </Button>
-        </form>
-      </section>
-
-      {/* Notification Preferences */}
-      <section className="flex flex-col gap-gutter-md rounded-xl border border-outline-variant bg-surface-bright p-gutter-lg sm:p-gutter-xl">
-        <div>
-          <h2 className="font-headline text-headline-sm text-on-surface">
-            Notification Preferences
-          </h2>
-          <p className="font-body text-body-md text-on-surface-variant">
-            Saved directly to your account; automated email/SMS delivery activates in Phases 08–09.
-          </p>
-        </div>
-
-        {prefFeedback && (
-          <p
-            role={prefFeedback.kind === 'err' ? 'alert' : 'status'}
-            className={
-              prefFeedback.kind === 'ok'
-                ? 'font-label text-label-md text-success'
-                : 'font-label text-label-md text-error'
-            }
-          >
-            {prefFeedback.text}
-          </p>
-        )}
-
-        <div className="flex flex-col gap-gutter-sm">
-          {(
-            [
-              ['order_updates', 'Order status updates'],
-              ['email_enabled', 'Email notifications'],
-              ['sms_enabled', 'SMS notifications'],
-              ['promo_updates', 'Seasonal offers & new arrivals'],
-            ] as const
-          ).map(([key, label]) => (
-            <div key={key} className="flex items-center gap-gutter-sm">
-              <Checkbox
-                id={`pref-${key}`}
-                checked={prefs[key]}
-                onCheckedChange={(checked) => setDraftPrefs({ ...prefs, [key]: Boolean(checked) })}
-              />
-              <Label htmlFor={`pref-${key}`} className="cursor-pointer font-body">
-                {label}
-              </Label>
+            <span
+              className={
+                danger
+                  ? 'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-error-container text-error'
+                  : 'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-container text-primary'
+              }
+            >
+              <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <h3 className="font-title text-title-md text-on-surface">{title}</h3>
+              <p className="mt-1 font-body text-body-md text-on-surface-variant">{desc}</p>
             </div>
-          ))}
-        </div>
+            <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-on-surface-variant transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+          </Link>
+        ))}
+      </div>
 
-        <Button
-          type="button"
-          variant="outline"
-          disabled={savingPrefs}
-          onClick={onSavePrefs}
-          className="self-start"
-        >
-          {savingPrefs ? 'Saving…' : 'Save Preferences'}
-        </Button>
-      </section>
-
-      {/* Session / Logout */}
-      <section className="flex flex-wrap items-center justify-between gap-gutter-md rounded-xl border border-outline-variant bg-surface-container-low p-gutter-lg">
+      {/* Quick Sign Out */}
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-outline-variant bg-surface-bright p-6">
         <div>
           <h2 className="font-title text-title-md text-on-surface">Sign Out</h2>
           <p className="font-body text-body-md text-on-surface-variant">
-            End your current session on this browser.
+            Clear your session on this browser and return to the login page.
           </p>
         </div>
-        <Button type="button" variant="outline" onClick={handleLogout}>
-          <LogOut className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-          <span>Logout</span>
+        <Button type="button" variant="outline" onClick={() => void handleLogout()}>
+          <LogOut className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+          <span>Sign Out</span>
         </Button>
       </section>
     </div>

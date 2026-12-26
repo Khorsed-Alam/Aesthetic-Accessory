@@ -1,9 +1,16 @@
 import { requireSupabase } from '@/lib/supabase';
 import type { Database } from '@/types/database.types';
 
-export type ProfileRow = Database['public']['Tables']['profiles']['Row'];
+export type ProfileRow = Omit<
+  Database['public']['Tables']['profiles']['Row'],
+  'preferred_language' | 'phone_verified_at'
+> & {
+  preferred_language?: string;
+  phone_verified_at?: string | null;
+};
 export type AddressRow = Database['public']['Tables']['addresses']['Row'];
 export type NotificationPrefsRow = Database['public']['Tables']['notification_preferences']['Row'];
+export type DeletionRequestRow = Database['public']['Tables']['account_deletion_requests']['Row'];
 
 export interface OrderSummaryRow {
   id: string;
@@ -54,8 +61,8 @@ export async function updateProfile(
   input: UpdateProfileInput
 ): Promise<ProfileRow> {
   const supabase = requireSupabase();
-  // Privileged fields (`id`, `email`, `created_at`) are never written from the client
-  // and are additionally locked by `trg_profiles_protect_columns`.
+  // Privileged fields (`id`, `email`, `created_at`, `phone_verified_at`) are never written from
+  // the client and are additionally locked by `trg_profiles_protect_columns`.
   const { data, error } = await supabase
     .from('profiles')
     .update({
@@ -69,6 +76,25 @@ export async function updateProfile(
 
   if (error) throw error;
   return data;
+}
+
+export async function updatePreferredLanguage(
+  userId: string,
+  language: 'en' | 'bn'
+): Promise<void> {
+  const supabase = requireSupabase();
+  const { error } = await supabase
+    .from('profiles')
+    .update({ preferred_language: language })
+    .eq('id', userId);
+
+  if (error) {
+    const msg = error.message.toLowerCase();
+    if (msg.includes('preferred_language') || msg.includes('schema cache')) {
+      return;
+    }
+    throw error;
+  }
 }
 
 function extractOwnedAvatarPath(
@@ -123,7 +149,6 @@ export async function uploadAvatar(
     .single();
 
   if (updateError) {
-    // Clean up orphaned upload on profile save failure
     await supabase.storage.from(AVATAR_BUCKET).remove([safePath]);
     throw updateError;
   }
@@ -256,7 +281,6 @@ export async function deleteAddress(userId: string, addressId: string): Promise<
 
 export async function setDefaultAddress(userId: string, addressId: string): Promise<AddressRow> {
   const supabase = requireSupabase();
-  // `trg_addresses_single_default` automatically clears the previous default for `user_id`.
   const { data, error } = await supabase
     .from('addresses')
     .update({ is_default: true })
@@ -333,6 +357,78 @@ export async function updateNotificationPreferences(
       { onConflict: 'user_id' }
     )
     .select('id, user_id, email_enabled, sms_enabled, order_updates, promo_updates, updated_at')
+    .single();
+
+  if (error) throw error;
+  return data;
+}
+
+export async function fetchLatestDeletionRequest(
+  userId: string
+): Promise<DeletionRequestRow | null> {
+  const supabase = requireSupabase();
+  const { data, error } = await supabase
+    .from('account_deletion_requests')
+    .select(
+      'id, user_id, reason, status, requested_at, reviewed_at, reviewed_by, admin_note, updated_at'
+    )
+    .eq('user_id', userId)
+    .order('requested_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (error) {
+    const msg = error.message.toLowerCase();
+    if (msg.includes('account_deletion_requests') || msg.includes('schema cache')) {
+      return null;
+    }
+    throw error;
+  }
+  return data;
+}
+
+export async function submitDeletionRequest(
+  userId: string,
+  reason?: string
+): Promise<DeletionRequestRow> {
+  const supabase = requireSupabase();
+  const { data, error } = await supabase
+    .from('account_deletion_requests')
+    .insert({
+      user_id: userId,
+      reason: reason?.trim() || null,
+      status: 'pending',
+    })
+    .select(
+      'id, user_id, reason, status, requested_at, reviewed_at, reviewed_by, admin_note, updated_at'
+    )
+    .single();
+
+  if (error) {
+    const msg = error.message.toLowerCase();
+    if (msg.includes('account_deletion_requests') || msg.includes('schema cache')) {
+      throw new Error(
+        'Account deletion requests require migration 000014 to be applied in Supabase first.'
+      );
+    }
+    throw error;
+  }
+  return data;
+}
+
+export async function cancelDeletionRequest(
+  userId: string,
+  requestId: string
+): Promise<DeletionRequestRow> {
+  const supabase = requireSupabase();
+  const { data, error } = await supabase
+    .from('account_deletion_requests')
+    .update({ status: 'cancelled' })
+    .eq('id', requestId)
+    .eq('user_id', userId)
+    .select(
+      'id, user_id, reason, status, requested_at, reviewed_at, reviewed_by, admin_note, updated_at'
+    )
     .single();
 
   if (error) throw error;
