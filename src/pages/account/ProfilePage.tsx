@@ -2,18 +2,24 @@ import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertCircle, Camera, CheckCircle2, Loader2, Save, Trash2, User } from 'lucide-react';
 import { useForm } from 'react-hook-form';
+import { Link } from 'react-router-dom';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/hooks/useAuth';
+import { ROUTES } from '@/lib/constants';
+import { formatDashboardDate } from '@/lib/dashboard-i18n';
 import { profileSchema, type ProfileFormValues } from '@/schemas/auth.schema';
 import {
   removeAvatar,
+  updatePreferredLanguage,
   updateProfile,
   uploadAvatar,
   validateAvatarFile,
 } from '@/services/account.service';
 import { mapAuthError } from '@/services/auth.service';
+import { useDashboardPrefs } from '@/stores/dashboard-prefs.store';
 
 /**
  * Customer Profile page reproducing Stitch `edit_profile/code.html` backed by
@@ -21,6 +27,8 @@ import { mapAuthError } from '@/services/auth.service';
  */
 export function ProfilePage() {
   const { user, profile, refreshProfile } = useAuth();
+  const locale = useDashboardPrefs((s) => s.locale);
+  const setLocale = useDashboardPrefs((s) => s.setLocale);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [avatarBusy, setAvatarBusy] = useState(false);
@@ -228,11 +236,53 @@ export function ProfilePage() {
         </div>
 
         <div className="flex flex-col gap-gutter-xs">
-          <Label htmlFor="profile-email">Email Address (Read-Only)</Label>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <Label htmlFor="profile-email">Email Address (Read-Only)</Label>
+            <div className="flex items-center gap-2">
+              <Badge variant={user?.email_confirmed_at ? 'status' : 'warning'}>
+                {user?.email_confirmed_at ? 'Verified' : 'Pending'}
+              </Badge>
+              <Link
+                to={ROUTES.accountSecurity}
+                className="font-label text-label-sm text-primary hover:underline"
+              >
+                Change email
+              </Link>
+            </div>
+          </div>
           <Input id="profile-email" value={user?.email ?? ''} disabled readOnly />
           <p className="font-label text-label-sm text-on-surface-variant">
             Email changes are managed securely through authentication verification.
           </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
+          <div className="flex flex-col gap-gutter-xs">
+            <Label htmlFor="profile-language">Preferred Language</Label>
+            <select
+              id="profile-language"
+              value={locale}
+              onChange={(e) => {
+                const next = e.target.value === 'bn' ? 'bn' : 'en';
+                setLocale(next);
+                if (user) void updatePreferredLanguage(user.id, next);
+              }}
+              className="h-10 w-full rounded-DEFAULT border border-outline-variant bg-surface px-3 font-body text-body-md text-on-surface focus:border-primary focus:outline-none"
+            >
+              <option value="en">English</option>
+              <option value="bn">বাংলা (Bangla)</option>
+            </select>
+          </div>
+
+          <div className="flex flex-col gap-gutter-xs">
+            <Label htmlFor="profile-created">Member Since</Label>
+            <Input
+              id="profile-created"
+              value={user?.created_at ? formatDashboardDate(user.created_at, locale) : '—'}
+              disabled
+              readOnly
+            />
+          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">

@@ -1709,6 +1709,74 @@ export type Database = {
           },
         ];
       };
+      account_deletion_requests: {
+        Row: {
+          admin_note: string | null;
+          id: string;
+          reason: string | null;
+          requested_at: string;
+          reviewed_at: string | null;
+          reviewed_by: string | null;
+          status: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          admin_note?: string | null;
+          id?: string;
+          reason?: string | null;
+          requested_at?: string;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          status?: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          admin_note?: string | null;
+          id?: string;
+          reason?: string | null;
+          requested_at?: string;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          status?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      auth_activity_logs: {
+        Row: {
+          auth_method: string;
+          created_at: string;
+          event_type: string;
+          id: string;
+          metadata: Json;
+          status: string;
+          user_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          auth_method?: string;
+          created_at?: string;
+          event_type: string;
+          id?: string;
+          metadata?: Json;
+          status?: string;
+          user_id?: string | null;
+        };
+        Update: {
+          auth_method?: string;
+          created_at?: string;
+          event_type?: string;
+          id?: string;
+          metadata?: Json;
+          status?: string;
+          user_id?: string | null;
+        };
+        Relationships: [];
+      };
       profiles: {
         Row: {
           avatar_url: string | null;
@@ -1718,6 +1786,8 @@ export type Database = {
           full_name: string | null;
           id: string;
           phone: string | null;
+          phone_verified_at: string | null;
+          preferred_language: string;
           updated_at: string;
         };
         ComputedFields: never;
@@ -1729,6 +1799,8 @@ export type Database = {
           full_name?: string | null;
           id: string;
           phone?: string | null;
+          phone_verified_at?: string | null;
+          preferred_language?: string;
           updated_at?: string;
         };
         Update: {
@@ -1739,6 +1811,8 @@ export type Database = {
           full_name?: string | null;
           id?: string;
           phone?: string | null;
+          phone_verified_at?: string | null;
+          preferred_language?: string;
           updated_at?: string;
         };
         Relationships: [];
@@ -2506,6 +2580,15 @@ export type Database = {
         Returns: number;
       };
       _redact_sensitive_json: { Args: { p_input: Json }; Returns: Json };
+      log_auth_event: {
+        Args: {
+          p_auth_method?: string;
+          p_event_type: string;
+          p_metadata?: Json;
+          p_status?: string;
+        };
+        Returns: undefined;
+      };
       admin_record_refund: {
         Args: {
           p_amount: number;

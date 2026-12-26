@@ -130,6 +130,11 @@ export function RegisterPage() {
             <RefreshCw className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             <span>{cooldown > 0 ? `Resend in ${cooldown}s` : 'Resend Verification Email'}</span>
           </Button>
+          <Button asChild variant="outline">
+            <Link to={`${ROUTES.verifyOtp}?email=${encodeURIComponent(registeredEmail)}`}>
+              Verify with 6-Digit OTP
+            </Link>
+          </Button>
           <Button asChild>
             <Link to={ROUTES.login}>Go to Login</Link>
           </Button>
