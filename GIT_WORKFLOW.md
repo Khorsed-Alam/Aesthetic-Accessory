@@ -78,7 +78,7 @@ Use clear, concise Conventional Commits matching what actually changed:
 
 | Git Event | Expected Vercel Action |
 | --- | --- |
-| Push to **`main`** | **Production Deployment** (updates primary `https://<project>.vercel.app` domain) |
+| Push to **`main`** | **Production Deployment** (updates `https://aesthetic-accessory.vercel.app/`) |
 | Push to **`develop`** or any **`feature/*`**, **`fix/*`**, **`docs/*`** branch | **Preview Deployment** (unique preview URL per branch/commit) |
 | Open / update **Pull Request** | **Preview Deployment** posted on GitHub PR checks |
 

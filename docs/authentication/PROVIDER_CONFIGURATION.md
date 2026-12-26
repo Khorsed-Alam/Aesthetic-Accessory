@@ -25,7 +25,7 @@
 ### Critical Supabase Dashboard Checklist
 - **Authentication → Hooks → Send Email:** Keep **DISABLED** unless running a live, reachable webhook endpoint.
 - **Authentication → Emails → Templates:** Keep `{{ .ConfirmationURL }}` for links and add `{{ .Token }}` for 6-digit Email OTP.
-- **Authentication → URL Configuration:** Add `http://localhost:5173/auth/callback`, `http://localhost:5173/reset-password`, and your live `https://<project>.vercel.app/...` URLs.
+- **Authentication → URL Configuration:** Add `http://localhost:5173/auth/callback`, `http://localhost:5173/reset-password`, `http://localhost:5173/verify-otp`, and `https://aesthetic-accessory.vercel.app/auth/callback`, `https://aesthetic-accessory.vercel.app/reset-password`, `https://aesthetic-accessory.vercel.app/verify-otp`.
 - **Authentication → Rate Limits:** Raise email send rate limit above `2/hour` only after enabling Custom SMTP.
 
 ## 3. SMS / Phone OTP Provider Comparison (+880 Bangladesh)
